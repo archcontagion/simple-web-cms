@@ -1,0 +1,146 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\PageStatus;
+use App\Models\Concerns\HasPublicationStatus;
+use App\Support\LocalizedUrl;
+use App\Support\MetaText;
+use Carbon\CarbonImmutable;
+use Database\Factories\PostFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Spatie\Translatable\HasTranslations;
+
+/**
+ * A blog entry shown on a blog page.
+ *
+ * @property int $id
+ * @property int $page_id
+ * @property string $title
+ * @property string $slug
+ * @property string $body
+ * @property PageStatus $status
+ * @property CarbonImmutable|null $published_at
+ * @property CarbonImmutable|null $created_at
+ * @property CarbonImmutable|null $updated_at
+ * @property-read Page $page
+ */
+#[Fillable(['title', 'slug', 'body', 'status', 'published_at'])]
+class Post extends Model
+{
+    /** @use HasFactory<PostFactory> */
+    use HasFactory;
+
+    use HasPublicationStatus;
+    use HasTranslations;
+
+    /**
+     * @var list<string>
+     */
+    public array $translatable = ['title', 'body'];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'status' => PageStatus::class,
+            'published_at' => 'datetime',
+        ];
+    }
+
+    /**
+     * @return BelongsTo<Page, $this>
+     */
+    public function page(): BelongsTo
+    {
+        return $this->belongsTo(Page::class);
+    }
+
+    /**
+     * Unlike pages, a post keeps a hand-entered publication date (e.g. when a poem was
+     * written) while it is a draft; only a missing date is filled in on publishing.
+     */
+    public function syncPublicationTimestamp(): void
+    {
+        if ($this->status === PageStatus::Published && $this->published_at === null) {
+            $this->published_at = now();
+        }
+    }
+
+    /**
+     * Newest first; the id breaks ties between posts published at the same moment.
+     *
+     * @param  Builder<Post>  $query
+     * @return Builder<Post>
+     */
+    public function scopeNewestFirst(Builder $query): Builder
+    {
+        return $query->orderByDesc('published_at')->orderByDesc('id');
+    }
+
+    /**
+     * The next older published post on the same blog.
+     */
+    public function olderPost(): ?self
+    {
+        return $this->siblingQuery()
+            ->where(function (Builder $query) {
+                $query->where('published_at', '<', $this->published_at)
+                    ->orWhere(fn (Builder $sameMomentQuery) => $sameMomentQuery
+                        ->where('published_at', $this->published_at)
+                        ->where('id', '<', $this->id));
+            })
+            ->newestFirst()
+            ->first();
+    }
+
+    /**
+     * The next newer published post on the same blog.
+     */
+    public function newerPost(): ?self
+    {
+        return $this->siblingQuery()
+            ->where(function (Builder $query) {
+                $query->where('published_at', '>', $this->published_at)
+                    ->orWhere(fn (Builder $sameMomentQuery) => $sameMomentQuery
+                        ->where('published_at', $this->published_at)
+                        ->where('id', '>', $this->id));
+            })
+            ->orderBy('published_at')
+            ->orderBy('id')
+            ->first();
+    }
+
+    public function excerpt(int $maximumLength = 200): string
+    {
+        return MetaText::fromHtml($this->body, $maximumLength);
+    }
+
+    /**
+     * Public URL in the given language (default: the current one).
+     */
+    public function publicUrl(?string $locale = null): string
+    {
+        return LocalizedUrl::route('pages.entry', [
+            'pageSlug' => $this->page->slug,
+            'entrySlug' => $this->slug,
+        ], $locale);
+    }
+
+    /**
+     * @return Builder<static>
+     */
+    private function siblingQuery(): Builder
+    {
+        return static::query()
+            ->published()
+            ->where('page_id', $this->page_id)
+            ->whereKeyNot($this->id);
+    }
+}

@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Http\Requests;
+
+use App\Concerns\TranslatableValidationRules;
+use App\Enums\PageStatus;
+use App\Models\Page;
+use App\Models\Post;
+use Closure;
+use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use Stringable;
+
+/**
+ * Validates creating and updating a blog post.
+ */
+class SavePostRequest extends FormRequest
+{
+    use TranslatableValidationRules;
+
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * @return array<string, array<int, ValidationRule|Closure|Stringable|string>>
+     */
+    public function rules(): array
+    {
+        /** @var Page $blogPage */
+        $blogPage = $this->route('page');
+        $existingPost = $this->route('post');
+
+        $uniqueSlugInBlog = Rule::unique('posts', 'slug')->where('page_id', $blogPage->id);
+
+        if ($existingPost instanceof Post) {
+            $uniqueSlugInBlog->ignore($existingPost->id);
+        }
+
+        return [
+            ...$this->translatableFieldRules('title', isRequired: true, valueRules: ['max:255']),
+            'slug' => ['required', 'string', 'max:255', 'alpha_dash', $uniqueSlugInBlog],
+            ...$this->translatableFieldRules('body', isRequired: true),
+            'status' => ['required', Rule::enum(PageStatus::class)],
+            'published_at' => ['nullable', 'date'],
+        ];
+    }
+}

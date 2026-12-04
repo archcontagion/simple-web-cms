@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\SitemapController;
+use App\Http\Middleware\SetLocaleFromUrl;
+use App\Support\LocalizedUrl;
+use App\Support\TranslatedInput;
 use Illuminate\Support\Facades\Route;
-
-Route::get('/', [PageController::class, 'home'])->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
@@ -12,10 +14,41 @@ Route::middleware(['auth', 'verified'])->group(function () {
 require __DIR__.'/settings.php';
 require __DIR__.'/pages.php';
 
+// Generated on request from the published content; registered before the public catch-all routes.
+Route::get('sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
+Route::get('robots.txt', [SitemapController::class, 'robots'])->name('robots');
+
 /*
- * Root-level CMS pages — registered last so app/auth routes win.
- * Each page is served at /{slug} with a unique slug.
+ * The public site, once per language: the primary language without a prefix
+ * (/about, /gallery/harbour) and every other language below its code
+ * (/de/about, /de/gallery/harbour). Route names get the same prefix ("de.pages.show").
+ *
+ * Registered last so application routes win. Prefixed languages are registered before
+ * the primary language, otherwise "/de/about" would be caught as page "de", entry "about".
+ * The first path segment may not be one of the application's own route prefixes.
  */
-Route::get('/{slug}', [PageController::class, 'show'])
-    ->where('slug', '^(?!admin$|dashboard$|login$|logout$|register$|settings$|user$|email$|passkeys$|up$|livewire$).+')
-    ->name('pages.show');
+$reservedFirstSegments = ['admin', 'dashboard', 'login', 'logout', 'register', 'settings', 'storage', 'user', 'email', 'passkeys', 'up', 'livewire', ...LocalizedUrl::prefixedLocales()];
+$publicPageSlugPattern = '^(?!'.implode('|', array_map(fn (string $segment): string => $segment.'$', $reservedFirstSegments)).')[^/]+';
+
+$localesInRegistrationOrder = [...LocalizedUrl::prefixedLocales(), TranslatedInput::primaryLocale()];
+
+foreach ($localesInRegistrationOrder as $locale) {
+    $isPrimaryLocale = $locale === TranslatedInput::primaryLocale();
+
+    Route::middleware(SetLocaleFromUrl::class.':'.$locale)
+        ->prefix($isPrimaryLocale ? '' : $locale)
+        ->name($isPrimaryLocale ? '' : $locale.'.')
+        ->group(function () use ($publicPageSlugPattern) {
+            Route::get('/', [PageController::class, 'home'])->name('home');
+
+            // Gallery artworks and blog posts live one level below their page.
+            Route::get('/{pageSlug}/{entrySlug}', [PageController::class, 'showEntry'])
+                ->where('pageSlug', $publicPageSlugPattern)
+                ->where('entrySlug', '[^/]+')
+                ->name('pages.entry');
+
+            Route::get('/{slug}', [PageController::class, 'show'])
+                ->where('slug', $publicPageSlugPattern)
+                ->name('pages.show');
+        });
+}

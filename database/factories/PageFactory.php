@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Enums\PageStatus;
+use App\Enums\PageType;
 use App\Models\Page;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
@@ -25,6 +26,7 @@ class PageFactory extends Factory
             'parent_id' => null,
             'title' => $title,
             'slug' => Str::slug($title),
+            'type' => PageType::Standard,
             'body' => '<p>'.fake()->paragraph().'</p>',
             'status' => PageStatus::Published,
             'is_root' => false,
@@ -75,6 +77,26 @@ class PageFactory extends Factory
             'status' => PageStatus::Published,
             'is_root' => true,
             'published_at' => now(),
+        ]);
+    }
+
+    /**
+     * A gallery page whose body is an optional introduction.
+     */
+    public function gallery(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'type' => PageType::Gallery,
+        ]);
+    }
+
+    /**
+     * A blog page whose body is an optional introduction.
+     */
+    public function blog(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'type' => PageType::Blog,
         ]);
     }
 }

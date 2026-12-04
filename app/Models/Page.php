@@ -3,6 +3,10 @@
 namespace App\Models;
 
 use App\Enums\PageStatus;
+use App\Enums\PageType;
+use App\Models\Concerns\HasPublicationStatus;
+use App\Support\LocalizedUrl;
+use Carbon\CarbonImmutable;
 use Database\Factories\PageFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -11,28 +15,58 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Spatie\Image\Enums\Fit;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
+use Spatie\Translatable\HasTranslations;
 
 /**
  * @property int $id
  * @property int|null $parent_id
  * @property string $title
  * @property string $slug
- * @property string $body
+ * @property PageType $type
+ * @property string|null $body
  * @property PageStatus $status
  * @property bool $is_root
- * @property Carbon|null $published_at
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
+ * @property CarbonImmutable|null $published_at
+ * @property CarbonImmutable|null $created_at
+ * @property CarbonImmutable|null $updated_at
  * @property-read Page|null $parent
  * @property-read Collection<int, Page> $children
+ * @property-read Collection<int, Artwork> $artworks
+ * @property-read Collection<int, Post> $posts
  */
-#[Fillable(['parent_id', 'title', 'slug', 'body', 'status', 'is_root', 'published_at'])]
-class Page extends Model
+#[Fillable(['parent_id', 'title', 'slug', 'type', 'body', 'status', 'is_root', 'published_at'])]
+class Page extends Model implements HasMedia
 {
     /** @use HasFactory<PageFactory> */
     use HasFactory;
+
+    use HasPublicationStatus;
+    use HasTranslations;
+    use InteractsWithMedia;
+
+    /**
+     * Images embedded in the page body (e.g. tutorial steps).
+     */
+    public const CONTENT_IMAGES_COLLECTION = 'content_images';
+
+    public const CONTENT_IMAGE_CONVERSION = 'content';
+
+    /**
+     * @var list<string>
+     */
+    public array $translatable = ['title', 'body'];
+
+    /**
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'type' => 'standard',
+    ];
 
     /**
      * @return array<string, string>
@@ -40,10 +74,30 @@ class Page extends Model
     protected function casts(): array
     {
         return [
+            'type' => PageType::class,
             'status' => PageStatus::class,
             'is_root' => 'boolean',
             'published_at' => 'datetime',
         ];
+    }
+
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection(self::CONTENT_IMAGES_COLLECTION)
+            ->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp']);
+    }
+
+    /**
+     * Content images are shown at most at the text column width (about 720px), so
+     * 1440px covers high-density screens. Fit::Max keeps the ratio and never enlarges.
+     * Generated during the upload, since the URLs are written into the page HTML.
+     */
+    public function registerMediaConversions(?Media $media = null): void
+    {
+        $this->addMediaConversion(self::CONTENT_IMAGE_CONVERSION)
+            ->nonQueued()
+            ->withResponsiveImages()
+            ->fit(Fit::Max, 1440, 2400);
     }
 
     /**
@@ -59,16 +113,23 @@ class Page extends Model
      */
     public function children(): HasMany
     {
-        return $this->hasMany(self::class, 'parent_id')->orderBy('title');
+        return $this->hasMany(self::class, 'parent_id')->orderBy(self::primaryTitleColumn());
     }
 
     /**
-     * @param  Builder<Page>  $query
-     * @return Builder<Page>
+     * @return HasMany<Artwork, $this>
      */
-    public function scopePublished(Builder $query): Builder
+    public function artworks(): HasMany
     {
-        return $query->where('status', PageStatus::Published);
+        return $this->hasMany(Artwork::class);
+    }
+
+    /**
+     * @return HasMany<Post, $this>
+     */
+    public function posts(): HasMany
+    {
+        return $this->hasMany(Post::class);
     }
 
     /**
@@ -89,41 +150,25 @@ class Page extends Model
         return $query->whereNull('parent_id');
     }
 
-    public function isPublished(): bool
-    {
-        return $this->status === PageStatus::Published;
-    }
-
-    public function isDraft(): bool
-    {
-        return $this->status === PageStatus::Draft;
-    }
-
     public function isRoot(): bool
     {
         return $this->is_root;
     }
 
-    /**
-     * Sync published_at when status changes.
-     */
-    public function syncPublicationTimestamp(): void
+    public function hasEntries(): bool
     {
-        if ($this->status === PageStatus::Published && $this->published_at === null) {
-            $this->published_at = now();
-        }
-
-        if ($this->status === PageStatus::Draft) {
-            $this->published_at = null;
-            $this->is_root = false;
-        }
+        return $this->artworks()->exists() || $this->posts()->exists();
     }
 
     /**
-     * Site root pages cannot be nested under a parent.
+     * Site root pages cannot be nested under a parent, and drafts cannot be the root.
      */
     public function syncRootAndParentConstraints(): void
     {
+        if ($this->isDraft()) {
+            $this->is_root = false;
+        }
+
         if ($this->is_root) {
             $this->parent_id = null;
         }
@@ -167,13 +212,30 @@ class Page extends Model
             ->first();
     }
 
-    public function publicUrl(): string
+    /**
+     * Public URL in the given language (default: the current one).
+     */
+    public function publicUrl(?string $locale = null): string
     {
         if ($this->isPublished() && ($this->isRoot() || ($this->slug === 'home' && $this->parent_id === null))) {
-            return route('home');
+            return LocalizedUrl::route('home', [], $locale);
         }
 
-        return route('pages.show', ['slug' => $this->slug]);
+        return LocalizedUrl::route('pages.show', ['slug' => $this->slug], $locale);
+    }
+
+    /**
+     * Public URL with an optional query string (used to keep gallery filters).
+     *
+     * @param  array<string, string|int>  $query
+     */
+    public function publicUrlWithQuery(array $query): string
+    {
+        if ($query === []) {
+            return $this->publicUrl();
+        }
+
+        return $this->publicUrl().'?'.http_build_query($query);
     }
 
     /**
@@ -208,7 +270,7 @@ class Page extends Model
     {
         $pages = static::query()
             ->with('children')
-            ->orderBy('title')
+            ->orderBy(self::primaryTitleColumn())
             ->get();
 
         $childrenByParentId = $pages->groupBy(fn (Page $page) => $page->parent_id ?? 0);
@@ -257,5 +319,13 @@ class Page extends Model
         }
 
         return $options;
+    }
+
+    /**
+     * Titles are stored as JSON translations; sort by the primary language.
+     */
+    private static function primaryTitleColumn(): string
+    {
+        return 'title->'.config('app.fallback_locale', 'en');
     }
 }

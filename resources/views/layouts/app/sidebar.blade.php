@@ -15,8 +15,17 @@
                     <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
-                    <flux:sidebar.item icon="document-text" :href="route('pages.index')" :current="request()->routeIs('pages.index') || request()->routeIs('pages.create') || request()->routeIs('pages.edit')" wire:navigate>
+                    <flux:sidebar.item icon="document-text" :href="route('pages.index')" :current="request()->routeIs('pages.*')" wire:navigate>
                         {{ __('Pages') }}
+                    </flux:sidebar.item>
+                </flux:sidebar.group>
+
+                <flux:sidebar.group :heading="__('Gallery filters')" class="grid">
+                    <flux:sidebar.item icon="tag" :href="route('categories.index')" :current="request()->routeIs('categories.*')" wire:navigate>
+                        {{ __('Categories') }}
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="swatch" :href="route('artwork-mediums.index')" :current="request()->routeIs('artwork-mediums.*')" wire:navigate>
+                        {{ __('Media') }}
                     </flux:sidebar.item>
                 </flux:sidebar.group>
             </flux:sidebar.nav>

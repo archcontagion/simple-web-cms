@@ -1,18 +1,79 @@
-@props(['title' => null])
+@props([
+    'title' => null,
+    // Wide pages (e.g. the gallery) use more of the screen than text pages.
+    'wide' => false,
+    // Plain-text summary for search results and link previews.
+    'description' => null,
+    // Absolute image URL for link previews (Open Graph / Twitter cards).
+    'image' => null,
+    // Open Graph type: "website" for overviews, "article" for single entries.
+    'openGraphType' => 'website',
+])
+
+@php
+    use App\Support\LocalizedUrl;
+    use App\Support\TranslatedInput;
+
+    $containerWidthClass = $wide ? 'max-w-7xl' : 'max-w-3xl';
+
+    // Gallery filters (?category=…) show the same content as the clean URL, so canonical
+    // and language alternates keep only the blog pagination parameter.
+    $indexedQueryKeys = ['page'];
+    $canonicalUrl = LocalizedUrl::currentPage(app()->getLocale(), $indexedQueryKeys);
+    $openGraphLocales = ['en' => 'en_US', 'de' => 'de_DE'];
+@endphp
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         @include('partials.head', ['title' => $title])
+
+        <link rel="canonical" href="{{ $canonicalUrl }}" />
+        @foreach (TranslatedInput::supportedLocales() as $locale)
+            <link rel="alternate" hreflang="{{ $locale }}" href="{{ LocalizedUrl::currentPage($locale, $indexedQueryKeys) }}" />
+        @endforeach
+        <link rel="alternate" hreflang="x-default" href="{{ LocalizedUrl::currentPage(TranslatedInput::primaryLocale(), $indexedQueryKeys) }}" />
+
+        @if (filled($description))
+            <meta name="description" content="{{ $description }}" />
+            <meta property="og:description" content="{{ $description }}" />
+        @endif
+        <meta property="og:title" content="{{ $title ?? config('app.name') }}" />
+        <meta property="og:type" content="{{ $openGraphType }}" />
+        <meta property="og:url" content="{{ $canonicalUrl }}" />
+        <meta property="og:site_name" content="{{ config('app.name') }}" />
+        <meta property="og:locale" content="{{ $openGraphLocales[app()->getLocale()] ?? app()->getLocale() }}" />
+        @if (filled($image))
+            <meta property="og:image" content="{{ $image }}" />
+            <meta name="twitter:card" content="summary_large_image" />
+        @endif
     </head>
     <body class="min-h-screen bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100">
         <header class="border-b border-zinc-200 dark:border-zinc-700">
-            <div class="mx-auto flex max-w-3xl items-center justify-between gap-4 px-6 py-4">
-                <a href="{{ route('home') }}" class="font-medium">
+            <div class="mx-auto flex {{ $containerWidthClass }} items-center justify-between gap-4 px-6 py-4">
+                <a href="{{ LocalizedUrl::route('home') }}" class="font-medium">
                     {{ config('app.name', 'Laravel') }}
                 </a>
 
                 <nav class="flex items-center gap-3 text-sm">
+                    <div class="flex items-center gap-1" aria-label="{{ __('Language') }}">
+                        @foreach (TranslatedInput::supportedLocales() as $locale)
+                            {{-- The same page in the other language; data-language-switch lets the gallery script carry its filters over. --}}
+                            <a
+                                href="{{ LocalizedUrl::currentPage($locale) }}"
+                                hreflang="{{ $locale }}"
+                                lang="{{ $locale }}"
+                                data-language-switch"
+                                @class([
+                                    'rounded px-1.5 py-0.5 uppercase',
+                                    'bg-zinc-100 font-semibold dark:bg-zinc-800' => app()->getLocale() === $locale,
+                                    'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100' => app()->getLocale() !== $locale,
+                                ])
+                                @if (app()->getLocale() === $locale) aria-current="true" @endif
+                            >{{ $locale }}</a>
+                        @endforeach
+                    </div>
+
                     @auth
                         <a href="{{ route('dashboard') }}" class="underline-offset-4 hover:underline">
                             {{ __('Dashboard') }}
@@ -26,7 +87,7 @@
             </div>
         </header>
 
-        <main class="mx-auto max-w-3xl px-6 py-10">
+        <main class="mx-auto {{ $containerWidthClass }} px-6 py-10">
             {{ $slot }}
         </main>
 

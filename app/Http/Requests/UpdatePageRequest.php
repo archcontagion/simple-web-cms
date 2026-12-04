@@ -4,8 +4,10 @@ namespace App\Http\Requests;
 
 use App\Concerns\PageValidationRules;
 use App\Models\Page;
+use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Stringable;
 
 class UpdatePageRequest extends FormRequest
 {
@@ -17,7 +19,7 @@ class UpdatePageRequest extends FormRequest
     }
 
     /**
-     * @return array<string, array<int, ValidationRule|array<mixed>|string>>
+     * @return array<string, array<int, ValidationRule|Closure|Stringable|string>>
      */
     public function rules(): array
     {
@@ -32,7 +34,11 @@ class UpdatePageRequest extends FormRequest
      */
     protected function prepareForValidation(): void
     {
+        /** @var Page $page */
+        $page = $this->route('page');
+
         $this->merge([
+            'type' => $this->input('type', $page->type->value),
             'is_root' => $this->boolean('is_root'),
             'parent_id' => $this->filled('parent_id') ? $this->input('parent_id') : null,
         ]);

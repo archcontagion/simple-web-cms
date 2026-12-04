@@ -3,12 +3,18 @@
 namespace App\Concerns;
 
 use App\Enums\PageStatus;
+use App\Enums\PageType;
 use App\Models\Page;
+use App\Support\LocalizedUrl;
+use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Validation\Rule;
+use Stringable;
 
 trait PageValidationRules
 {
+    use TranslatableValidationRules;
+
     /**
      * Slugs that would collide with application routes at /{slug}.
      *
@@ -26,6 +32,7 @@ trait PageValidationRules
         'register',
         'reset-password',
         'settings',
+        'storage',
         'two-factor-challenge',
         'up',
         'user',
@@ -34,29 +41,47 @@ trait PageValidationRules
     /**
      * Get the validation rules used to validate pages.
      *
-     * @return array<string, array<int, ValidationRule|array<mixed>|string>>
+     * @return array<string, array<int, ValidationRule|Closure|Stringable|string>>
      */
     protected function pageRules(?int $pageId = null): array
     {
+        $selectedPageType = PageType::tryFrom((string) $this->input('type')) ?? PageType::Standard;
+
         return [
-            'title' => ['required', 'string', 'max:255'],
+            ...$this->translatableFieldRules('title', isRequired: true, valueRules: ['max:255']),
             'slug' => [
                 'required',
                 'string',
                 'max:255',
                 'alpha_dash',
-                Rule::notIn(self::RESERVED_SLUGS),
+                // Language codes are URL prefixes (/de/...), so they cannot be page slugs either.
+                Rule::notIn([...self::RESERVED_SLUGS, ...LocalizedUrl::prefixedLocales()]),
                 $pageId === null
                     ? Rule::unique(Page::class)
                     : Rule::unique(Page::class)->ignore($pageId),
             ],
-            'body' => ['required', 'string'],
+            'type' => [
+                'required',
+                Rule::enum(PageType::class),
+                function (string $attribute, mixed $value, Closure $fail) use ($pageId): void {
+                    if ($pageId === null) {
+                        return;
+                    }
+
+                    $page = Page::query()->find($pageId);
+
+                    if ($page !== null && $page->type->value !== $value && $page->hasEntries()) {
+                        $fail(__('The page type cannot be changed while the page has artworks or posts.'));
+                    }
+                },
+            ],
+            ...$this->translatableFieldRules('body', isRequired: $selectedPageType->requiresBody()),
             'status' => ['required', Rule::enum(PageStatus::class)],
             'parent_id' => [
                 'nullable',
                 'integer',
                 Rule::exists(Page::class, 'id'),
-                function (string $attribute, mixed $value, \Closure $fail) use ($pageId): void {
+                function (string $attribute, mixed $value, Closure $fail) use ($pageId): void {
                     if ($value === null || $value === '') {
                         return;
                     }
@@ -84,7 +109,7 @@ trait PageValidationRules
             ],
             'is_root' => [
                 'boolean',
-                function (string $attribute, mixed $value, \Closure $fail): void {
+                function (string $attribute, mixed $value, Closure $fail): void {
                     if ($value && $this->input('status') !== PageStatus::Published->value) {
                         $fail(__('Only published pages can be set as the site root.'));
                     }

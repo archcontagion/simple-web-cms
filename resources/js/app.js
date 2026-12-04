@@ -1,7 +1,31 @@
 import { Editor } from '@tiptap/core';
+import Image from '@tiptap/extension-image';
 import StarterKit from '@tiptap/starter-kit';
+import { registerArtworkGallery } from './artwork-gallery';
+import { registerSlugFromTitle } from './slug-from-title';
+
+/**
+ * Images in page content come with responsive attributes (srcset, sizes, …) generated on
+ * the server. The editor must keep them, otherwise saving a page would strip them.
+ */
+const ResponsiveImage = Image.extend({
+    addAttributes() {
+        return {
+            ...this.parent?.(),
+            srcset: { default: null },
+            sizes: { default: null },
+            loading: { default: 'lazy' },
+            width: { default: null },
+            height: { default: null },
+            class: { default: null },
+        };
+    },
+});
 
 document.addEventListener('alpine:init', () => {
+    registerArtworkGallery(window.Alpine);
+    registerSlugFromTitle(window.Alpine);
+
     window.Alpine.data('tiptapEditor', (initialContent = '') => ({
         editor: null,
         content: initialContent || '',
@@ -9,7 +33,7 @@ document.addEventListener('alpine:init', () => {
         init() {
             this.editor = new Editor({
                 element: this.$refs.editor,
-                extensions: [StarterKit],
+                extensions: [StarterKit, ResponsiveImage],
                 content: initialContent || '<p></p>',
                 editorProps: {
                     attributes: {

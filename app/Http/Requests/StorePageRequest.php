@@ -3,8 +3,11 @@
 namespace App\Http\Requests;
 
 use App\Concerns\PageValidationRules;
+use App\Enums\PageType;
+use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Stringable;
 
 class StorePageRequest extends FormRequest
 {
@@ -16,7 +19,7 @@ class StorePageRequest extends FormRequest
     }
 
     /**
-     * @return array<string, array<int, ValidationRule|array<mixed>|string>>
+     * @return array<string, array<int, ValidationRule|Closure|Stringable|string>>
      */
     public function rules(): array
     {
@@ -29,6 +32,7 @@ class StorePageRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         $this->merge([
+            'type' => $this->input('type', PageType::Standard->value),
             'is_root' => $this->boolean('is_root'),
             'parent_id' => $this->filled('parent_id') ? $this->input('parent_id') : null,
         ]);

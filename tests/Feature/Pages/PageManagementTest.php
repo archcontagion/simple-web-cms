@@ -45,21 +45,23 @@ class PageManagementTest extends TestCase
 
         $this->actingAs($user)
             ->post(route('pages.store'), [
-                'title' => 'Hello World',
+                'title' => ['en' => 'Hello World'],
                 'slug' => 'hello-world',
-                'body' => '<p>Hello body</p>',
+                'body' => ['en' => '<p>Hello body</p>'],
                 'status' => PageStatus::Draft->value,
                 'is_root' => false,
             ])
             ->assertRedirect(route('pages.index'));
 
         $this->assertDatabaseHas('pages', [
-            'title' => 'Hello World',
             'slug' => 'hello-world',
-            'body' => '<p>Hello body</p>',
             'status' => PageStatus::Draft->value,
             'published_at' => null,
         ]);
+
+        $page = Page::query()->where('slug', 'hello-world')->firstOrFail();
+        $this->assertSame(['en' => 'Hello World'], $page->getTranslations('title'));
+        $this->assertSame(['en' => '<p>Hello body</p>'], $page->getTranslations('body'));
     }
 
     public function test_verified_users_can_publish_a_page(): void
@@ -68,9 +70,9 @@ class PageManagementTest extends TestCase
 
         $this->actingAs($user)
             ->post(route('pages.store'), [
-                'title' => 'Published Page',
+                'title' => ['en' => 'Published Page'],
                 'slug' => 'published-page',
-                'body' => '<p>Live content</p>',
+                'body' => ['en' => '<p>Live content</p>'],
                 'status' => PageStatus::Published->value,
                 'is_root' => false,
             ])
@@ -87,28 +89,27 @@ class PageManagementTest extends TestCase
     {
         $user = User::factory()->create();
         $page = Page::factory()->create([
-            'title' => 'Old Title',
+            'title' => ['en' => 'Old Title'],
             'slug' => 'old-title',
-            'body' => '<p>Old</p>',
+            'body' => ['en' => '<p>Old</p>'],
         ]);
 
         $this->actingAs($user)
             ->put(route('pages.update', $page), [
-                'title' => 'New Title',
+                'title' => ['en' => 'New Title'],
                 'slug' => 'new-title',
-                'body' => '<p>New body</p>',
+                'body' => ['en' => '<p>New body</p>'],
                 'status' => PageStatus::Published->value,
                 'is_root' => false,
             ])
             ->assertRedirect(route('pages.index'));
 
-        $this->assertDatabaseHas('pages', [
-            'id' => $page->id,
-            'title' => 'New Title',
-            'slug' => 'new-title',
-            'body' => '<p>New body</p>',
-            'status' => PageStatus::Published->value,
-        ]);
+        $page->refresh();
+
+        $this->assertSame('New Title', $page->title);
+        $this->assertSame('new-title', $page->slug);
+        $this->assertSame('<p>New body</p>', $page->body);
+        $this->assertTrue($page->isPublished());
     }
 
     public function test_verified_users_can_unpublish_a_page(): void
@@ -120,9 +121,9 @@ class PageManagementTest extends TestCase
 
         $this->actingAs($user)
             ->put(route('pages.update', $page), [
-                'title' => $page->title,
+                'title' => ['en' => $page->title],
                 'slug' => $page->slug,
-                'body' => $page->body,
+                'body' => ['en' => $page->body],
                 'status' => PageStatus::Draft->value,
                 'is_root' => false,
             ])
@@ -156,9 +157,9 @@ class PageManagementTest extends TestCase
         $this->actingAs($user)
             ->from(route('pages.create'))
             ->post(route('pages.store'), [
-                'title' => 'Another Page',
+                'title' => ['en' => 'Another Page'],
                 'slug' => 'taken',
-                'body' => '<p>Body</p>',
+                'body' => ['en' => '<p>Body</p>'],
                 'status' => PageStatus::Draft->value,
                 'is_root' => false,
             ])
@@ -169,9 +170,9 @@ class PageManagementTest extends TestCase
     public function test_published_page_can_be_viewed_by_slug(): void
     {
         $page = Page::factory()->published()->create([
-            'title' => 'Public Title',
+            'title' => ['en' => 'Public Title'],
             'slug' => 'public-title',
-            'body' => '<p>Public content</p>',
+            'body' => ['en' => '<p>Public content</p>'],
         ]);
 
         $this->get(route('pages.show', ['slug' => $page->slug]))
@@ -202,9 +203,9 @@ class PageManagementTest extends TestCase
         $this->actingAs($user)
             ->from(route('pages.create'))
             ->post(route('pages.store'), [
-                'title' => 'Dashboard Clash',
+                'title' => ['en' => 'Dashboard Clash'],
                 'slug' => 'dashboard',
-                'body' => '<p>Body</p>',
+                'body' => ['en' => '<p>Body</p>'],
                 'status' => PageStatus::Draft->value,
                 'is_root' => false,
             ])
@@ -224,9 +225,9 @@ class PageManagementTest extends TestCase
     public function test_published_root_page_is_served_at_home(): void
     {
         $page = Page::factory()->root()->create([
-            'title' => 'Welcome Home',
+            'title' => ['en' => 'Welcome Home'],
             'slug' => 'welcome',
-            'body' => '<p>Root content</p>',
+            'body' => ['en' => '<p>Root content</p>'],
         ]);
 
         $this->get(route('home'))
@@ -256,9 +257,9 @@ class PageManagementTest extends TestCase
 
         $this->actingAs($user)
             ->post(route('pages.store'), [
-                'title' => 'New Home',
+                'title' => ['en' => 'New Home'],
                 'slug' => 'new-home',
-                'body' => '<p>New root</p>',
+                'body' => ['en' => '<p>New root</p>'],
                 'status' => PageStatus::Published->value,
                 'is_root' => true,
             ])
@@ -270,6 +271,66 @@ class PageManagementTest extends TestCase
         $this->assertTrue(Page::query()->where('slug', 'new-home')->first()->is_root);
     }
 
+    public function test_make_start_page_serves_the_page_at_home_and_replaces_the_previous_one(): void
+    {
+        $previousStartPage = Page::factory()->root()->create(['slug' => 'old-start']);
+        $newStartPage = Page::factory()->published()->create([
+            'title' => ['en' => 'Welcome'],
+            'slug' => 'welcome',
+        ]);
+
+        $this->actingAs(User::factory()->create())
+            ->patch(route('pages.make-start-page', $newStartPage))
+            ->assertRedirect(route('pages.index'))
+            ->assertSessionHas('status', '“Welcome” is now the start page.');
+
+        $this->assertTrue($newStartPage->refresh()->is_root);
+        $this->assertFalse($previousStartPage->refresh()->is_root);
+        $this->get(route('home'))->assertOk()->assertSee('Welcome');
+    }
+
+    public function test_make_start_page_rejects_drafts_and_subpages(): void
+    {
+        $user = User::factory()->create();
+        $draftPage = Page::factory()->draft()->create();
+        $subpage = Page::factory()->childOf(Page::factory()->create())->create();
+
+        foreach ([$draftPage, $subpage] as $page) {
+            $this->actingAs($user)
+                ->patch(route('pages.make-start-page', $page))
+                ->assertRedirect(route('pages.index'))
+                ->assertSessionHasErrors(['start_page' => 'Only published top-level pages can be the start page.']);
+
+            $this->assertFalse($page->refresh()->is_root);
+        }
+    }
+
+    public function test_page_list_offers_make_start_page_only_for_published_top_level_pages(): void
+    {
+        $publishedPage = Page::factory()->published()->create();
+        $draftPage = Page::factory()->draft()->create();
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('pages.index'))
+            ->assertOk()
+            ->assertSee(route('pages.make-start-page', $publishedPage), false)
+            ->assertDontSee(route('pages.make-start-page', $draftPage), false);
+    }
+
+    public function test_edit_page_shows_save_buttons_above_and_below_the_form(): void
+    {
+        $page = Page::factory()->create();
+
+        $response = $this->actingAs(User::factory()->create())->get(route('pages.edit', $page));
+
+        $response->assertOk();
+        $submitButtonForPageForm = '<button type="submit"[^>]*form="page-form"';
+        $this->assertMatchesRegularExpression(
+            '/'.$submitButtonForPageForm.'.*<form id="page-form".*'.$submitButtonForPageForm.'/s',
+            $response->getContent(),
+        );
+    }
+
     public function test_draft_pages_cannot_be_set_as_root(): void
     {
         $user = User::factory()->create();
@@ -277,9 +338,9 @@ class PageManagementTest extends TestCase
         $this->actingAs($user)
             ->from(route('pages.create'))
             ->post(route('pages.store'), [
-                'title' => 'Draft Root',
+                'title' => ['en' => 'Draft Root'],
                 'slug' => 'draft-root',
-                'body' => '<p>Nope</p>',
+                'body' => ['en' => '<p>Nope</p>'],
                 'status' => PageStatus::Draft->value,
                 'is_root' => true,
             ])
@@ -305,9 +366,9 @@ class PageManagementTest extends TestCase
 
         $this->actingAs($user)
             ->post(route('pages.store'), [
-                'title' => 'Child Page',
+                'title' => ['en' => 'Child Page'],
                 'slug' => 'child-page',
-                'body' => '<p>Child body</p>',
+                'body' => ['en' => '<p>Child body</p>'],
                 'status' => PageStatus::Published->value,
                 'parent_id' => $parent->id,
                 'is_root' => false,
@@ -315,7 +376,6 @@ class PageManagementTest extends TestCase
             ->assertRedirect(route('pages.index'));
 
         $this->assertDatabaseHas('pages', [
-            'title' => 'Child Page',
             'slug' => 'child-page',
             'parent_id' => $parent->id,
             'is_root' => false,
@@ -342,9 +402,9 @@ class PageManagementTest extends TestCase
         $this->actingAs($user)
             ->from(route('pages.edit', $parent))
             ->put(route('pages.update', $parent), [
-                'title' => $parent->title,
+                'title' => ['en' => $parent->title],
                 'slug' => $parent->slug,
-                'body' => $parent->body,
+                'body' => ['en' => $parent->body],
                 'status' => $parent->status->value,
                 'parent_id' => $child->id,
                 'is_root' => false,
@@ -371,15 +431,15 @@ class PageManagementTest extends TestCase
     {
         $user = User::factory()->create();
         $parent = Page::factory()->create([
-            'title' => 'Parent Services',
+            'title' => ['en' => 'Parent Services'],
             'slug' => 'parent-services',
         ]);
         Page::factory()->childOf($parent)->create([
-            'title' => 'Child Consulting',
+            'title' => ['en' => 'Child Consulting'],
             'slug' => 'child-consulting',
         ]);
         Page::factory()->childOf($parent)->create([
-            'title' => 'Child Support',
+            'title' => ['en' => 'Child Support'],
             'slug' => 'child-support',
         ]);
 
@@ -396,7 +456,7 @@ class PageManagementTest extends TestCase
     {
         $user = User::factory()->create();
         $page = Page::factory()->create([
-            'title' => 'Standalone Page',
+            'title' => ['en' => 'Standalone Page'],
             'slug' => 'standalone-page',
         ]);
 
@@ -425,9 +485,9 @@ class PageManagementTest extends TestCase
     {
         $parent = Page::factory()->published()->create(['slug' => 'services']);
         $child = Page::factory()->published()->childOf($parent)->create([
-            'title' => 'Consulting',
+            'title' => ['en' => 'Consulting'],
             'slug' => 'consulting',
-            'body' => '<p>Consulting body</p>',
+            'body' => ['en' => '<p>Consulting body</p>'],
         ]);
 
         $this->get(route('pages.show', ['slug' => $child->slug]))

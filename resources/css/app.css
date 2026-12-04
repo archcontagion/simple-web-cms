@@ -50,6 +50,11 @@
     }
 }
 
+/* Elements marked x-cloak stay hidden until Alpine has initialised them. */
+[x-cloak] {
+    display: none !important;
+}
+
 [data-flux-field]:not(ui-radio, ui-checkbox) {
     @apply grid gap-2;
 }
@@ -75,3 +80,65 @@ select:focus[data-flux-control] {
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */
+
+/* Public artwork gallery (see resources/js/artwork-gallery.js) */
+.artwork-grid-item-entering {
+    animation: artwork-grid-item-fade-in 0.4s ease-out;
+}
+
+@keyframes artwork-grid-item-fade-in {
+    /* Opacity only: Masonry positions items with transforms while animating. */
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .artwork-grid-item-entering {
+        animation: none;
+    }
+}
+
+/* Images in page content (imported tutorial and About images, or added in the editor) */
+.prose img {
+    height: auto;
+}
+
+.prose img.image-float-right {
+    float: right;
+    width: 40%;
+    margin-top: 0;
+    margin-left: 1.5rem;
+}
+
+/* Gallery slider on phones (see resources/js/artwork-gallery.js) */
+.artwork-slider .swiper-pagination {
+    position: static;
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+}
+
+.artwork-slide-image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 70vh;
+    margin-inline: auto;
+    border-radius: 0.375rem;
+    object-fit: contain;
+}
+
+.artwork-slide-caption {
+    display: block;
+    margin-top: 0.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-zinc-600);
+}
+
+.dark .artwork-slide-caption {
+    color: var(--color-zinc-400);
+}

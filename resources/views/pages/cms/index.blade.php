@@ -39,6 +39,12 @@
             </flux:callout>
         @endif
 
+        @error('start_page')
+            <flux:callout variant="danger" icon="exclamation-triangle">
+                {{ $message }}
+            </flux:callout>
+        @enderror
+
         <div class="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-700">
             <table class="w-full text-start text-sm">
                 <thead class="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
@@ -61,7 +67,10 @@
                                 <div class="flex items-center gap-2" style="padding-inline-start: {{ $depth * 1.25 }}rem">
                                     <span>{{ $page->title }}</span>
                                     @if ($page->isRoot())
-                                        <flux:badge size="sm" color="blue">{{ __('Root') }}</flux:badge>
+                                        <flux:badge size="sm" color="blue">{{ __('Start page') }}</flux:badge>
+                                    @endif
+                                    @if ($page->type->hasEntries())
+                                        <flux:badge size="sm" color="purple">{{ $page->type->label() }}</flux:badge>
                                     @endif
                                 </div>
                             </td>
@@ -82,6 +91,24 @@
                             <td class="px-4 py-3">{{ $page->updated_at?->diffForHumans() }}</td>
                             <td class="px-4 py-3">
                                 <div class="flex items-center justify-end gap-2">
+                                    @if ($page->isPublished() && $page->parent_id === null && ! $page->isRoot())
+                                        <form method="POST" action="{{ route('pages.make-start-page', $page) }}">
+                                            @csrf
+                                            @method('PATCH')
+                                            <flux:button size="sm" variant="ghost" type="submit" icon="home">
+                                                {{ __('Make start page') }}
+                                            </flux:button>
+                                        </form>
+                                    @endif
+                                    @if ($page->type === \App\Enums\PageType::Gallery)
+                                        <flux:button size="sm" variant="ghost" :href="route('pages.artworks.index', $page)">
+                                            {{ __('Manage artworks') }}
+                                        </flux:button>
+                                    @elseif ($page->type === \App\Enums\PageType::Blog)
+                                        <flux:button size="sm" variant="ghost" :href="route('pages.posts.index', $page)">
+                                            {{ __('Manage posts') }}
+                                        </flux:button>
+                                    @endif
                                     <flux:button
                                         size="sm"
                                         variant="ghost"

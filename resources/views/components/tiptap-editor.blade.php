@@ -4,13 +4,18 @@
     'name' => 'body',
 ])
 
+@php
+    // Field names like "body[en]" are stored as "body.en" in old input and the error bag.
+    $inputKey = str_replace(['[', ']'], ['.', ''], $name);
+@endphp
+
 <div {{ $attributes->class('space-y-2') }}>
     @if ($label)
         <flux:label>{{ $label }}</flux:label>
     @endif
 
     <div
-        x-data="tiptapEditor(@js(old($name, $content)))"
+        x-data="tiptapEditor(@js(old($inputKey, $content)))"
         class="overflow-hidden rounded-lg border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900"
     >
         <input type="hidden" name="{{ $name }}" x-model="content" />
@@ -81,7 +86,7 @@
         <div x-ref="editor"></div>
     </div>
 
-    @error($name)
-        <flux:error name="{{ $name }}" />
+    @error($inputKey)
+        <flux:error name="{{ $inputKey }}" />
     @enderror
 </div>
