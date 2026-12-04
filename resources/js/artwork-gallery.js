@@ -5,6 +5,7 @@ import { A11y, Keyboard, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/a11y';
 import 'swiper/css/pagination';
+import { observeLazyImages } from './lazy-images';
 
 /**
  * Filters are applied in this order. Choosing a filter resets the ones after it
@@ -43,6 +44,8 @@ export function registerArtworkGallery(Alpine) {
         let artworkSlider = null;
         let mobileMediaQuery = null;
         let onScreenSizeChange = null;
+        let stopObservingLazyImages = () => {};
+        let isMasonryLayoutScheduled = false;
 
         return {
             selectedFilters: { category: '', medium: '', year: '' },
@@ -54,6 +57,12 @@ export function registerArtworkGallery(Alpine) {
                 this.readFiltersFromUrl();
                 this.updateItemVisibility({ animateEntering: false });
 
+                // Thumbnails beyond the first rows load only when they get near the viewport.
+                stopObservingLazyImages = observeLazyImages(
+                    Array.from(this.$refs.grid.querySelectorAll('img[data-lazy-src]')),
+                    () => this.scheduleMasonryLayout(),
+                );
+
                 mobileMediaQuery = window.matchMedia(MOBILE_MEDIA_QUERY);
                 onScreenSizeChange = () => this.applyLayoutForScreenSize();
                 mobileMediaQuery.addEventListener('change', onScreenSizeChange);
@@ -63,6 +72,7 @@ export function registerArtworkGallery(Alpine) {
 
             destroy() {
                 mobileMediaQuery?.removeEventListener('change', onScreenSizeChange);
+                stopObservingLazyImages();
                 this.destroyMasonry();
                 this.destroySlider();
             },
@@ -101,6 +111,22 @@ export function registerArtworkGallery(Alpine) {
                 // Items reserve space via aspect-ratio, but re-layout as images arrive in case
                 // stored dimensions are missing.
                 imagesLoaded(this.$refs.grid).on('progress', () => masonryLayout?.layout());
+            },
+
+            /**
+             * Re-layout once per animation frame when several lazy images finish at once
+             * (only needed for images whose dimensions were not stored at upload).
+             */
+            scheduleMasonryLayout() {
+                if (masonryLayout === null || isMasonryLayoutScheduled) {
+                    return;
+                }
+
+                isMasonryLayoutScheduled = true;
+                requestAnimationFrame(() => {
+                    isMasonryLayoutScheduled = false;
+                    masonryLayout?.layout();
+                });
             },
 
             destroyMasonry() {
@@ -202,6 +228,18 @@ export function registerArtworkGallery(Alpine) {
                 return artworkItems.some(
                     (item) => item.dataset[filterName] === value && this.itemMatches(item, precedingFilterNames),
                 );
+            },
+
+            /**
+             * The dropdown options (value/label pairs from the server) that match at least one
+             * artwork under the filters before this one.
+             */
+            availableOptions(filterName, options) {
+                return options.filter((option) => this.isOptionAvailable(filterName, option.value));
+            },
+
+            get hasActiveFilter() {
+                return FILTER_ORDER.some((filterName) => this.selectedFilters[filterName] !== '');
             },
 
             get visibleItemCount() {

@@ -55,6 +55,35 @@ class GalleryPublicTest extends TestCase
             ->assertDontSee('Draft Only Category');
     }
 
+    public function test_first_thumbnails_load_immediately_and_later_ones_lazily_with_noscript_fallback(): void
+    {
+        $galleryPage = Page::factory()->gallery()->create(['slug' => 'gallery']);
+        Artwork::factory()->for($galleryPage)->count(10)->sequence(
+            fn ($sequence) => ['created_on' => sprintf('20%02d-01-01', 20 - $sequence->index)],
+        )->create();
+
+        $galleryHtml = $this->get('/gallery')->assertOk()->getContent();
+
+        $this->assertSame(1, substr_count($galleryHtml, 'fetchpriority="high"'));
+        $this->assertSame(2, substr_count($galleryHtml, 'data-lazy-src='));
+        $this->assertSame(2, substr_count($galleryHtml, '<noscript>') - 1, 'One <noscript> per lazy thumbnail, plus the style that hides the placeholders.');
+    }
+
+    public function test_year_and_medium_dropdowns_offer_only_used_values_newest_year_first(): void
+    {
+        $galleryPage = Page::factory()->gallery()->create(['slug' => 'gallery']);
+        $inkMedium = ArtworkMedium::factory()->create(['name' => ['en' => 'Ink'], 'slug' => 'ink']);
+        ArtworkMedium::factory()->create(['name' => ['en' => 'Unused Medium'], 'slug' => 'unused-medium']);
+        Artwork::factory()->for($galleryPage)->create(['created_on' => '2015-03-01', 'artwork_medium_id' => $inkMedium->id]);
+        Artwork::factory()->for($galleryPage)->create(['created_on' => '2019-07-01']);
+        Artwork::factory()->for($galleryPage)->draft()->create(['created_on' => '2022-01-01']);
+
+        $this->get('/gallery')
+            ->assertOk()
+            ->assertViewHas('yearOptions', [2019, 2015])
+            ->assertViewHas('mediumOptions', ['ink' => 'Ink']);
+    }
+
     public function test_artwork_page_renders_details_of_published_artwork(): void
     {
         $galleryPage = Page::factory()->gallery()->create(['slug' => 'gallery']);

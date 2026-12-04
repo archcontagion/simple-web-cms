@@ -1,9 +1,25 @@
 @php
-    $filterGroups = [
-        'category' => ['label' => __('Category'), 'options' => $categoryOptions],
-        'medium' => ['label' => __('Medium'), 'options' => $mediumOptions],
-        'year' => ['label' => __('Year'), 'options' => collect($yearOptions)->mapWithKeys(fn (int $year) => [(string) $year => (string) $year])->all()],
+    // Medium and year are dropdowns whose options the gallery script narrows down to the
+    // values that exist for the current selection. Lists (not keyed objects) keep the order:
+    // JavaScript would sort numeric keys like years ascending.
+    $dropdownFilters = [
+        'medium' => [
+            'label' => __('Medium'),
+            'allLabel' => __('All media'),
+            'options' => collect($mediumOptions)->map(fn (string $label, string $value) => ['value' => $value, 'label' => $label])->values()->all(),
+        ],
+        'year' => [
+            'label' => __('Year'),
+            'allLabel' => __('All years'),
+            'options' => collect($yearOptions)->map(fn (int $year) => ['value' => (string) $year, 'label' => (string) $year])->values()->all(),
+        ],
     ];
+    // The first rows are visible right away, so they load immediately; the rest load
+    // shortly before they scroll into view (resources/js/lazy-images.js).
+    $immediatelyLoadedThumbnailCount = 8;
+    $thumbnailSizes = '(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw';
+    $selectedPillClasses = 'border-zinc-900 bg-zinc-900 text-white dark:border-white dark:bg-white dark:text-zinc-900';
+    $unselectedPillClasses = 'border-zinc-300 hover:border-zinc-500 dark:border-zinc-600';
 @endphp
 
 <x-layouts::public
@@ -23,44 +39,76 @@
             @endif
         </header>
 
+        {{-- Without JavaScript the <noscript> copies are shown instead of the lazy placeholders. --}}
+        <noscript><style>.artwork-lazy-image { display: none; }</style></noscript>
+
         @if ($artworks->isEmpty())
             <p class="text-zinc-500">{{ __('No artworks yet.') }}</p>
         @else
             <div x-data="artworkGallery" class="space-y-6">
-                <div class="space-y-3" role="group" aria-label="{{ __('Filter artworks') }}">
-                    @foreach ($filterGroups as $filterName => $filterGroup)
-                        @continue($filterGroup['options'] === [])
-
-                        <div class="flex flex-wrap items-center gap-2 text-sm">
-                            <span class="w-24 shrink-0 font-medium text-zinc-500">{{ $filterGroup['label'] }}</span>
-
+                {{--
+                    One row on larger screens: category buttons, then medium and year dropdowns, the
+                    result count and a reset. On phones the categories scroll sideways in one line.
+                --}}
+                <div class="flex flex-col gap-3 text-sm lg:flex-row lg:items-center" role="group" aria-label="{{ __('Filter artworks') }}">
+                    @if ($categoryOptions !== [])
+                        <div class="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0">
                             <button
                                 type="button"
-                                class="rounded-full border px-3 py-1 transition-colors"
-                                x-bind:class="isSelected(@js($filterName), '') ? 'border-zinc-900 bg-zinc-900 text-white dark:border-white dark:bg-white dark:text-zinc-900' : 'border-zinc-300 hover:border-zinc-500 dark:border-zinc-600'"
-                                x-bind:aria-pressed="isSelected(@js($filterName), '')"
-                                x-on:click="selectFilter(@js($filterName), '')"
+                                class="shrink-0 rounded-full border px-3 py-1 transition-colors"
+                                x-bind:class="isSelected('category', '') ? @js($selectedPillClasses) : @js($unselectedPillClasses)"
+                                x-bind:aria-pressed="isSelected('category', '')"
+                                x-on:click="selectFilter('category', '')"
                             >
                                 {{ __('All') }}
                             </button>
 
-                            @foreach ($filterGroup['options'] as $optionValue => $optionLabel)
+                            @foreach ($categoryOptions as $categorySlug => $categoryName)
                                 <button
                                     type="button"
-                                    class="rounded-full border px-3 py-1 transition-colors"
-                                    x-show="isOptionAvailable(@js($filterName), @js((string) $optionValue))"
-                                    x-bind:class="isSelected(@js($filterName), @js((string) $optionValue)) ? 'border-zinc-900 bg-zinc-900 text-white dark:border-white dark:bg-white dark:text-zinc-900' : 'border-zinc-300 hover:border-zinc-500 dark:border-zinc-600'"
-                                    x-bind:aria-pressed="isSelected(@js($filterName), @js((string) $optionValue))"
-                                    x-on:click="selectFilter(@js($filterName), @js((string) $optionValue))"
+                                    class="shrink-0 rounded-full border px-3 py-1 transition-colors"
+                                    x-bind:class="isSelected('category', @js((string) $categorySlug)) ? @js($selectedPillClasses) : @js($unselectedPillClasses)"
+                                    x-bind:aria-pressed="isSelected('category', @js((string) $categorySlug))"
+                                    x-on:click="selectFilter('category', @js((string) $categorySlug))"
                                 >
-                                    {{ $optionLabel }}
+                                    {{ $categoryName }}
                                 </button>
                             @endforeach
                         </div>
-                    @endforeach
-                </div>
+                    @endif
 
-                <p class="sr-only" aria-live="polite" x-text="@js(__(':count artworks shown')).replace(':count', visibleItemCount)"></p>
+                    <div class="flex flex-wrap items-center gap-2 lg:ms-auto">
+                        @foreach ($dropdownFilters as $filterName => $dropdownFilter)
+                            @continue($dropdownFilter['options'] === [])
+
+                            <label class="sr-only" for="artwork-filter-{{ $filterName }}">{{ $dropdownFilter['label'] }}</label>
+                            <select
+                                id="artwork-filter-{{ $filterName }}"
+                                class="rounded-full border border-zinc-300 bg-white py-1 ps-3 pe-8 text-sm dark:border-zinc-600 dark:bg-zinc-900"
+                                x-bind:class="! isSelected(@js($filterName), '') && @js('border-zinc-900 dark:border-white')"
+                                x-on:change="selectFilter(@js($filterName), $event.target.value)"
+                            >
+                                <option value="" x-bind:selected="isSelected(@js($filterName), '')">{{ $dropdownFilter['allLabel'] }}</option>
+                                {{-- Without JavaScript this list stays empty and the grid simply shows everything. --}}
+                                <template x-for="option in availableOptions(@js($filterName), @js($dropdownFilter['options']))" x-bind:key="option.value">
+                                    <option x-bind:value="option.value" x-bind:selected="isSelected(@js($filterName), option.value)" x-text="option.label"></option>
+                                </template>
+                            </select>
+                        @endforeach
+
+                        <span class="ms-1 text-zinc-500" aria-live="polite" x-text="visibleItemCount === 1 ? @js(__(':count artwork')).replace(':count', 1) : @js(__(':count artworks')).replace(':count', visibleItemCount)"></span>
+
+                        <button
+                            type="button"
+                            class="text-zinc-500 underline-offset-4 hover:text-zinc-900 hover:underline dark:hover:text-zinc-100"
+                            x-show="hasActiveFilter"
+                            x-cloak
+                            x-on:click="selectFilter('category', '')"
+                        >
+                            {{ __('Reset') }}
+                        </button>
+                    </div>
+                </div>
 
                 {{-- Phones: the script builds the slides from the grid items below. --}}
                 <div x-ref="slider" x-show="isSliderActive" x-cloak class="swiper artwork-slider">
@@ -74,8 +122,12 @@
 
                     @foreach ($artworks as $artwork)
                         @php
+                            $thumbnailSrc = $artwork->imageUrl(\App\Models\Artwork::THUMBNAIL_CONVERSION);
+                            $thumbnailSrcset = $artwork->imageSrcset(\App\Models\Artwork::THUMBNAIL_CONVERSION);
+                            $aspectRatio = $artwork->imageAspectRatio();
+                            $loadsImmediately = $loop->index < $immediatelyLoadedThumbnailCount;
                             // The slider shows images at almost full phone width, so it uses the large version.
-                            $slideSrcset = $artwork->imageSrcset(\App\Models\Artwork::LARGE_CONVERSION) ?: $artwork->imageSrcset(\App\Models\Artwork::THUMBNAIL_CONVERSION);
+                            $slideSrcset = $artwork->imageSrcset(\App\Models\Artwork::LARGE_CONVERSION) ?: $thumbnailSrcset;
                         @endphp
                         <a
                             data-artwork-item
@@ -88,19 +140,38 @@
                             href="{{ $artwork->publicUrl() }}"
                             class="group block w-1/2 p-2 sm:w-1/3 lg:w-1/4"
                         >
-                            <img
-                                src="{{ $artwork->imageUrl(\App\Models\Artwork::THUMBNAIL_CONVERSION) }}"
-                                @if ($thumbnailSrcset = $artwork->imageSrcset(\App\Models\Artwork::THUMBNAIL_CONVERSION))
-                                    srcset="{{ $thumbnailSrcset }}"
-                                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                            {{-- The wrapper reserves the image's space (aspect ratio) and shows a grey placeholder while it loads. --}}
+                            <span
+                                class="block overflow-hidden rounded-md bg-zinc-100 transition-opacity group-hover:opacity-85 dark:bg-zinc-800"
+                                @if ($aspectRatio) style="aspect-ratio: {{ $aspectRatio }}" @endif
+                            >
+                                @if ($loadsImmediately)
+                                    <img
+                                        src="{{ $thumbnailSrc }}"
+                                        @if ($thumbnailSrcset) srcset="{{ $thumbnailSrcset }}" sizes="{{ $thumbnailSizes }}" @endif
+                                        alt="{{ $artwork->title }}"
+                                        @if ($loop->first) fetchpriority="high" @endif
+                                        class="h-full w-full object-cover"
+                                    />
+                                @else
+                                    <img
+                                        data-lazy-src="{{ $thumbnailSrc }}"
+                                        @if ($thumbnailSrcset) data-lazy-srcset="{{ $thumbnailSrcset }}" sizes="{{ $thumbnailSizes }}" @endif
+                                        alt="{{ $artwork->title }}"
+                                        class="artwork-lazy-image h-full w-full object-cover"
+                                    />
+                                    {{-- Without JavaScript (and for crawlers that do not run it) the real image is used. --}}
+                                    <noscript>
+                                        <img
+                                            src="{{ $thumbnailSrc }}"
+                                            @if ($thumbnailSrcset) srcset="{{ $thumbnailSrcset }}" sizes="{{ $thumbnailSizes }}" @endif
+                                            alt="{{ $artwork->title }}"
+                                            loading="lazy"
+                                            class="h-full w-full object-cover"
+                                        />
+                                    </noscript>
                                 @endif
-                                @if ($aspectRatio = $artwork->imageAspectRatio())
-                                    style="aspect-ratio: {{ $aspectRatio }}"
-                                @endif
-                                alt="{{ $artwork->title }}"
-                                loading="lazy"
-                                class="w-full rounded-md bg-zinc-100 object-cover transition-opacity group-hover:opacity-85 dark:bg-zinc-800"
-                            />
+                            </span>
                             <span class="mt-1 block truncate text-sm text-zinc-600 dark:text-zinc-400">{{ $artwork->title }}</span>
                         </a>
                     @endforeach

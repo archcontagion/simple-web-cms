@@ -142,3 +142,19 @@ select:focus[data-flux-control] {
 .dark .artwork-slide-caption {
     color: var(--color-zinc-400);
 }
+
+/* Lazily loaded gallery thumbnails fade in once loaded (see resources/js/lazy-images.js) */
+.artwork-lazy-image {
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+}
+
+.artwork-lazy-image.is-loaded {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .artwork-lazy-image {
+        transition: none;
+    }
+}

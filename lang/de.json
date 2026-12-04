@@ -1,6 +1,9 @@
 {
-    ":count artworks shown": ":count Werke angezeigt",
+    ":count artwork": ":count Werk",
+    ":count artworks": ":count Werke",
     "All": "Alle",
+    "All media": "Alle Techniken",
+    "All years": "Alle Jahre",
     "Back to :page": "Zurück zu :page",
     "Back to overview": "Zurück zur Übersicht",
     "Category": "Kategorie",
@@ -14,6 +17,7 @@
     "No posts yet.": "Noch keine Beiträge.",
     "Previous": "Zurück",
     "Read more": "Weiterlesen",
+    "Reset": "Zurücksetzen",
     "View full size": "In voller Größe ansehen",
     "Year": "Jahr"
 }
