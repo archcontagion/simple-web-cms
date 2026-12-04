@@ -4,7 +4,7 @@ A Laravel application based on the Livewire starter kit, extended with a simple 
 
 ## Stack
 
-- PHP 8.3+, Laravel 13
+- PHP 8.6, Laravel 13
 - Livewire 4 + Flux (auth, settings, UI components)
 - Fortify (authentication)
 - TipTap (rich text for page bodies)
@@ -20,7 +20,7 @@ A Laravel application based on the Livewire starter kit, extended with a simple 
 
 ## Requirements
 
-- PHP 8.3+ with extensions required by Laravel
+- PHP 8.6 with extensions required by Laravel
 - Composer
 - Node.js 20+ and [pnpm](https://pnpm.io/)
 

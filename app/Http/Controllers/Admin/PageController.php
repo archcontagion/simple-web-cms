@@ -19,15 +19,15 @@ class PageController extends Controller
         $pageRows = Page::treeRows();
 
         $pagesForDeletion = Page::query()
-            ->with(['children' => fn($query) => $query->orderBy('title')])
+            ->with(['children' => fn ($query) => $query->orderBy('title')])
             ->withCount('children')
             ->get()
             ->keyBy('id')
-            ->map(fn(Page $page) => [
+            ->map(fn (Page $page) => [
                 'id' => $page->id,
                 'title' => $page->title,
                 'children_count' => $page->children_count,
-                'children' => $page->children->map(fn(Page $child) => [
+                'children' => $page->children->map(fn (Page $child) => [
                     'id' => $child->id,
                     'title' => $child->title,
                 ])->values()->all(),
