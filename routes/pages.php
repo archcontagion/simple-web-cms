@@ -1,8 +1,10 @@
 <?php
 
+use App\Enums\NavigationLocation;
 use App\Http\Controllers\Admin\ArtworkController;
 use App\Http\Controllers\Admin\ArtworkMediumController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\NavigationController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PostController;
 use Illuminate\Support\Facades\Route;
@@ -15,6 +17,11 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
     Route::put('pages/{page}', [PageController::class, 'update'])->name('pages.update');
     Route::delete('pages/{page}', [PageController::class, 'destroy'])->name('pages.destroy');
     Route::patch('pages/{page}/start-page', [PageController::class, 'makeStartPage'])->name('pages.make-start-page');
+
+    // Header and footer menus, edited on the dashboard.
+    Route::put('navigation/{location}', [NavigationController::class, 'update'])
+        ->whereIn('location', array_column(NavigationLocation::cases(), 'value'))
+        ->name('navigation.update');
 
     // Artworks of a gallery page; scoped bindings ensure {artwork} belongs to {page}.
     Route::scopeBindings()->controller(ArtworkController::class)->group(function () {

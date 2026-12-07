@@ -60,6 +60,10 @@ class ArtworkManagementTest extends TestCase
         $image = $artwork->image();
         $this->assertNotNull($image);
         $this->assertNotSame('', $artwork->imageSrcset(Artwork::THUMBNAIL_CONVERSION));
+        $this->assertStringEndsWith('.avif', $image->getPath(Artwork::THUMBNAIL_CONVERSION));
+        $this->assertStringEndsWith('.avif', $image->getPath(Artwork::LARGE_CONVERSION));
+        $this->assertSame('image/avif', mime_content_type($image->getPath(Artwork::LARGE_CONVERSION)));
+        $this->assertStringContainsString('.avif', $artwork->imageSrcset(Artwork::THUMBNAIL_CONVERSION));
         $this->assertSame([480, 240], array_slice(getimagesize($image->getPath(Artwork::THUMBNAIL_CONVERSION)), 0, 2));
         $this->assertSame([1600, 800], array_slice(getimagesize($image->getPath(Artwork::LARGE_CONVERSION)), 0, 2));
     }

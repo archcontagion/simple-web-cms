@@ -108,16 +108,22 @@ class Artwork extends Model implements HasMedia
      *
      * The thumbnail is generated during the upload, so the gallery never shows the
      * full-size original; the large version is generated on the queue.
+     *
+     * All conversions are saved as AVIF (much smaller than JPEG/PNG at the same
+     * quality); the responsive variants inherit that format. The original upload
+     * is kept unchanged.
      */
     public function registerMediaConversions(?Media $media = null): void
     {
         $this->addMediaConversion(self::THUMBNAIL_CONVERSION)
             ->nonQueued()
             ->withResponsiveImages()
+            ->format('avif')
             ->fit(Fit::Max, 480, 1600);
 
         $this->addMediaConversion(self::LARGE_CONVERSION)
             ->withResponsiveImages()
+            ->format('avif')
             ->fit(Fit::Max, 1600, 1600);
     }
 

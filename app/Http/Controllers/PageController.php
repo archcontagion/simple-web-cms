@@ -10,6 +10,7 @@ use App\Models\Page;
 use App\Models\Post;
 use App\Support\GalleryFilter;
 use App\Support\LocalizedUrl;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Http\RedirectResponse;
@@ -68,15 +69,50 @@ class PageController extends Controller
         $viewData = match ($page->type) {
             PageType::Standard => [],
             PageType::Gallery => $this->galleryOverviewData($page),
-            PageType::Blog => [
-                'posts' => $page->posts()
-                    ->published()
-                    ->newestFirst()
-                    ->paginate(config('cms.posts_per_page', 10)),
-            ],
+            PageType::Blog => $this->blogOverviewData($page),
         };
 
         return view($page->type->publicViewName(), ['page' => $page, ...$viewData]);
+    }
+
+    /**
+     * One page of posts plus a table of contents of all posts. Each contents entry
+     * jumps to the post's anchor on the list page that shows it: within the current
+     * page just "#post-…", otherwise "?page=3#post-…".
+     *
+     * @return array{posts: LengthAwarePaginator<int, Post>, tableOfContents: list<array{title: string, url: string, anchor: string}>}
+     */
+    private function blogOverviewData(Page $page): array
+    {
+        $postsPerPage = (int) config('cms.posts_per_page', 10);
+        $posts = $page->posts()->published()->newestFirst()->paginate($postsPerPage);
+
+        $allPostSummaries = $page->posts()->published()->newestFirst()->get(['id', 'title', 'slug']);
+        $tableOfContents = [];
+
+        foreach ($allPostSummaries->values() as $position => $postSummary) {
+            $listPageNumber = intdiv($position, $postsPerPage) + 1;
+            $anchor = Post::anchorFor($postSummary->slug);
+
+            if ($listPageNumber === $posts->currentPage()) {
+                $listPageUrl = '';
+            } elseif ($listPageNumber === 1) {
+                $listPageUrl = $page->publicUrl();
+            } else {
+                $listPageUrl = $page->publicUrlWithQuery(['page' => $listPageNumber]);
+            }
+
+            $tableOfContents[] = [
+                'title' => $postSummary->title,
+                'url' => $listPageUrl.'#'.$anchor,
+                'anchor' => $anchor,
+            ];
+        }
+
+        return [
+            'posts' => $posts,
+            'tableOfContents' => $tableOfContents,
+        ];
     }
 
     /**

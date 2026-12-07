@@ -123,6 +123,14 @@ class Post extends Model
     }
 
     /**
+     * Id of the post's section on the blog list page, used by the table of contents.
+     */
+    public static function anchorFor(string $slug): string
+    {
+        return 'post-'.$slug;
+    }
+
+    /**
      * Public URL in the given language (default: the current one).
      */
     public function publicUrl(?string $locale = null): string

@@ -9,7 +9,13 @@
 ])
 
 <div {{ $attributes->class('flex items-center gap-2') }}>
-    <flux:button variant="primary" type="submit" form="{{ $form }}">{{ $submitLabel }}</flux:button>
+    {{-- "!" makes the hover colour win over Flux's own (barely visible) primary hover. --}}
+    <flux:button
+        variant="primary"
+        type="submit"
+        form="{{ $form }}"
+        class="cursor-pointer hover:bg-zinc-600! dark:hover:bg-zinc-300!"
+    >{{ $submitLabel }}</flux:button>
     <flux:button variant="filled" :href="$cancelUrl">{{ __('Cancel') }}</flux:button>
     {{ $slot }}
 </div>

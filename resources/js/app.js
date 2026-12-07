@@ -2,6 +2,7 @@ import { Editor } from '@tiptap/core';
 import Image from '@tiptap/extension-image';
 import StarterKit from '@tiptap/starter-kit';
 import { registerArtworkGallery } from './artwork-gallery';
+import { registerNavigationEditor } from './navigation-editor';
 import { registerSlugFromTitle } from './slug-from-title';
 
 /**
@@ -24,6 +25,7 @@ const ResponsiveImage = Image.extend({
 
 document.addEventListener('alpine:init', () => {
     registerArtworkGallery(window.Alpine);
+    registerNavigationEditor(window.Alpine);
     registerSlugFromTitle(window.Alpine);
 
     window.Alpine.data('tiptapEditor', (initialContent = '') => ({

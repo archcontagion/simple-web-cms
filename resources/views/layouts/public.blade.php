@@ -11,6 +11,7 @@
 ])
 
 @php
+    use App\Enums\NavigationLocation;
     use App\Support\LocalizedUrl;
     use App\Support\TranslatedInput;
 
@@ -50,10 +51,12 @@
     </head>
     <body class="min-h-screen bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100">
         <header class="border-b border-zinc-200 dark:border-zinc-700">
-            <div class="mx-auto flex {{ $containerWidthClass }} items-center justify-between gap-4 px-6 py-4">
+            <div class="mx-auto flex {{ $containerWidthClass }} flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-4">
                 <a href="{{ LocalizedUrl::route('home') }}" class="font-medium">
                     {{ config('app.name', 'Laravel') }}
                 </a>
+
+                <x-site-navigation :location="NavigationLocation::Header" class="flex-1" />
 
                 <nav class="flex items-center gap-3 text-sm">
                     <div class="flex items-center gap-1" aria-label="{{ __('Language') }}">
@@ -90,6 +93,14 @@
         <main class="mx-auto {{ $containerWidthClass }} px-6 py-10">
             {{ $slot }}
         </main>
+
+        <footer class="border-t border-zinc-200 dark:border-zinc-700">
+            <div class="mx-auto flex {{ $containerWidthClass }} flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-6 text-sm text-zinc-600 dark:text-zinc-400">
+                <x-site-navigation :location="NavigationLocation::Footer" />
+
+                <span>&copy; {{ now()->year }} {{ config('app.name') }}</span>
+            </div>
+        </footer>
 
         @fluxScripts
     </body>

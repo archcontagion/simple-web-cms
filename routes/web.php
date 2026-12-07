@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\NavigationController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\SetLocaleFromUrl;
@@ -8,7 +9,8 @@ use App\Support\TranslatedInput;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+    // The dashboard is the header/footer navigation editor.
+    Route::get('dashboard', [NavigationController::class, 'edit'])->name('dashboard');
 });
 
 require __DIR__.'/settings.php';
