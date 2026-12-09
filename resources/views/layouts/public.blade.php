@@ -1,7 +1,5 @@
 @props([
     'title' => null,
-    // Wide pages (e.g. the gallery) use more of the screen than text pages.
-    'wide' => false,
     // Plain-text summary for search results and link previews.
     'description' => null,
     // Absolute image URL for link previews (Open Graph / Twitter cards).
@@ -14,8 +12,6 @@
     use App\Enums\NavigationLocation;
     use App\Support\LocalizedUrl;
     use App\Support\TranslatedInput;
-
-    $containerWidthClass = $wide ? 'max-w-7xl' : 'max-w-3xl';
 
     // Gallery filters (?category=…) show the same content as the clean URL, so canonical
     // and language alternates keep only the blog pagination parameter.
@@ -50,57 +46,61 @@
         @endif
     </head>
     <body class="min-h-screen bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100">
-        <header class="border-b border-zinc-200 dark:border-zinc-700">
-            <div class="mx-auto flex {{ $containerWidthClass }} flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-4">
-                <a href="{{ LocalizedUrl::route('home') }}" class="font-medium">
-                    {{ config('app.name', 'Laravel') }}
-                </a>
+        {{-- One container for every public page; its maximum width is the "site" size in resources/css/app.css. --}}
+        <div class="mx-auto max-w-site">
+            <header class="border-b border-zinc-200 dark:border-zinc-700">
+                <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-4">
+                    <a href="{{ LocalizedUrl::route('home') }}" class="flex items-center gap-2 font-medium">
+                        <x-app-logo-icon class="size-6 shrink-0" />
+                        {{ config('app.name', 'Laravel') }}
+                    </a>
 
-                <x-site-navigation :location="NavigationLocation::Header" class="flex-1" />
+                    <x-site-navigation :location="NavigationLocation::Header" class="flex-1" />
 
-                <nav class="flex items-center gap-3 text-sm">
-                    <div class="flex items-center gap-1" aria-label="{{ __('Language') }}">
-                        @foreach (TranslatedInput::supportedLocales() as $locale)
-                            {{-- The same page in the other language; data-language-switch lets the gallery script carry its filters over. --}}
-                            <a
-                                href="{{ LocalizedUrl::currentPage($locale) }}"
-                                hreflang="{{ $locale }}"
-                                lang="{{ $locale }}"
-                                data-language-switch"
-                                @class([
-                                    'rounded px-1.5 py-0.5 uppercase',
-                                    'bg-zinc-100 font-semibold dark:bg-zinc-800' => app()->getLocale() === $locale,
-                                    'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100' => app()->getLocale() !== $locale,
-                                ])
-                                @if (app()->getLocale() === $locale) aria-current="true" @endif
-                            >{{ $locale }}</a>
-                        @endforeach
-                    </div>
+                    <nav class="flex items-center gap-3 text-sm">
+                        <div class="flex items-center gap-1" aria-label="{{ __('Language') }}">
+                            @foreach (TranslatedInput::supportedLocales() as $locale)
+                                {{-- The same page in the other language; data-language-switch lets the gallery script carry its filters over. --}}
+                                <a
+                                    href="{{ LocalizedUrl::currentPage($locale) }}"
+                                    hreflang="{{ $locale }}"
+                                    lang="{{ $locale }}"
+                                    data-language-switch
+                                    @class([
+                                        'rounded px-1.5 py-0.5 uppercase',
+                                        'bg-zinc-100 font-semibold dark:bg-zinc-800' => app()->getLocale() === $locale,
+                                        'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100' => app()->getLocale() !== $locale,
+                                    ])
+                                    @if (app()->getLocale() === $locale) aria-current="true" @endif
+                                >{{ $locale }}</a>
+                            @endforeach
+                        </div>
 
-                    @auth
-                        <a href="{{ route('dashboard') }}" class="underline-offset-4 hover:underline">
-                            {{ __('Dashboard') }}
-                        </a>
-                    @else
-                        <a href="{{ route('login') }}" class="underline-offset-4 hover:underline">
-                            {{ __('Log in') }}
-                        </a>
-                    @endauth
-                </nav>
-            </div>
-        </header>
+                        @auth
+                            <a href="{{ route('dashboard') }}" class="underline-offset-4 hover:underline">
+                                {{ __('Dashboard') }}
+                            </a>
+                        @else
+                            <a href="{{ route('login') }}" class="underline-offset-4 hover:underline">
+                                {{ __('Log in') }}
+                            </a>
+                        @endauth
+                    </nav>
+                </div>
+            </header>
 
-        <main class="mx-auto {{ $containerWidthClass }} px-6 py-10">
-            {{ $slot }}
-        </main>
+            <main class="px-6 py-10">
+                {{ $slot }}
+            </main>
 
-        <footer class="border-t border-zinc-200 dark:border-zinc-700">
-            <div class="mx-auto flex {{ $containerWidthClass }} flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-6 text-sm text-zinc-600 dark:text-zinc-400">
-                <x-site-navigation :location="NavigationLocation::Footer" />
+            <footer class="border-t border-zinc-200 dark:border-zinc-700">
+                <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-6 text-sm text-zinc-600 dark:text-zinc-400">
+                    <x-site-navigation :location="NavigationLocation::Footer" />
 
-                <span>&copy; {{ now()->year }} {{ config('app.name') }}</span>
-            </div>
-        </footer>
+                    <span>&copy; {{ now()->year }} {{ config('app.name') }}</span>
+                </div>
+            </footer>
+        </div>
 
         @fluxScripts
     </body>

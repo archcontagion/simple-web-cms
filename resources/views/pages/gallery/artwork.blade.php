@@ -10,7 +10,6 @@
     :description="filled($artwork->description) ? \App\Support\MetaText::fromHtml($artwork->description) : $artwork->title"
     :image="$artwork->imageUrl(Artwork::LARGE_CONVERSION)"
     open-graph-type="article"
-    wide
 >
     <article class="space-y-6">
         <nav class="flex flex-wrap items-center justify-between gap-4 text-sm">
@@ -49,7 +48,7 @@
             </a>
 
             <figcaption class="mx-auto max-w-3xl space-y-3">
-                <h1 class="text-2xl font-semibold tracking-tight">{{ $artwork->title }}</h1>
+                <h1 class="text-fluid-2xl font-semibold tracking-tight">{{ $artwork->title }}</h1>
 
                 <dl class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-zinc-500">
                     @if ($artwork->category)

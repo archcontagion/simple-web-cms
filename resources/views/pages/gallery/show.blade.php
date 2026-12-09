@@ -26,11 +26,10 @@
     :title="$page->title"
     :description="\App\Support\MetaText::fromHtml($page->body)"
     :image="$artworks->first()?->imageUrl(\App\Models\Artwork::LARGE_CONVERSION)"
-    wide
 >
     <article class="space-y-8">
         <header class="space-y-4">
-            <h1 class="text-3xl font-semibold tracking-tight">{{ $page->title }}</h1>
+            <h1 class="text-fluid-3xl font-semibold tracking-tight">{{ $page->title }}</h1>
 
             @if (filled($page->body))
                 <div class="prose prose-zinc dark:prose-invert max-w-3xl">

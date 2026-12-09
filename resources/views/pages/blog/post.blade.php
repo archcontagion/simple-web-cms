@@ -5,7 +5,7 @@
         </a>
 
         <header class="space-y-2">
-            <h1 class="text-3xl font-semibold tracking-tight">{{ $post->title }}</h1>
+            <h1 class="text-fluid-3xl font-semibold tracking-tight">{{ $post->title }}</h1>
             <time datetime="{{ $post->published_at?->toDateString() }}" class="block text-sm text-zinc-500">
                 {{ $post->published_at?->locale(app()->getLocale())->isoFormat('LL') }}
             </time>

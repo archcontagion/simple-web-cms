@@ -1,7 +1,7 @@
 <x-layouts::public :title="$page->title" :description="\App\Support\MetaText::fromHtml($page->body)">
     <article class="space-y-8">
         <header class="space-y-4">
-            <h1 class="text-3xl font-semibold tracking-tight">{{ $page->title }}</h1>
+            <h1 class="text-fluid-3xl font-semibold tracking-tight">{{ $page->title }}</h1>
 
             @if (filled($page->body))
                 <div class="prose prose-zinc dark:prose-invert max-w-none">
@@ -33,7 +33,7 @@
 
         @forelse ($posts as $post)
             <section id="{{ \App\Models\Post::anchorFor($post->slug) }}" class="scroll-mt-6 space-y-2 border-t border-zinc-200 pt-6 dark:border-zinc-700">
-                <h2 class="text-xl font-semibold">
+                <h2 class="text-fluid-xl font-semibold">
                     <a href="{{ $post->setRelation('page', $page)->publicUrl() }}" class="underline-offset-4 hover:underline">
                         {{ $post->title }}
                     </a>
