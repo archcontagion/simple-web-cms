@@ -18,6 +18,9 @@
                     <flux:sidebar.item icon="document-text" :href="route('pages.index')" :current="request()->routeIs('pages.*')" wire:navigate>
                         {{ __('Pages') }}
                     </flux:sidebar.item>
+                    <flux:sidebar.item icon="photo" :href="route('library-images.index')" :current="request()->routeIs('library-images.*')" wire:navigate>
+                        {{ __('Media library') }}
+                    </flux:sidebar.item>
                 </flux:sidebar.group>
 
                 <flux:sidebar.group :heading="__('Gallery filters')" class="grid">

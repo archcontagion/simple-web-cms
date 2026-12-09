@@ -139,6 +139,72 @@ select:focus[data-flux-control] {
     margin-left: 1.5rem;
 }
 
+/*
+ * Layout of images inserted with the editor (resources/js/rich-text-editor.js):
+ * image-size-* sets the width, image-align-* the position. On phones every image spans
+ * the full width; sizes and floating only apply from 640px on.
+ */
+.prose img[class*='image-size-'] {
+    width: 100%;
+}
+
+@media (min-width: 640px) {
+    .prose img.image-size-small {
+        width: 33%;
+    }
+
+    .prose img.image-size-medium {
+        width: 50%;
+    }
+
+    .prose img.image-size-large {
+        width: 75%;
+    }
+
+    .prose img.image-size-full {
+        width: 100%;
+    }
+
+    .prose img.image-align-center {
+        margin-inline: auto;
+    }
+
+    .prose img.image-align-left {
+        float: left;
+        margin-top: 0.25rem;
+        margin-right: 1.5rem;
+    }
+
+    .prose img.image-align-right {
+        float: right;
+        margin-top: 0.25rem;
+        margin-left: 1.5rem;
+    }
+}
+
+/* Lists beside a floating image make room for it, so their bullets do not overlap the image. */
+.prose ul,
+.prose ol {
+    display: flow-root;
+}
+
+/* Floating images must not stick out below the end of the text. */
+.prose::after {
+    content: '';
+    display: block;
+    clear: both;
+}
+
+/* The image selected in the editor (click an image to show its settings). */
+.ProseMirror img {
+    cursor: pointer;
+}
+
+.ProseMirror img.ProseMirror-selectednode {
+    outline: 3px solid #3b82f6;
+    outline-offset: 2px;
+}
+
 /* Gallery slider on phones (see resources/js/artwork-gallery.js) */
 .artwork-slider .swiper-pagination {
     position: static;

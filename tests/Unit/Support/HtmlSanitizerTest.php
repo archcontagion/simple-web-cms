@@ -15,6 +15,13 @@ class HtmlSanitizerTest extends TestCase
         $this->assertSame($imageHtml, HtmlSanitizer::sanitize($imageHtml));
     }
 
+    public function test_keeps_layout_classes_and_media_library_marker_of_editor_images(): void
+    {
+        $imageHtml = '<img src="/storage/5/conversions/a-content.avif" alt="Harbour" class="image-align-left image-size-medium" data-library-image="12">';
+
+        $this->assertSame($imageHtml, HtmlSanitizer::sanitize($imageHtml));
+    }
+
     /**
      * @return array<string, array{string, string}>
      */

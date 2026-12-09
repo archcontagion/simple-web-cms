@@ -4,6 +4,7 @@ use App\Enums\NavigationLocation;
 use App\Http\Controllers\Admin\ArtworkController;
 use App\Http\Controllers\Admin\ArtworkMediumController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\LibraryImageController;
 use App\Http\Controllers\Admin\NavigationController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PostController;
@@ -41,6 +42,14 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
         Route::get('pages/{page}/posts/{post}/edit', 'edit')->name('pages.posts.edit');
         Route::put('pages/{page}/posts/{post}', 'update')->name('pages.posts.update');
         Route::delete('pages/{page}/posts/{post}', 'destroy')->name('pages.posts.destroy');
+    });
+
+    // Shared media library; the picker and upload endpoints serve the rich-text editor.
+    Route::controller(LibraryImageController::class)->group(function () {
+        Route::get('library-images', 'index')->name('library-images.index');
+        Route::get('library-images/picker', 'picker')->name('library-images.picker');
+        Route::post('library-images', 'store')->name('library-images.store');
+        Route::delete('library-images/{libraryImage}', 'destroy')->name('library-images.destroy');
     });
 
     // Gallery filter options.
