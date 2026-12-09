@@ -11,8 +11,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 /**
- * The dashboard: editors for the header and footer navigation. Each menu is saved
- * on its own, only when its Update button is clicked.
+ * The dashboard: editors for the header and footer navigation. Each menu is saved on
+ * its own. Saving stores a draft that visitors do not see; publishing makes it live.
  */
 class NavigationController extends Controller
 {
@@ -23,7 +23,8 @@ class NavigationController extends Controller
         foreach (NavigationLocation::cases() as $location) {
             $menus[] = [
                 'location' => $location,
-                'items' => NavigationMenu::editorItems($location),
+                'items' => NavigationMenu::editableItems($location),
+                'draftChanges' => NavigationMenu::draftChanges($location),
             ];
         }
 
@@ -41,11 +42,40 @@ class NavigationController extends Controller
 
         /** @var list<array<string, mixed>> $submittedItems */
         $submittedItems = $request->validated('items');
-        NavigationMenu::replace($location, $submittedItems);
+        NavigationMenu::saveDraft($location, $submittedItems);
 
+        if ($request->boolean('publish')) {
+            NavigationMenu::publishDraft($location);
+
+            return $this->backToDashboard($location, __(':menu navigation saved and published.', ['menu' => $location->label()]));
+        }
+
+        return $this->backToDashboard($location, NavigationMenu::draftChanges($location) === []
+            ? __(':menu navigation saved.', ['menu' => $location->label()])
+            : __(':menu navigation saved. Visitors see the changes once you publish them.', ['menu' => $location->label()]));
+    }
+
+    public function publish(string $location): RedirectResponse
+    {
+        $navigationLocation = NavigationLocation::from($location);
+        NavigationMenu::publishDraft($navigationLocation);
+
+        return $this->backToDashboard($navigationLocation, __(':menu navigation published.', ['menu' => $navigationLocation->label()]));
+    }
+
+    public function discardDraft(string $location): RedirectResponse
+    {
+        $navigationLocation = NavigationLocation::from($location);
+        NavigationMenu::discardDraft($navigationLocation);
+
+        return $this->backToDashboard($navigationLocation, __('Unpublished changes of the :menu navigation were discarded.', ['menu' => strtolower($navigationLocation->label())]));
+    }
+
+    private function backToDashboard(NavigationLocation $location, string $statusMessage): RedirectResponse
+    {
         return redirect()
             ->route('dashboard')
             ->with('navigation_status', $location->value)
-            ->with('status', __(':menu navigation updated.', ['menu' => $location->label()]));
+            ->with('status', $statusMessage);
     }
 }

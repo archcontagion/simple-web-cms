@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\LibraryImageController;
 use App\Http\Controllers\Admin\NavigationController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\Admin\PreviewController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
@@ -19,10 +20,18 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
     Route::delete('pages/{page}', [PageController::class, 'destroy'])->name('pages.destroy');
     Route::patch('pages/{page}/start-page', [PageController::class, 'makeStartPage'])->name('pages.make-start-page');
 
+    // Publishing workflow: saved edits of published content go live only when published.
+    Route::post('pages/{page}/publish', [PageController::class, 'publish'])->name('pages.publish');
+    Route::post('pages/{page}/unpublish', [PageController::class, 'unpublish'])->name('pages.unpublish');
+    Route::delete('pages/{page}/pending-changes', [PageController::class, 'discardChanges'])->name('pages.discard-changes');
+    Route::get('pages/{page}/preview', [PreviewController::class, 'page'])->name('pages.preview');
+
     // Header and footer menus, edited on the dashboard.
-    Route::put('navigation/{location}', [NavigationController::class, 'update'])
-        ->whereIn('location', array_column(NavigationLocation::cases(), 'value'))
-        ->name('navigation.update');
+    Route::whereIn('location', array_column(NavigationLocation::cases(), 'value'))->group(function () {
+        Route::put('navigation/{location}', [NavigationController::class, 'update'])->name('navigation.update');
+        Route::post('navigation/{location}/publish', [NavigationController::class, 'publish'])->name('navigation.publish');
+        Route::delete('navigation/{location}/draft', [NavigationController::class, 'discardDraft'])->name('navigation.discard-draft');
+    });
 
     // Artworks of a gallery page; scoped bindings ensure {artwork} belongs to {page}.
     Route::scopeBindings()->controller(ArtworkController::class)->group(function () {
@@ -32,6 +41,9 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
         Route::get('pages/{page}/artworks/{artwork}/edit', 'edit')->name('pages.artworks.edit');
         Route::put('pages/{page}/artworks/{artwork}', 'update')->name('pages.artworks.update');
         Route::delete('pages/{page}/artworks/{artwork}', 'destroy')->name('pages.artworks.destroy');
+        Route::post('pages/{page}/artworks/{artwork}/publish', 'publish')->name('pages.artworks.publish');
+        Route::post('pages/{page}/artworks/{artwork}/unpublish', 'unpublish')->name('pages.artworks.unpublish');
+        Route::delete('pages/{page}/artworks/{artwork}/pending-changes', 'discardChanges')->name('pages.artworks.discard-changes');
     });
 
     // Posts of a blog page; scoped bindings ensure {post} belongs to {page}.
@@ -42,6 +54,15 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
         Route::get('pages/{page}/posts/{post}/edit', 'edit')->name('pages.posts.edit');
         Route::put('pages/{page}/posts/{post}', 'update')->name('pages.posts.update');
         Route::delete('pages/{page}/posts/{post}', 'destroy')->name('pages.posts.destroy');
+        Route::post('pages/{page}/posts/{post}/publish', 'publish')->name('pages.posts.publish');
+        Route::post('pages/{page}/posts/{post}/unpublish', 'unpublish')->name('pages.posts.unpublish');
+        Route::delete('pages/{page}/posts/{post}/pending-changes', 'discardChanges')->name('pages.posts.discard-changes');
+    });
+
+    // Previews of unpublished changes, rendered like the public site.
+    Route::scopeBindings()->controller(PreviewController::class)->group(function () {
+        Route::get('pages/{page}/posts/{post}/preview', 'post')->name('pages.posts.preview');
+        Route::get('pages/{page}/artworks/{artwork}/preview', 'artwork')->name('pages.artworks.preview');
     });
 
     // Shared media library; the picker and upload endpoints serve the rich-text editor.

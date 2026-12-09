@@ -3,11 +3,13 @@
 namespace App\Models;
 
 use App\Enums\PageStatus;
+use App\Models\Concerns\HasPendingChanges;
 use App\Models\Concerns\HasPublicationStatus;
 use App\Support\LocalizedUrl;
 use Carbon\CarbonImmutable;
 use Database\Factories\ArtworkFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -30,6 +32,7 @@ use Spatie\Translatable\HasTranslations;
  * @property CarbonImmutable|null $created_on
  * @property PageStatus $status
  * @property CarbonImmutable|null $published_at
+ * @property array<string, mixed>|null $pending_changes
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Page $page
@@ -42,11 +45,17 @@ class Artwork extends Model implements HasMedia
     /** @use HasFactory<ArtworkFactory> */
     use HasFactory;
 
+    use HasPendingChanges;
     use HasPublicationStatus;
     use HasTranslations;
     use InteractsWithMedia;
 
     public const IMAGE_COLLECTION = 'image';
+
+    /**
+     * A new image for a published artwork waits here until the artwork is published.
+     */
+    public const PENDING_IMAGE_COLLECTION = 'pending_image';
 
     public const THUMBNAIL_CONVERSION = 'thumbnail';
 
@@ -93,11 +102,77 @@ class Artwork extends Model implements HasMedia
         return $this->belongsTo(ArtworkMedium::class);
     }
 
+    /**
+     * Whether this (unsaved preview) copy shows the waiting image instead of the live one.
+     */
+    private bool $showsPendingImage = false;
+
+    /**
+     * @return list<string>
+     */
+    public function publishableAttributes(): array
+    {
+        return ['title', 'slug', 'description', 'category_id', 'artwork_medium_id', 'created_on'];
+    }
+
+    /**
+     * Slugs are unique within one gallery.
+     *
+     * @return Builder<static>
+     */
+    protected function slugSiblingsQuery(): Builder
+    {
+        return static::query()->where('page_id', $this->page_id);
+    }
+
     public function registerMediaCollections(): void
     {
-        $this->addMediaCollection(self::IMAGE_COLLECTION)
-            ->singleFile()
-            ->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp']);
+        foreach ([self::IMAGE_COLLECTION, self::PENDING_IMAGE_COLLECTION] as $collectionName) {
+            $this->addMediaCollection($collectionName)
+                ->singleFile()
+                ->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp']);
+        }
+    }
+
+    public function pendingImage(): ?Media
+    {
+        return $this->getFirstMedia(self::PENDING_IMAGE_COLLECTION);
+    }
+
+    /**
+     * @return list<string>
+     */
+    protected function pendingFileAttributes(): array
+    {
+        return $this->pendingImage() !== null ? ['image'] : [];
+    }
+
+    /**
+     * The waiting image replaces the live one. Its conversions were generated on upload
+     * and live in the media item's folder, so changing the collection is enough.
+     */
+    protected function publishPendingFiles(): void
+    {
+        $pendingImage = $this->pendingImage();
+
+        if ($pendingImage === null) {
+            return;
+        }
+
+        $this->clearMediaCollection(self::IMAGE_COLLECTION);
+        $pendingImage->collection_name = self::IMAGE_COLLECTION;
+        $pendingImage->save();
+        $this->load('media');
+    }
+
+    protected function discardPendingFiles(): void
+    {
+        $this->clearMediaCollection(self::PENDING_IMAGE_COLLECTION);
+    }
+
+    protected function showPendingFiles(): void
+    {
+        $this->showsPendingImage = true;
     }
 
     /**
@@ -127,8 +202,15 @@ class Artwork extends Model implements HasMedia
             ->fit(Fit::Max, 1600, 1600);
     }
 
+    /**
+     * The live image; in a preview copy the waiting image if there is one.
+     */
     public function image(): ?Media
     {
+        if ($this->showsPendingImage && $this->pendingImage() !== null) {
+            return $this->pendingImage();
+        }
+
         return $this->getFirstMedia(self::IMAGE_COLLECTION);
     }
 

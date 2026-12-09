@@ -16,6 +16,7 @@
                 @include('pages.navigation._editor', [
                     'location' => $menu['location'],
                     'savedItems' => $menu['items'],
+                    'draftChanges' => $menu['draftChanges'],
                 ])
             @endforeach
         </div>

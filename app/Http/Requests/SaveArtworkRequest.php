@@ -3,7 +3,6 @@
 namespace App\Http\Requests;
 
 use App\Concerns\TranslatableValidationRules;
-use App\Enums\PageStatus;
 use App\Models\Artwork;
 use App\Models\ArtworkMedium;
 use App\Models\Category;
@@ -54,7 +53,8 @@ class SaveArtworkRequest extends FormRequest
             'category_id' => ['nullable', 'integer', Rule::exists(Category::class, 'id')],
             'artwork_medium_id' => ['nullable', 'integer', Rule::exists(ArtworkMedium::class, 'id')],
             'created_on' => ['nullable', 'date'],
-            'status' => ['required', Rule::enum(PageStatus::class)],
+            // Set by the "Save & publish" button; plain saving keeps the live version unchanged.
+            'publish' => ['nullable', 'boolean'],
             'image' => [
                 $isCreating ? 'required' : 'nullable',
                 'image',

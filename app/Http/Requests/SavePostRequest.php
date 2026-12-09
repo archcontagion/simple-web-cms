@@ -3,7 +3,6 @@
 namespace App\Http\Requests;
 
 use App\Concerns\TranslatableValidationRules;
-use App\Enums\PageStatus;
 use App\Models\Page;
 use App\Models\Post;
 use Closure;
@@ -43,7 +42,8 @@ class SavePostRequest extends FormRequest
             ...$this->translatableFieldRules('title', isRequired: true, valueRules: ['max:255']),
             'slug' => ['required', 'string', 'max:255', 'alpha_dash', $uniqueSlugInBlog],
             ...$this->translatableFieldRules('body', isRequired: true),
-            'status' => ['required', Rule::enum(PageStatus::class)],
+            // Set by the "Save & publish" button; plain saving keeps the live version unchanged.
+            'publish' => ['nullable', 'boolean'],
             'published_at' => ['nullable', 'date'],
         ];
     }

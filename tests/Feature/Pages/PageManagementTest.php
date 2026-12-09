@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Pages;
 
-use App\Enums\PageStatus;
 use App\Models\Page;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -48,14 +47,12 @@ class PageManagementTest extends TestCase
                 'title' => ['en' => 'Hello World'],
                 'slug' => 'hello-world',
                 'body' => ['en' => '<p>Hello body</p>'],
-                'status' => PageStatus::Draft->value,
                 'is_root' => false,
             ])
             ->assertRedirect(route('pages.index'));
 
         $this->assertDatabaseHas('pages', [
             'slug' => 'hello-world',
-            'status' => PageStatus::Draft->value,
             'published_at' => null,
         ]);
 
@@ -73,7 +70,7 @@ class PageManagementTest extends TestCase
                 'title' => ['en' => 'Published Page'],
                 'slug' => 'published-page',
                 'body' => ['en' => '<p>Live content</p>'],
-                'status' => PageStatus::Published->value,
+                'publish' => true,
                 'is_root' => false,
             ])
             ->assertRedirect(route('pages.index'));
@@ -99,7 +96,7 @@ class PageManagementTest extends TestCase
                 'title' => ['en' => 'New Title'],
                 'slug' => 'new-title',
                 'body' => ['en' => '<p>New body</p>'],
-                'status' => PageStatus::Published->value,
+                'publish' => true,
                 'is_root' => false,
             ])
             ->assertRedirect(route('pages.index'));
@@ -120,19 +117,15 @@ class PageManagementTest extends TestCase
         ]);
 
         $this->actingAs($user)
-            ->put(route('pages.update', $page), [
-                'title' => ['en' => $page->title],
-                'slug' => $page->slug,
-                'body' => ['en' => $page->body],
-                'status' => PageStatus::Draft->value,
-                'is_root' => false,
-            ])
-            ->assertRedirect(route('pages.index'));
+            ->from(route('pages.edit', $page))
+            ->post(route('pages.unpublish', $page))
+            ->assertRedirect(route('pages.edit', $page));
 
         $page->refresh();
 
         $this->assertTrue($page->isDraft());
         $this->assertNull($page->published_at);
+        $this->get('/was-live')->assertNotFound();
     }
 
     public function test_verified_users_can_delete_a_page(): void
@@ -160,7 +153,6 @@ class PageManagementTest extends TestCase
                 'title' => ['en' => 'Another Page'],
                 'slug' => 'taken',
                 'body' => ['en' => '<p>Body</p>'],
-                'status' => PageStatus::Draft->value,
                 'is_root' => false,
             ])
             ->assertRedirect(route('pages.create'))
@@ -206,7 +198,6 @@ class PageManagementTest extends TestCase
                 'title' => ['en' => 'Dashboard Clash'],
                 'slug' => 'dashboard',
                 'body' => ['en' => '<p>Body</p>'],
-                'status' => PageStatus::Draft->value,
                 'is_root' => false,
             ])
             ->assertRedirect(route('pages.create'))
@@ -260,7 +251,7 @@ class PageManagementTest extends TestCase
                 'title' => ['en' => 'New Home'],
                 'slug' => 'new-home',
                 'body' => ['en' => '<p>New root</p>'],
-                'status' => PageStatus::Published->value,
+                'publish' => true,
                 'is_root' => true,
             ])
             ->assertRedirect(route('pages.index'));
@@ -341,7 +332,6 @@ class PageManagementTest extends TestCase
                 'title' => ['en' => 'Draft Root'],
                 'slug' => 'draft-root',
                 'body' => ['en' => '<p>Nope</p>'],
-                'status' => PageStatus::Draft->value,
                 'is_root' => true,
             ])
             ->assertRedirect(route('pages.create'))
@@ -369,7 +359,7 @@ class PageManagementTest extends TestCase
                 'title' => ['en' => 'Child Page'],
                 'slug' => 'child-page',
                 'body' => ['en' => '<p>Child body</p>'],
-                'status' => PageStatus::Published->value,
+                'publish' => true,
                 'parent_id' => $parent->id,
                 'is_root' => false,
             ])
@@ -405,7 +395,7 @@ class PageManagementTest extends TestCase
                 'title' => ['en' => $parent->title],
                 'slug' => $parent->slug,
                 'body' => ['en' => $parent->body],
-                'status' => $parent->status->value,
+                'publish' => $parent->isPublished(),
                 'parent_id' => $child->id,
                 'is_root' => false,
             ])

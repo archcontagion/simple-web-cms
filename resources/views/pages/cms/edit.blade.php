@@ -5,8 +5,19 @@
                 <flux:heading size="xl">{{ __('Edit page') }}</flux:heading>
                 <flux:subheading>{{ __('Update the title, slug, and rich text content.') }}</flux:subheading>
             </div>
-            <x-form-actions form="page-form" :submit-label="__('Save')" :cancel-url="route('pages.index')" />
+            <x-form-actions form="page-form" :submit-label="__('Save')" :publish-label="__('Save & publish')" :cancel-url="route('pages.index')" />
         </div>
+
+        @if (session('status'))
+            <flux:callout variant="success" icon="check-circle">{{ session('status') }}</flux:callout>
+        @endif
+
+        <x-publication-panel
+            :content="$livePage"
+            :field-labels="['title' => __('Title'), 'slug' => __('Slug'), 'type' => __('Page type'), 'body' => __('Text'), 'parent_id' => __('Parent page')]"
+            :action-routes="['publish' => 'pages.publish', 'unpublish' => 'pages.unpublish', 'discard' => 'pages.discard-changes', 'preview' => 'pages.preview']"
+            :route-parameters="[$livePage]"
+        />
 
         <form id="page-form" method="POST" action="{{ route('pages.update', $page) }}" class="space-y-6">
             @csrf
@@ -17,9 +28,9 @@
                 'parentOptions' => $parentOptions,
             ])
 
-            <x-form-actions form="page-form" :submit-label="__('Save')" :cancel-url="route('pages.index')">
-                @if ($page->isPublished())
-                    <flux:link :href="$page->publicUrl()" target="_blank" class="ms-auto">
+            <x-form-actions form="page-form" :submit-label="__('Save')" :publish-label="__('Save & publish')" :cancel-url="route('pages.index')">
+                @if ($livePage->isPublished())
+                    <flux:link :href="$livePage->publicUrl()" target="_blank" class="ms-auto">
                         {{ __('View public page') }}
                     </flux:link>
                 @endif

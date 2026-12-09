@@ -84,9 +84,7 @@
                                 @endif
                             </td>
                             <td class="px-4 py-3">
-                                <flux:badge size="sm" :color="$page->isPublished() ? 'green' : 'zinc'">
-                                    {{ $page->status->label() }}
-                                </flux:badge>
+                                <flux:badge size="sm" :color="$page->publicationState()->badgeColor()">{{ $page->publicationState()->label() }}</flux:badge>
                             </td>
                             <td class="px-4 py-3">{{ $page->updated_at?->diffForHumans() }}</td>
                             <td class="px-4 py-3">

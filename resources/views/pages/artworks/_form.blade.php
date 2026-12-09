@@ -1,5 +1,4 @@
 @php
-    use App\Enums\PageStatus;
     use App\Http\Requests\SaveArtworkRequest;
     use App\Models\Artwork;
 
@@ -8,7 +7,6 @@
     $descriptionTranslations = isset($artwork) ? $artwork->getTranslations('description') : [];
     $titleValue = old('title.'.$primaryLocale, $titleTranslations[$primaryLocale] ?? '');
     $slugValue = old('slug', $artwork->slug ?? '');
-    $statusValue = old('status', isset($artwork) ? $artwork->status->value : PageStatus::Draft->value);
     $maximumUploadMegabytes = SaveArtworkRequest::MAXIMUM_IMAGE_KILOBYTES / 1024;
 @endphp
 
@@ -115,14 +113,4 @@
         </flux:text>
     @endif
 
-    <div class="space-y-2" x-data="{ status: @js($statusValue) }">
-        <flux:label>{{ __('Status') }}</flux:label>
-        <flux:radio.group name="status" variant="segmented" x-model="status">
-            <flux:radio value="draft">{{ __('Draft') }}</flux:radio>
-            <flux:radio value="published">{{ __('Published') }}</flux:radio>
-        </flux:radio.group>
-        @error('status')
-            <flux:error name="status" />
-        @enderror
-    </div>
 </div>

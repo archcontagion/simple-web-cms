@@ -5,7 +5,7 @@
                 <flux:heading size="xl">{{ __('Add post') }}</flux:heading>
                 <flux:subheading>{{ $page->title }}</flux:subheading>
             </div>
-            <x-form-actions form="post-form" :submit-label="__('Create')" :cancel-url="route('pages.posts.index', $page)" />
+            <x-form-actions form="post-form" :submit-label="__('Save as draft')" :publish-label="__('Save & publish')" :cancel-url="route('pages.posts.index', $page)" />
         </div>
 
         <form id="post-form" method="POST" action="{{ route('pages.posts.store', $page) }}" class="space-y-6">
@@ -13,7 +13,7 @@
 
             @include('pages.posts._form')
 
-            <x-form-actions form="post-form" :submit-label="__('Create')" :cancel-url="route('pages.posts.index', $page)" />
+            <x-form-actions form="post-form" :submit-label="__('Save as draft')" :publish-label="__('Save & publish')" :cancel-url="route('pages.posts.index', $page)" />
         </form>
     </section>
 </x-layouts::app>

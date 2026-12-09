@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\PageStatus;
+use App\Models\Concerns\HasPendingChanges;
 use App\Models\Concerns\HasPublicationStatus;
 use App\Support\LocalizedUrl;
 use App\Support\MetaText;
@@ -25,6 +26,7 @@ use Spatie\Translatable\HasTranslations;
  * @property string $body
  * @property PageStatus $status
  * @property CarbonImmutable|null $published_at
+ * @property array<string, mixed>|null $pending_changes
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Page $page
@@ -35,6 +37,7 @@ class Post extends Model
     /** @use HasFactory<PostFactory> */
     use HasFactory;
 
+    use HasPendingChanges;
     use HasPublicationStatus;
     use HasTranslations;
 
@@ -60,6 +63,24 @@ class Post extends Model
     public function page(): BelongsTo
     {
         return $this->belongsTo(Page::class);
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function publishableAttributes(): array
+    {
+        return ['title', 'slug', 'body', 'published_at'];
+    }
+
+    /**
+     * Slugs are unique within one blog.
+     *
+     * @return Builder<static>
+     */
+    protected function slugSiblingsQuery(): Builder
+    {
+        return static::query()->where('page_id', $this->page_id);
     }
 
     /**

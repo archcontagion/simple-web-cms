@@ -26,8 +26,9 @@ class NavigationTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('Update header')
-            ->assertSee('Update footer');
+            ->assertSee('Header')
+            ->assertSee('Footer')
+            ->assertSee('Save &amp; publish', false);
     }
 
     public function test_update_saves_links_in_order_and_leaves_the_other_menu_alone(): void
@@ -37,6 +38,7 @@ class NavigationTest extends TestCase
 
         $this->actingAs(User::factory()->create())
             ->put(route('navigation.update', 'header'), [
+                'publish' => 1,
                 'menu_location' => 'header',
                 'navigation' => json_encode([
                     $this->externalLink('Shop', 'https://shop.example.com'),
@@ -64,6 +66,7 @@ class NavigationTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->from(route('dashboard'))
             ->put(route('navigation.update', 'footer'), [
+                'publish' => 1,
                 'menu_location' => 'footer',
                 'navigation' => json_encode([
                     $this->externalLink('', 'javascript:alert(1)'),
@@ -83,6 +86,7 @@ class NavigationTest extends TestCase
 
         $this->actingAs(User::factory()->create())
             ->put(route('navigation.update', 'header'), [
+                'publish' => 1,
                 'menu_location' => 'header',
                 'navigation' => json_encode([
                     $this->pageLink($parentPage, children: [
@@ -112,6 +116,7 @@ class NavigationTest extends TestCase
 
         $this->actingAs(User::factory()->create())
             ->put(route('navigation.update', 'header'), [
+                'publish' => 1,
                 'menu_location' => 'header',
                 'navigation' => json_encode([
                     $this->pageLink($parentPage, children: [['page_id' => $unrelatedPage->id, 'is_visible' => true]]),

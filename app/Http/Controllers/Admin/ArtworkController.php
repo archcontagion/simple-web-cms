@@ -51,17 +51,22 @@ class ArtworkController extends Controller
     {
         $this->ensureGalleryPage($page);
 
-        $artwork = new Artwork;
+        $artwork = new Artwork(['status' => PageStatus::Draft]);
         $artwork->page()->associate($page);
-        $this->fillArtwork($artwork, $request->validated());
-        $artwork->syncPublicationTimestamp();
+        $artwork->saveEdits($this->editedValues($request->validated()));
+
+        if ($request->boolean('publish')) {
+            $artwork->publishPendingChanges();
+        }
+
         $artwork->save();
 
-        $this->attachUploadedImage($artwork, $request->file('image'));
+        // A new artwork has no live image yet, so its first image is used right away.
+        $this->attachUploadedImage($artwork, $request->file('image'), Artwork::IMAGE_COLLECTION);
 
         return redirect()
             ->route('pages.artworks.index', $page)
-            ->with('status', __('Artwork created.'));
+            ->with('status', $artwork->isPublished() ? __('Artwork created and published.') : __('Artwork created as draft.'));
     }
 
     public function edit(Page $page, Artwork $artwork): View
@@ -70,7 +75,8 @@ class ArtworkController extends Controller
 
         return view('pages.artworks.edit', [
             'page' => $page,
-            'artwork' => $artwork,
+            'artwork' => $artwork->withPendingChangesApplied(),
+            'liveArtwork' => $artwork,
             ...$this->filterOptionLists(),
         ]);
     }
@@ -79,15 +85,65 @@ class ArtworkController extends Controller
     {
         $this->ensureGalleryPage($page);
 
-        $this->fillArtwork($artwork, $request->validated());
-        $artwork->syncPublicationTimestamp();
-        $artwork->save();
+        $artwork->saveEdits($this->editedValues($request->validated()));
 
-        $this->attachUploadedImage($artwork, $request->file('image'));
+        // A published artwork keeps showing its current image until the change is published.
+        $this->attachUploadedImage(
+            $artwork,
+            $request->file('image'),
+            $artwork->isPublished() ? Artwork::PENDING_IMAGE_COLLECTION : Artwork::IMAGE_COLLECTION,
+        );
+
+        if ($request->boolean('publish')) {
+            $artwork->publishPendingChanges();
+        }
+
+        $artwork->save();
 
         return redirect()
             ->route('pages.artworks.index', $page)
-            ->with('status', __('Artwork updated.'));
+            ->with('status', match (true) {
+                $request->boolean('publish') => __('Artwork saved and published.'),
+                $artwork->hasPendingChanges() => __('Changes saved. They go live when you publish them.'),
+                default => __('Artwork saved.'),
+            });
+    }
+
+    public function publish(Page $page, Artwork $artwork): RedirectResponse
+    {
+        $this->ensureGalleryPage($page);
+
+        if ($artwork->pendingSlugIsTaken()) {
+            return back()->withErrors(['publication' => __('Another artwork uses the slug “:slug” by now. Change the slug, then publish.', ['slug' => $artwork->pending_changes['slug'] ?? ''])]);
+        }
+
+        $artwork->publishPendingChanges();
+        $artwork->save();
+
+        return back()->with('status', __('“:title” is published.', ['title' => $artwork->title]));
+    }
+
+    public function unpublish(Page $page, Artwork $artwork): RedirectResponse
+    {
+        $this->ensureGalleryPage($page);
+
+        $artwork->unpublish();
+        $artwork->save();
+
+        return back()->with('status', __('“:title” is offline now (draft).', ['title' => $artwork->title]));
+    }
+
+    /**
+     * Drops pending field changes and a waiting new image.
+     */
+    public function discardChanges(Page $page, Artwork $artwork): RedirectResponse
+    {
+        $this->ensureGalleryPage($page);
+
+        $artwork->discardPendingChanges();
+        $artwork->save();
+
+        return back()->with('status', __('Unpublished changes of “:title” were discarded.', ['title' => $artwork->title]));
     }
 
     public function destroy(Page $page, Artwork $artwork): RedirectResponse
@@ -108,31 +164,32 @@ class ArtworkController extends Controller
     }
 
     /**
+     * The form values that go through the publishing workflow (see Artwork::publishableAttributes()).
+     *
      * @param  array<string, mixed>  $validated
+     * @return array<string, mixed>
      */
-    private function fillArtwork(Artwork $artwork, array $validated): void
+    private function editedValues(array $validated): array
     {
-        $artwork->fill([
+        return [
+            'title' => TranslatedInput::clean($validated['title']),
             'slug' => $validated['slug'],
-            'category_id' => $validated['category_id'] ?? null,
-            'artwork_medium_id' => $validated['artwork_medium_id'] ?? null,
+            'description' => TranslatedInput::clean(
+                $validated['description'] ?? [],
+                fn (string $descriptionHtml) => HtmlSanitizer::sanitize($descriptionHtml),
+            ),
+            'category_id' => filled($validated['category_id'] ?? null) ? (int) $validated['category_id'] : null,
+            'artwork_medium_id' => filled($validated['artwork_medium_id'] ?? null) ? (int) $validated['artwork_medium_id'] : null,
             'created_on' => $validated['created_on'] ?? null,
-            'status' => PageStatus::from($validated['status']),
-        ]);
-
-        $artwork->replaceTranslations('title', TranslatedInput::clean($validated['title']));
-        $artwork->replaceTranslations('description', TranslatedInput::clean(
-            $validated['description'] ?? [],
-            fn (string $descriptionHtml) => HtmlSanitizer::sanitize($descriptionHtml),
-        ));
+        ];
     }
 
     /**
-     * Store the upload in the artwork's single-file collection (replacing any previous
-     * image). Thumbnail and large versions plus their responsive variants are generated
-     * by medialibrary, on the queue outside of tests.
+     * Store the upload in the given single-file collection (replacing any previous image
+     * there): the live image, or the waiting image of a published artwork. Thumbnail and
+     * large versions plus their responsive variants are generated by medialibrary.
      */
-    private function attachUploadedImage(Artwork $artwork, ?UploadedFile $uploadedImage): void
+    private function attachUploadedImage(Artwork $artwork, ?UploadedFile $uploadedImage, string $collectionName): void
     {
         if ($uploadedImage === null) {
             return;
@@ -146,7 +203,9 @@ class ArtworkController extends Controller
                 'width' => $imageDimensions[0],
                 'height' => $imageDimensions[1],
             ])
-            ->toMediaCollection(Artwork::IMAGE_COLLECTION);
+            ->toMediaCollection($collectionName);
+
+        $artwork->load('media');
     }
 
     /**

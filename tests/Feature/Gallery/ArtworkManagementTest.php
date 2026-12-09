@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Gallery;
 
-use App\Enums\PageStatus;
 use App\Models\Artwork;
 use App\Models\Category;
 use App\Models\Page;
@@ -45,7 +44,7 @@ class ArtworkManagementTest extends TestCase
                 'description' => ['en' => 'Oil on canvas.'],
                 'category_id' => $category->id,
                 'created_on' => '2019-05-01',
-                'status' => PageStatus::Published->value,
+                'publish' => true,
                 'image' => UploadedFile::fake()->image('harbour.jpg', 2400, 1200),
             ]);
 
@@ -77,7 +76,6 @@ class ArtworkManagementTest extends TestCase
             ->post(route('pages.artworks.store', $galleryPage), [
                 'title' => ['en' => 'Sketch'],
                 'slug' => 'sketch',
-                'status' => PageStatus::Draft->value,
                 'image' => UploadedFile::fake()->image('sketch.png', 300, 400),
             ])
             ->assertSessionHasNoErrors();
@@ -94,7 +92,6 @@ class ArtworkManagementTest extends TestCase
             ->post(route('pages.artworks.store', $galleryPage), [
                 'title' => ['de' => 'Nur Deutsch'],
                 'slug' => 'no-image',
-                'status' => PageStatus::Draft->value,
             ]);
 
         $response->assertSessionHasErrors(['image', 'title.en']);
@@ -109,7 +106,6 @@ class ArtworkManagementTest extends TestCase
             ->post(route('pages.artworks.store', $existingArtwork->page), [
                 'title' => ['en' => 'Duplicate'],
                 'slug' => 'taken',
-                'status' => PageStatus::Draft->value,
                 'image' => UploadedFile::fake()->image('duplicate.jpg'),
             ])
             ->assertSessionHasErrors(['slug']);
@@ -127,7 +123,7 @@ class ArtworkManagementTest extends TestCase
             ->put(route('pages.artworks.update', [$artwork->page, $artwork]), [
                 'title' => ['en' => 'Renamed'],
                 'slug' => 'keeps-image',
-                'status' => PageStatus::Published->value,
+                'publish' => true,
             ])
             ->assertSessionHasNoErrors();
 
@@ -190,7 +186,7 @@ class ArtworkManagementTest extends TestCase
                 'slug' => $galleryPage->slug,
                 'type' => 'standard',
                 'body' => ['en' => '<p>Now a text page</p>'],
-                'status' => PageStatus::Published->value,
+                'publish' => true,
                 'is_root' => false,
             ])
             ->assertSessionHasErrors(['type' => 'The page type cannot be changed while the page has artworks or posts.']);

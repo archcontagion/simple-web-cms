@@ -1,5 +1,4 @@
 @php
-    use App\Enums\PageStatus;
     use App\Enums\PageType;
 
     $primaryLocale = config('app.fallback_locale');
@@ -9,7 +8,6 @@
     $slugValue = old('slug', $page->slug ?? '');
     $typeValue = old('type', isset($page) ? $page->type->value : PageType::Standard->value);
     $typeIsLocked = isset($page) && $page->hasEntries();
-    $statusValue = old('status', isset($page) ? $page->status->value : PageStatus::Draft->value);
     $isRootValue = (bool) old('is_root', isset($page) ? $page->is_root : false);
     $parentIdValue = old('parent_id', $parentId ?? (isset($page) ? $page->parent_id : null));
     $slugManuallyEdited = isset($page);
@@ -21,7 +19,6 @@
         title: @js($titleValue),
         slug: @js($slugValue),
         type: @js($typeValue),
-        status: @js($statusValue),
         isRoot: @js($isRootValue),
         parentId: @js($parentIdValue !== null && $parentIdValue !== '' ? (string) $parentIdValue : ''),
         slugManuallyEdited: @js($slugManuallyEdited),
@@ -44,11 +41,6 @@
         onSlugInput() {
             this.slugManuallyEdited = true;
         },
-        onStatusChange() {
-            if (this.status === 'draft') {
-                this.isRoot = false;
-            }
-        },
         onIsRootChange() {
             if (this.isRoot) {
                 this.parentId = '';
@@ -59,8 +51,10 @@
                 this.isRoot = false;
             }
         },
+        // Publishing is chosen with the Save buttons, so only the parent decides here;
+        // the server rejects the option for pages that stay unpublished.
         get showRootCheckbox() {
-            return this.status === 'published' && this.parentId === '';
+            return this.parentId === '';
         },
     }"
 >
@@ -126,17 +120,6 @@
         @enderror
     </div>
 
-    <div class="space-y-2">
-        <flux:label>{{ __('Status') }}</flux:label>
-        <flux:radio.group name="status" variant="segmented" x-model="status" x-on:change="onStatusChange">
-            <flux:radio value="draft">{{ __('Draft') }}</flux:radio>
-            <flux:radio value="published">{{ __('Published') }}</flux:radio>
-        </flux:radio.group>
-        @error('status')
-            <flux:error name="status" />
-        @enderror
-    </div>
-
     {{-- Start page option. A native checkbox submits on its own, so it does not depend on
          Alpine syncing a Flux component; the unchecked state is sent by the hidden input. --}}
     <div class="space-y-1">
@@ -154,12 +137,12 @@
             />
             <span>
                 <span class="font-medium">{{ __('Use as start page (served at /)') }}</span>
-                <span class="block text-zinc-500">{{ __('Only one page can be the start page. This replaces the current start page.') }}</span>
+                <span class="block text-zinc-500">{{ __('Only one page can be the start page. This replaces the current start page. The page must be published (or saved with “Save & publish”). Applies immediately.') }}</span>
             </span>
         </label>
 
         <flux:text x-show="! showRootCheckbox" class="text-sm">
-            {{ __('Published top-level pages can be used as the start page.') }}
+            {{ __('Only top-level pages can be the start page.') }}
         </flux:text>
 
         @error('is_root')

@@ -42,15 +42,19 @@ class PostController extends Controller
     {
         $this->ensureBlogPage($page);
 
-        $post = new Post;
+        $post = new Post(['status' => PageStatus::Draft]);
         $post->page()->associate($page);
-        $this->fillPost($post, $request->validated());
-        $post->syncPublicationTimestamp();
+        $post->saveEdits($this->editedValues($request->validated()));
+
+        if ($request->boolean('publish')) {
+            $post->publishPendingChanges();
+        }
+
         $post->save();
 
         return redirect()
             ->route('pages.posts.index', $page)
-            ->with('status', __('Post created.'));
+            ->with('status', $post->isPublished() ? __('Post created and published.') : __('Post created as draft.'));
     }
 
     public function edit(Page $page, Post $post): View
@@ -59,7 +63,8 @@ class PostController extends Controller
 
         return view('pages.posts.edit', [
             'page' => $page,
-            'post' => $post,
+            'post' => $post->withPendingChangesApplied(),
+            'livePost' => $post,
         ]);
     }
 
@@ -67,13 +72,55 @@ class PostController extends Controller
     {
         $this->ensureBlogPage($page);
 
-        $this->fillPost($post, $request->validated());
-        $post->syncPublicationTimestamp();
+        $post->saveEdits($this->editedValues($request->validated()));
+
+        if ($request->boolean('publish')) {
+            $post->publishPendingChanges();
+        }
+
         $post->save();
 
         return redirect()
             ->route('pages.posts.index', $page)
-            ->with('status', __('Post updated.'));
+            ->with('status', match (true) {
+                $request->boolean('publish') => __('Post saved and published.'),
+                $post->hasPendingChanges() => __('Changes saved. They go live when you publish them.'),
+                default => __('Post saved.'),
+            });
+    }
+
+    public function publish(Page $page, Post $post): RedirectResponse
+    {
+        $this->ensureBlogPage($page);
+
+        if ($post->pendingSlugIsTaken()) {
+            return back()->withErrors(['publication' => __('Another post uses the slug “:slug” by now. Change the slug, then publish.', ['slug' => $post->pending_changes['slug'] ?? ''])]);
+        }
+
+        $post->publishPendingChanges();
+        $post->save();
+
+        return back()->with('status', __('“:title” is published.', ['title' => $post->title]));
+    }
+
+    public function unpublish(Page $page, Post $post): RedirectResponse
+    {
+        $this->ensureBlogPage($page);
+
+        $post->unpublish();
+        $post->save();
+
+        return back()->with('status', __('“:title” is offline now (draft).', ['title' => $post->title]));
+    }
+
+    public function discardChanges(Page $page, Post $post): RedirectResponse
+    {
+        $this->ensureBlogPage($page);
+
+        $post->discardPendingChanges();
+        $post->save();
+
+        return back()->with('status', __('Unpublished changes of “:title” were discarded.', ['title' => $post->title]));
     }
 
     public function destroy(Page $page, Post $post): RedirectResponse
@@ -93,23 +140,23 @@ class PostController extends Controller
     }
 
     /**
-     * An entered publication date is kept (e.g. the date a poem was written);
-     * when left empty, publishing stamps the current time.
+     * The form values that go through the publishing workflow (see Post::publishableAttributes()).
+     * An entered publication date is kept (e.g. the date a poem was written); when left
+     * empty, publishing stamps the current time.
      *
      * @param  array<string, mixed>  $validated
+     * @return array<string, mixed>
      */
-    private function fillPost(Post $post, array $validated): void
+    private function editedValues(array $validated): array
     {
-        $post->fill([
+        return [
+            'title' => TranslatedInput::clean($validated['title']),
             'slug' => $validated['slug'],
-            'status' => PageStatus::from($validated['status']),
+            'body' => TranslatedInput::clean(
+                $validated['body'],
+                fn (string $bodyHtml) => HtmlSanitizer::sanitize($bodyHtml),
+            ),
             'published_at' => $validated['published_at'] ?? null,
-        ]);
-
-        $post->replaceTranslations('title', TranslatedInput::clean($validated['title']));
-        $post->replaceTranslations('body', TranslatedInput::clean(
-            $validated['body'],
-            fn (string $bodyHtml) => HtmlSanitizer::sanitize($bodyHtml),
-        ));
+        ];
     }
 }

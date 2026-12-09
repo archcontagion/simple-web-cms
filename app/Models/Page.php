@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\PageStatus;
 use App\Enums\PageType;
+use App\Models\Concerns\HasPendingChanges;
 use App\Models\Concerns\HasPublicationStatus;
 use App\Support\LocalizedUrl;
 use Carbon\CarbonImmutable;
@@ -32,6 +33,7 @@ use Spatie\Translatable\HasTranslations;
  * @property PageStatus $status
  * @property bool $is_root
  * @property CarbonImmutable|null $published_at
+ * @property array<string, mixed>|null $pending_changes
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Page|null $parent
@@ -45,6 +47,7 @@ class Page extends Model implements HasMedia
     /** @use HasFactory<PageFactory> */
     use HasFactory;
 
+    use HasPendingChanges;
     use HasPublicationStatus;
     use HasTranslations;
     use InteractsWithMedia;
@@ -79,6 +82,24 @@ class Page extends Model implements HasMedia
             'is_root' => 'boolean',
             'published_at' => 'datetime',
         ];
+    }
+
+    /**
+     * The start page setting (is_root) is not part of it: it changes immediately.
+     *
+     * @return list<string>
+     */
+    public function publishableAttributes(): array
+    {
+        return ['title', 'slug', 'type', 'body', 'parent_id'];
+    }
+
+    /**
+     * @return Builder<static>
+     */
+    protected function slugSiblingsQuery(): Builder
+    {
+        return static::query();
     }
 
     public function registerMediaCollections(): void

@@ -11,6 +11,7 @@
 @php
     use App\Enums\NavigationLocation;
     use App\Support\LocalizedUrl;
+    use App\Support\NavigationMenu;
     use App\Support\TranslatedInput;
 
     // Gallery filters (?category=…) show the same content as the clean URL, so canonical
@@ -18,12 +19,21 @@
     $indexedQueryKeys = ['page'];
     $canonicalUrl = LocalizedUrl::currentPage(app()->getLocale(), $indexedQueryKeys);
     $openGraphLocales = ['en' => 'en_US', 'de' => 'de_DE'];
+
+    // Previews of unpublished changes: content (shared by Admin\PreviewController) or the navigation.
+    $contentPreview ??= null;
+    $isNavigationPreview = NavigationMenu::isPreviewingDrafts();
+    $isPreview = $contentPreview !== null || $isNavigationPreview;
 @endphp
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         @include('partials.head', ['title' => $title])
+
+        @if ($isPreview)
+            <meta name="robots" content="noindex, nofollow" />
+        @endif
 
         <link rel="canonical" href="{{ $canonicalUrl }}" />
         @foreach (TranslatedInput::supportedLocales() as $locale)
@@ -47,6 +57,26 @@
     </head>
     <body class="min-h-screen bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100">
         {{-- One container for every public page; its maximum width is the "site" size in resources/css/app.css. --}}
+        @if ($isPreview)
+            {{-- Only logged-in users get here; reminds them this is not what visitors see yet. --}}
+            <div class="sticky top-0 z-40 bg-amber-300 text-sm text-amber-950">
+                <div class="mx-auto flex max-w-site flex-wrap items-center gap-x-4 gap-y-1 px-6 py-2">
+                    <strong>{{ $contentPreview !== null ? __('Preview of unpublished changes') : __('Preview of the unpublished navigation') }}</strong>
+
+                    @if ($contentPreview !== null)
+                        <span class="flex gap-2">
+                            @foreach ($contentPreview['localeUrls'] as $locale => $localeUrl)
+                                <a href="{{ $localeUrl }}" @class(['uppercase underline-offset-4 hover:underline', 'font-bold underline' => app()->getLocale() === $locale])>{{ $locale }}</a>
+                            @endforeach
+                        </span>
+                        <a href="{{ $contentPreview['editUrl'] }}" class="ms-auto underline underline-offset-4">{{ __('Back to editing') }}</a>
+                    @else
+                        <a href="{{ route('dashboard') }}" class="ms-auto underline underline-offset-4">{{ __('Back to the navigation editor') }}</a>
+                    @endif
+                </div>
+            </div>
+        @endif
+
         <div class="mx-auto max-w-site">
             <header class="border-b border-zinc-200 dark:border-zinc-700">
                 <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-4">

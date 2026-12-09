@@ -64,7 +64,10 @@ class PageController extends Controller
             ->firstOrFail();
     }
 
-    private function renderPage(Page $page): View
+    /**
+     * Also used by the admin preview (Admin\PreviewController) with unpublished changes applied.
+     */
+    public function renderPage(Page $page): View
     {
         $viewData = match ($page->type) {
             PageType::Standard => [],

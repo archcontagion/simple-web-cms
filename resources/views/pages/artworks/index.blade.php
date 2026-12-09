@@ -51,9 +51,7 @@
                             <td class="px-4 py-3">{{ $artwork->artworkMedium?->name ?? '—' }}</td>
                             <td class="px-4 py-3">{{ $artwork->year() ?? '—' }}</td>
                             <td class="px-4 py-3">
-                                <flux:badge size="sm" :color="$artwork->isPublished() ? 'green' : 'zinc'">
-                                    {{ $artwork->status->label() }}
-                                </flux:badge>
+                                <flux:badge size="sm" :color="$artwork->publicationState()->badgeColor()">{{ $artwork->publicationState()->label() }}</flux:badge>
                             </td>
                             <td class="px-4 py-3">
                                 <div class="flex items-center justify-end gap-2">

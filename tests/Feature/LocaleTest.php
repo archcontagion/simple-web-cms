@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Enums\PageStatus;
 use App\Models\Artwork;
 use App\Models\Page;
 use App\Models\User;
@@ -97,7 +96,6 @@ class LocaleTest extends TestCase
                 'title' => ['en' => 'German'],
                 'slug' => 'de',
                 'body' => ['en' => '<p>Body</p>'],
-                'status' => PageStatus::Draft->value,
             ])
             ->assertSessionHasErrors(['slug']);
     }

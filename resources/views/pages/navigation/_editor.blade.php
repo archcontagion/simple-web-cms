@@ -1,6 +1,8 @@
 {{--
     Editor for one menu (header or footer); behaviour in resources/js/navigation-editor.js.
-    Changes stay in the browser until the Update button submits the whole menu.
+    Changes stay in the browser until Save submits the whole menu. Saving stores an
+    unpublished draft ($draftChanges lists how it differs from the live menu); visitors see
+    it only after publishing.
 --}}
 @php
     $errorBag = $errors->getBag($location->value);
@@ -37,15 +39,52 @@
             <input type="hidden" name="menu_location" value="{{ $location->value }}">
             <input type="hidden" name="navigation" x-ref="navigationField" x-bind:value="JSON.stringify(submittedItems())">
 
-            <flux:button variant="primary" type="submit" class="cursor-pointer hover:bg-zinc-600! dark:hover:bg-zinc-300!">
-                {{ __('Update :menu', ['menu' => strtolower($location->label())]) }}
-            </flux:button>
+            <div class="flex flex-wrap gap-2">
+                <flux:button variant="filled" type="submit" class="cursor-pointer">{{ __('Save') }}</flux:button>
+                <flux:button variant="primary" type="submit" name="publish" value="1" class="cursor-pointer hover:bg-zinc-600! dark:hover:bg-zinc-300!">
+                    {{ __('Save & publish') }}
+                </flux:button>
+            </div>
         </form>
     </div>
 
+    @if ($draftChanges !== [])
+        <div class="space-y-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm dark:border-amber-700 dark:bg-amber-950/40">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <flux:badge size="sm" color="amber">{{ \App\Enums\PublicationState::Modified->label() }}</flux:badge>
+                    <span>{{ __('Visitors still see the published menu.') }}</span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <flux:button size="sm" variant="ghost" icon="eye" :href="route('home', ['navigation-preview' => 1])" target="_blank">{{ __('Preview') }}</flux:button>
+                    <form method="POST" action="{{ route('navigation.publish', $location->value) }}">
+                        @csrf
+                        <flux:button size="sm" variant="primary" type="submit" icon="arrow-up-tray" class="cursor-pointer">{{ __('Publish changes') }}</flux:button>
+                    </form>
+                    <form
+                        method="POST"
+                        action="{{ route('navigation.discard-draft', $location->value) }}"
+                        x-on:submit="if (! confirm(@js(__('Discard all unpublished changes of this menu?')))) $event.preventDefault()"
+                    >
+                        @csrf
+                        @method('DELETE')
+                        <flux:button size="sm" variant="ghost" type="submit" icon="arrow-uturn-left" class="cursor-pointer">{{ __('Discard changes') }}</flux:button>
+                    </form>
+                </div>
+            </div>
+
+            <ul class="list-disc ps-5 text-zinc-700 dark:text-zinc-300">
+                @foreach ($draftChanges as $draftChange)
+                    <li>{{ $draftChange }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     @if ($errorBag->any())
         <flux:callout variant="danger" icon="exclamation-triangle">
-            <flux:callout.heading>{{ __('The :menu was not updated.', ['menu' => strtolower($location->label())]) }}</flux:callout.heading>
+            <flux:callout.heading>{{ __('The :menu was not saved.', ['menu' => strtolower($location->label())]) }}</flux:callout.heading>
             <flux:callout.text>
                 <ul class="list-disc ps-4">
                     @foreach ($errorBag->unique() as $message)

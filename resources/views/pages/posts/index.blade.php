@@ -38,9 +38,7 @@
                             <td class="px-4 py-3">{{ $post->title }}</td>
                             <td class="px-4 py-3">{{ $post->published_at?->isoFormat('LL') ?? '—' }}</td>
                             <td class="px-4 py-3">
-                                <flux:badge size="sm" :color="$post->isPublished() ? 'green' : 'zinc'">
-                                    {{ $post->status->label() }}
-                                </flux:badge>
+                                <flux:badge size="sm" :color="$post->publicationState()->badgeColor()">{{ $post->publicationState()->label() }}</flux:badge>
                             </td>
                             <td class="px-4 py-3">
                                 <div class="flex items-center justify-end gap-2">

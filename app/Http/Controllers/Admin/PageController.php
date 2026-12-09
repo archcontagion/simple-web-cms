@@ -57,39 +57,88 @@ class PageController extends Controller
         ]);
     }
 
+    /**
+     * New pages start as drafts; "Save & publish" puts them online right away.
+     */
     public function store(StorePageRequest $request): RedirectResponse
     {
-        $page = new Page;
-        $this->fillPage($page, $request->validated());
-        $page->syncPublicationTimestamp();
-        $page->syncRootAndParentConstraints();
-        $page->makeExclusiveRoot();
-        $page->save();
+        $page = new Page(['status' => PageStatus::Draft]);
+        $page->saveEdits($this->editedValues($request->validated()));
+        $page->is_root = $request->boolean('is_root');
+
+        if ($request->boolean('publish')) {
+            $page->publishPendingChanges();
+        }
+
+        $this->saveWithRootConstraints($page);
 
         return redirect()
             ->route('pages.index')
-            ->with('status', __('Page created.'));
+            ->with('status', $page->isPublished() ? __('Page created and published.') : __('Page created as draft.'));
     }
 
+    /**
+     * The form shows the unpublished changes if there are any; links to the public
+     * page use the live version.
+     */
     public function edit(Page $page): View
     {
         return view('pages.cms.edit', [
-            'page' => $page,
+            'page' => $page->withPendingChangesApplied(),
+            'livePage' => $page,
             'parentOptions' => Page::parentOptions($page->id),
         ]);
     }
 
+    /**
+     * Saving a published page keeps the edits as pending changes; visitors see them only
+     * after publishing. The start page setting applies immediately.
+     */
     public function update(UpdatePageRequest $request, Page $page): RedirectResponse
     {
-        $this->fillPage($page, $request->validated());
-        $page->syncPublicationTimestamp();
-        $page->syncRootAndParentConstraints();
-        $page->makeExclusiveRoot();
-        $page->save();
+        $page->saveEdits($this->editedValues($request->validated()));
+        $page->is_root = $request->boolean('is_root');
+
+        if ($request->boolean('publish')) {
+            $page->publishPendingChanges();
+        }
+
+        $this->saveWithRootConstraints($page);
 
         return redirect()
             ->route('pages.index')
-            ->with('status', __('Page updated.'));
+            ->with('status', $this->savedMessage($page, $request->boolean('publish')));
+    }
+
+    public function publish(Page $page): RedirectResponse
+    {
+        if ($page->pendingSlugIsTaken()) {
+            return back()->withErrors(['publication' => __('Another page uses the slug “:slug” by now. Change the slug, then publish.', ['slug' => $page->pending_changes['slug'] ?? ''])]);
+        }
+
+        $page->publishPendingChanges();
+        $this->saveWithRootConstraints($page);
+
+        return back()->with('status', __('“:title” is published.', ['title' => $page->title]));
+    }
+
+    /**
+     * Take the page offline; it keeps its latest edits as a draft.
+     */
+    public function unpublish(Page $page): RedirectResponse
+    {
+        $page->unpublish();
+        $this->saveWithRootConstraints($page);
+
+        return back()->with('status', __('“:title” is offline now (draft).', ['title' => $page->title]));
+    }
+
+    public function discardChanges(Page $page): RedirectResponse
+    {
+        $page->discardPendingChanges();
+        $page->save();
+
+        return back()->with('status', __('Unpublished changes of “:title” were discarded.', ['title' => $page->title]));
     }
 
     /**
@@ -137,23 +186,41 @@ class PageController extends Controller
     }
 
     /**
+     * The form values that go through the publishing workflow (see Page::publishableAttributes()).
+     *
      * @param  array<string, mixed>  $validated
+     * @return array<string, mixed>
      */
-    protected function fillPage(Page $page, array $validated): void
+    protected function editedValues(array $validated): array
     {
-        $page->fill([
+        return [
+            'title' => TranslatedInput::clean($validated['title']),
             'slug' => $validated['slug'],
-            'type' => PageType::from($validated['type']),
-            'status' => PageStatus::from($validated['status']),
-            'is_root' => (bool) ($validated['is_root'] ?? false),
+            'type' => PageType::from($validated['type'])->value,
+            'body' => TranslatedInput::clean(
+                $validated['body'] ?? [],
+                fn (string $bodyHtml) => HtmlSanitizer::sanitize($bodyHtml),
+            ),
             'parent_id' => filled($validated['parent_id'] ?? null) ? (int) $validated['parent_id'] : null,
-        ]);
+        ];
+    }
 
-        // replaceTranslations also removes a language whose field was emptied.
-        $page->replaceTranslations('title', TranslatedInput::clean($validated['title']));
-        $page->replaceTranslations('body', TranslatedInput::clean(
-            $validated['body'] ?? [],
-            fn (string $bodyHtml) => HtmlSanitizer::sanitize($bodyHtml),
-        ));
+    /**
+     * Drafts cannot be the start page, the start page has no parent, and there is only one.
+     */
+    private function saveWithRootConstraints(Page $page): void
+    {
+        $page->syncRootAndParentConstraints();
+        $page->makeExclusiveRoot();
+        $page->save();
+    }
+
+    private function savedMessage(Page $page, bool $wasPublished): string
+    {
+        return match (true) {
+            $wasPublished => __('Page saved and published.'),
+            $page->hasPendingChanges() => __('Changes saved. They go live when you publish them.'),
+            default => __('Page saved.'),
+        };
     }
 }

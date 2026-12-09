@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Blog;
 
-use App\Enums\PageStatus;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\User;
@@ -31,7 +30,7 @@ class PostManagementTest extends TestCase
                 'title' => ['en' => 'Autumn', 'de' => 'Herbst'],
                 'slug' => 'autumn',
                 'body' => ['en' => '<p onclick="alert(1)">Leaves fall</p><script>alert(1)</script>', 'de' => '<p>Blätter fallen</p>'],
-                'status' => PageStatus::Published->value,
+                'publish' => true,
             ])
             ->assertRedirect(route('pages.posts.index', $blogPage));
 
@@ -51,7 +50,6 @@ class PostManagementTest extends TestCase
                 'title' => ['en' => 'Old Poem'],
                 'slug' => 'old-poem',
                 'body' => ['en' => '<p>Verse</p>'],
-                'status' => PageStatus::Draft->value,
                 'published_at' => '2009-06-15 12:00',
             ])
             ->assertSessionHasNoErrors();
@@ -69,7 +67,6 @@ class PostManagementTest extends TestCase
                 'title' => ['en' => 'Empty'],
                 'slug' => 'empty',
                 'body' => ['de' => '<p>Nur Deutsch</p>'],
-                'status' => PageStatus::Draft->value,
             ])
             ->assertSessionHasErrors(['body.en']);
 

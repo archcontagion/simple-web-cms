@@ -49,6 +49,8 @@ class UpdateNavigationRequest extends FormRequest
         }
 
         return [
+            // Set by the "Save & publish" button; plain saving stores an unpublished draft.
+            'publish' => ['nullable', 'boolean'],
             'items' => ['present', 'array', 'max:50'],
             'items.*' => ['array'],
             'items.*.title' => ['nullable', 'array'],

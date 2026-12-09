@@ -2,7 +2,6 @@
 
 namespace App\Concerns;
 
-use App\Enums\PageStatus;
 use App\Enums\PageType;
 use App\Models\Page;
 use App\Support\LocalizedUrl;
@@ -76,7 +75,8 @@ trait PageValidationRules
                 },
             ],
             ...$this->translatableFieldRules('body', isRequired: $selectedPageType->requiresBody()),
-            'status' => ['required', Rule::enum(PageStatus::class)],
+            // Set by the "Save & publish" button; plain saving keeps the live version unchanged.
+            'publish' => ['nullable', 'boolean'],
             'parent_id' => [
                 'nullable',
                 'integer',
@@ -109,8 +109,10 @@ trait PageValidationRules
             ],
             'is_root' => [
                 'boolean',
-                function (string $attribute, mixed $value, Closure $fail): void {
-                    if ($value && $this->input('status') !== PageStatus::Published->value) {
+                function (string $attribute, mixed $value, Closure $fail) use ($pageId): void {
+                    $pageIsPublished = $pageId !== null && (Page::query()->find($pageId)?->isPublished() ?? false);
+
+                    if ($value && ! $pageIsPublished && ! $this->boolean('publish')) {
                         $fail(__('Only published pages can be set as the site root.'));
                     }
 
