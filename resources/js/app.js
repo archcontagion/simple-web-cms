@@ -4,6 +4,7 @@ import { registerNavigationEditor } from './navigation-editor';
 import { registerRichTextEditor } from './rich-text-editor';
 import { registerSlugFromTitle } from './slug-from-title';
 import { registerUnsavedChangesGuard } from './unsaved-changes-guard';
+import { registerVideoGallery } from './video-gallery';
 
 registerUnsavedChangesGuard();
 
@@ -13,4 +14,5 @@ document.addEventListener('alpine:init', () => {
     registerNavigationEditor(window.Alpine);
     registerRichTextEditor(window.Alpine);
     registerSlugFromTitle(window.Alpine);
+    registerVideoGallery(window.Alpine);
 });

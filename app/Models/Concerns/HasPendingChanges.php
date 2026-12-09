@@ -211,7 +211,8 @@ trait HasPendingChanges
     {
         $pendingSlug = $this->pending_changes['slug'] ?? null;
 
-        if ($pendingSlug === null || $pendingSlug === $this->slug) {
+        // Content without slugs (e.g. videos) never conflicts.
+        if ($pendingSlug === null || $pendingSlug === $this->getAttribute('slug')) {
             return false;
         }
 

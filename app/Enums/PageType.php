@@ -7,6 +7,7 @@ enum PageType: string
     case Standard = 'standard';
     case Gallery = 'gallery';
     case Blog = 'blog';
+    case VideoGallery = 'video_gallery';
 
     public function label(): string
     {
@@ -14,6 +15,7 @@ enum PageType: string
             self::Standard => __('Standard page'),
             self::Gallery => __('Gallery'),
             self::Blog => __('Blog'),
+            self::VideoGallery => __('Video gallery'),
         };
     }
 
@@ -28,11 +30,12 @@ enum PageType: string
             self::Standard => 'pages.cms.show',
             self::Gallery => 'pages.gallery.show',
             self::Blog => 'pages.blog.index',
+            self::VideoGallery => 'pages.videos.show',
         };
     }
 
     /**
-     * Whether pages of this type own entries (artworks or posts) served below the page URL.
+     * Whether pages of this type own entries (artworks, posts or videos).
      */
     public function hasEntries(): bool
     {
@@ -40,7 +43,7 @@ enum PageType: string
     }
 
     /**
-     * Gallery and blog pages use the body only as an optional introduction.
+     * Gallery, blog and video gallery pages use the body only as an optional introduction.
      */
     public function requiresBody(): bool
     {

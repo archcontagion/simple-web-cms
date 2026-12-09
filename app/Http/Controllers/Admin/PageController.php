@@ -9,6 +9,7 @@ use App\Http\Requests\StorePageRequest;
 use App\Http\Requests\UpdatePageRequest;
 use App\Models\Artwork;
 use App\Models\Page;
+use App\Models\Video;
 use App\Support\HtmlSanitizer;
 use App\Support\TranslatedInput;
 use Illuminate\Http\RedirectResponse;
@@ -172,6 +173,11 @@ class PageController extends Controller
             ->whereIn('page_id', [$page->id, ...$descendantPageIds])
             ->get()
             ->each(fn (Artwork $artwork) => $artwork->delete());
+
+        Video::query()
+            ->whereIn('page_id', [$page->id, ...$descendantPageIds])
+            ->get()
+            ->each(fn (Video $video) => $video->delete());
 
         Page::query()
             ->whereIn('id', $descendantPageIds)

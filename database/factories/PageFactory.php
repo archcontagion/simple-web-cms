@@ -99,4 +99,14 @@ class PageFactory extends Factory
             'type' => PageType::Blog,
         ]);
     }
+
+    /**
+     * A video gallery page whose body is an optional introduction.
+     */
+    public function videoGallery(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'type' => PageType::VideoGallery,
+        ]);
+    }
 }

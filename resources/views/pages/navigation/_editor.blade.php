@@ -173,7 +173,7 @@
 
                     <label class="grid gap-1 text-xs font-medium" x-show="item.link_type === 'page'">
                         <span>{{ __('Page') }}</span>
-                        <select class="{{ $textInputClasses }}" x-model="item.page_id" x-on:change="changePage(item)">
+                        <select class="select-with-chevron {{ $textInputClasses }}" x-model="item.page_id" x-on:change="changePage(item)">
                             @foreach ($editorPages as $pageId => $editorPage)
                                 <option value="{{ $pageId }}">{{ $editorPage['title'] }}{{ $editorPage['isDraft'] ? ' ('.__('Draft').')' : '' }}</option>
                             @endforeach
@@ -254,7 +254,7 @@
 
         <label class="grid gap-1 text-xs font-medium" x-show="newLink.link_type === 'page'">
             <span>{{ __('Page') }}</span>
-            <select class="{{ $textInputClasses }}" x-model="newLink.page_id">
+            <select class="select-with-chevron {{ $textInputClasses }}" x-model="newLink.page_id">
                 <option value="">{{ __('Choose a page…') }}</option>
                 @foreach ($editorPages as $pageId => $editorPage)
                     <option value="{{ $pageId }}">{{ $editorPage['title'] }}{{ $editorPage['isDraft'] ? ' ('.__('Draft').')' : '' }}</option>

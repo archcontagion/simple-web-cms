@@ -249,3 +249,27 @@ select:focus[data-flux-control] {
         transition: none;
     }
 }
+
+/*
+ * Plain <select> elements (gallery filters, navigation editor): a single down chevron
+ * like the browser's own, but 0.5rem (8px) in from the right edge. The browser's arrow
+ * itself cannot be moved (it ignores padding), so it is replaced by this lookalike;
+ * the end padding keeps the text clear of it.
+ */
+.select-with-chevron {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M4 6l4 4 4-4' stroke='%233f3f46' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1rem 1rem;
+    padding-inline-end: 2rem;
+    print-color-adjust: exact;
+}
+
+[dir='rtl'] .select-with-chevron {
+    background-position: left 0.5rem center;
+}
+
+.dark .select-with-chevron {
+    background-image: url("data:image/svg+xml,%3csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M4 6l4 4 4-4' stroke='%23d4d4d8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e");
+}

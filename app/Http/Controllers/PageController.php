@@ -10,6 +10,7 @@ use App\Models\Page;
 use App\Models\Post;
 use App\Support\GalleryFilter;
 use App\Support\LocalizedUrl;
+use App\Support\VideoGallerySections;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
@@ -52,7 +53,7 @@ class PageController extends Controller
         return match ($page->type) {
             PageType::Gallery => $this->renderArtwork($page, $entrySlug, GalleryFilter::fromRequest($request)),
             PageType::Blog => $this->renderPost($page, $entrySlug),
-            PageType::Standard => abort(404),
+            PageType::Standard, PageType::VideoGallery => abort(404),
         };
     }
 
@@ -73,6 +74,7 @@ class PageController extends Controller
             PageType::Standard => [],
             PageType::Gallery => $this->galleryOverviewData($page),
             PageType::Blog => $this->blogOverviewData($page),
+            PageType::VideoGallery => ['sections' => VideoGallerySections::fromVideos($page, $page->videos()->published()->with('media')->get())],
         };
 
         return view($page->type->publicViewName(), ['page' => $page, ...$viewData]);

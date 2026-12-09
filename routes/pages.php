@@ -9,6 +9,8 @@ use App\Http\Controllers\Admin\NavigationController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\PreviewController;
+use App\Http\Controllers\Admin\VideoController;
+use App\Http\Controllers\Admin\VideoGroupController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
@@ -59,10 +61,35 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
         Route::delete('pages/{page}/posts/{post}/pending-changes', 'discardChanges')->name('pages.posts.discard-changes');
     });
 
+    // Videos of a video gallery page; scoped bindings ensure {video} belongs to {page}.
+    Route::scopeBindings()->controller(VideoController::class)->group(function () {
+        Route::get('pages/{page}/videos', 'index')->name('pages.videos.index');
+        Route::get('pages/{page}/videos/create', 'create')->name('pages.videos.create');
+        Route::post('pages/{page}/videos', 'store')->name('pages.videos.store');
+        Route::get('pages/{page}/videos/{video}/edit', 'edit')->name('pages.videos.edit');
+        Route::put('pages/{page}/videos/{video}', 'update')->name('pages.videos.update');
+        Route::delete('pages/{page}/videos/{video}', 'destroy')->name('pages.videos.destroy');
+        Route::patch('pages/{page}/videos/{video}/move/{direction}', 'move')->whereIn('direction', ['up', 'down'])->name('pages.videos.move');
+        Route::post('pages/{page}/videos/{video}/publish', 'publish')->name('pages.videos.publish');
+        Route::post('pages/{page}/videos/{video}/unpublish', 'unpublish')->name('pages.videos.unpublish');
+        Route::delete('pages/{page}/videos/{video}/pending-changes', 'discardChanges')->name('pages.videos.discard-changes');
+    });
+
+    // Groups (titled sections) of a video gallery page; {videoGroup} must belong to {page}.
+    Route::scopeBindings()->controller(VideoGroupController::class)->group(function () {
+        Route::get('pages/{page}/video-groups/create', 'create')->name('pages.video-groups.create');
+        Route::post('pages/{page}/video-groups', 'store')->name('pages.video-groups.store');
+        Route::get('pages/{page}/video-groups/{videoGroup}/edit', 'edit')->name('pages.video-groups.edit');
+        Route::put('pages/{page}/video-groups/{videoGroup}', 'update')->name('pages.video-groups.update');
+        Route::delete('pages/{page}/video-groups/{videoGroup}', 'destroy')->name('pages.video-groups.destroy');
+        Route::patch('pages/{page}/video-groups/{videoGroup}/move/{direction}', 'move')->whereIn('direction', ['up', 'down'])->name('pages.video-groups.move');
+    });
+
     // Previews of unpublished changes, rendered like the public site.
     Route::scopeBindings()->controller(PreviewController::class)->group(function () {
         Route::get('pages/{page}/posts/{post}/preview', 'post')->name('pages.posts.preview');
         Route::get('pages/{page}/artworks/{artwork}/preview', 'artwork')->name('pages.artworks.preview');
+        Route::get('pages/{page}/videos/{video}/preview', 'video')->name('pages.videos.preview');
     });
 
     // Shared media library; the picker and upload endpoints serve the rich-text editor.

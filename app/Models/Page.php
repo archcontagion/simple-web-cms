@@ -40,6 +40,8 @@ use Spatie\Translatable\HasTranslations;
  * @property-read Collection<int, Page> $children
  * @property-read Collection<int, Artwork> $artworks
  * @property-read Collection<int, Post> $posts
+ * @property-read Collection<int, Video> $videos
+ * @property-read Collection<int, VideoGroup> $videoGroups
  */
 #[Fillable(['parent_id', 'title', 'slug', 'type', 'body', 'status', 'is_root', 'published_at'])]
 class Page extends Model implements HasMedia
@@ -154,6 +156,22 @@ class Page extends Model implements HasMedia
     }
 
     /**
+     * @return HasMany<Video, $this>
+     */
+    public function videos(): HasMany
+    {
+        return $this->hasMany(Video::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    /**
+     * @return HasMany<VideoGroup, $this>
+     */
+    public function videoGroups(): HasMany
+    {
+        return $this->hasMany(VideoGroup::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    /**
      * @param  Builder<Page>  $query
      * @return Builder<Page>
      */
@@ -178,7 +196,7 @@ class Page extends Model implements HasMedia
 
     public function hasEntries(): bool
     {
-        return $this->artworks()->exists() || $this->posts()->exists();
+        return $this->artworks()->exists() || $this->posts()->exists() || $this->videos()->exists();
     }
 
     /**

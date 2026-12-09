@@ -5,7 +5,10 @@
     {{ filled($title ?? null) ? $title.' - '.config('app.name', 'Laravel') : config('app.name', 'Laravel') }}
 </title>
 
-<meta name="csrf-token" content="{{ csrf_token() }}">
+{{-- Only with a session: public pages for ordinary visitors have none (no cookies). --}}
+@if (request()->hasSession())
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+@endif
 
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

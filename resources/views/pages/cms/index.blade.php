@@ -102,6 +102,10 @@
                                         <flux:button size="sm" variant="ghost" :href="route('pages.artworks.index', $page)">
                                             {{ __('Manage artworks') }}
                                         </flux:button>
+                                    @elseif ($page->type === \App\Enums\PageType::VideoGallery)
+                                        <flux:button size="sm" variant="ghost" :href="route('pages.videos.index', $page)">
+                                            {{ __('Manage videos') }}
+                                        </flux:button>
                                     @elseif ($page->type === \App\Enums\PageType::Blog)
                                         <flux:button size="sm" variant="ghost" :href="route('pages.posts.index', $page)">
                                             {{ __('Manage posts') }}

@@ -83,7 +83,7 @@
                             <label class="sr-only" for="artwork-filter-{{ $filterName }}">{{ $dropdownFilter['label'] }}</label>
                             <select
                                 id="artwork-filter-{{ $filterName }}"
-                                class="rounded-full border border-zinc-300 bg-white py-1 ps-3 pe-8 text-sm dark:border-zinc-600 dark:bg-zinc-900"
+                                class="select-with-chevron rounded-full border border-zinc-300 bg-white py-1 ps-3 text-sm dark:border-zinc-600 dark:bg-zinc-900"
                                 x-bind:class="! isSelected(@js($filterName), '') && @js('border-zinc-900 dark:border-white')"
                                 x-on:change="selectFilter(@js($filterName), $event.target.value)"
                             >

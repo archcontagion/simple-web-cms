@@ -8,7 +8,9 @@ use App\Http\Controllers\PageController as PublicPageController;
 use App\Models\Artwork;
 use App\Models\Page;
 use App\Models\Post;
+use App\Models\Video;
 use App\Support\TranslatedInput;
+use App\Support\VideoGallerySections;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\View\View;
@@ -58,6 +60,27 @@ class PreviewController extends Controller
             'filterQuery' => [],
             'previousArtwork' => null,
             'nextArtwork' => null,
+        ]);
+    }
+
+    /**
+     * The video gallery page with the previewed video (drafts included) at its position.
+     */
+    public function video(Request $request, Page $page, Video $video): View
+    {
+        abort_unless($page->type === PageType::VideoGallery, 404);
+        $this->preparePreview($request, route('pages.videos.edit', [$page, $video]));
+
+        $videos = $page->videos()
+            ->with('media')
+            ->get()
+            ->filter(fn (Video $galleryVideo): bool => $galleryVideo->is($video) || $galleryVideo->isPublished())
+            ->map(fn (Video $galleryVideo): Video => $galleryVideo->is($video) ? $galleryVideo->withPendingChangesApplied() : $galleryVideo)
+            ->values();
+
+        return view('pages.videos.show', [
+            'page' => $page->withPendingChangesApplied(),
+            'sections' => VideoGallerySections::fromVideos($page, $videos),
         ]);
     }
 
