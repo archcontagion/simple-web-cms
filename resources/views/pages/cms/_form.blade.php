@@ -58,6 +58,8 @@
         },
     }"
 >
+    <x-editor-language-switch />
+
     <x-translatable-input
         name="title"
         :label="__('Title')"
@@ -152,7 +154,7 @@
 
     {{-- Gallery and blog pages use the body as an optional introduction above their entries. --}}
     @foreach (config('cms.supported_locales') as $locale)
-        <div>
+        <div x-show="$store.editorLanguage.isShown(@js($locale))" @unless ($locale === config('app.fallback_locale')) x-cloak @endunless>
             <flux:label x-text="type === 'standard' ? @js(__('Body').' ('.strtoupper($locale).')') : @js(__('Introduction').' ('.strtoupper($locale).')')">
                 {{ __('Body') }} ({{ strtoupper($locale) }})
             </flux:label>

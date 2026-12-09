@@ -19,7 +19,7 @@
             :route-parameters="[$page, $livePost]"
         />
 
-        <form id="post-form" method="POST" action="{{ route('pages.posts.update', [$page, $post]) }}" class="space-y-6">
+        <form id="post-form" method="POST" data-unsaved-changes-guard action="{{ route('pages.posts.update', [$page, $post]) }}" class="space-y-6">
             @csrf
             @method('PUT')
 

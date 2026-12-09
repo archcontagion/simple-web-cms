@@ -19,7 +19,7 @@
             :route-parameters="[$page, $liveArtwork]"
         />
 
-        <form id="artwork-form" method="POST" action="{{ route('pages.artworks.update', [$page, $artwork]) }}" enctype="multipart/form-data" class="space-y-6">
+        <form id="artwork-form" method="POST" data-unsaved-changes-guard action="{{ route('pages.artworks.update', [$page, $artwork]) }}" enctype="multipart/form-data" class="space-y-6">
             @csrf
             @method('PUT')
 

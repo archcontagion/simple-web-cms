@@ -7,6 +7,8 @@
 @endphp
 
 <div class="space-y-6" x-data="slugFromTitle(@js($titleValue), @js($slugValue), @js(isset($post)))">
+    <x-editor-language-switch />
+
     <x-translatable-input
         name="title"
         :label="__('Title')"
@@ -40,10 +42,12 @@
     </div>
 
     @foreach (config('cms.supported_locales') as $locale)
-        <x-tiptap-editor
-            :label="__('Text').' ('.strtoupper($locale).')'"
-            name="body[{{ $locale }}]"
-            :content="$bodyTranslations[$locale] ?? ''"
-        />
+        <div x-show="$store.editorLanguage.isShown(@js($locale))" @unless ($locale === config('app.fallback_locale')) x-cloak @endunless>
+            <x-tiptap-editor
+                :label="__('Text').' ('.strtoupper($locale).')'"
+                name="body[{{ $locale }}]"
+                :content="$bodyTranslations[$locale] ?? ''"
+            />
+        </div>
     @endforeach
 </div>

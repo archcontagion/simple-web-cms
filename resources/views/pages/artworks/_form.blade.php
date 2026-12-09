@@ -11,6 +11,8 @@
 @endphp
 
 <div class="space-y-6" x-data="slugFromTitle(@js($titleValue), @js($slugValue), @js(isset($artwork)))">
+    <x-editor-language-switch />
+
     <div class="grid gap-6 sm:grid-cols-[1fr_auto]">
         <div>
             <flux:input
@@ -54,11 +56,13 @@
     </div>
 
     @foreach (config('cms.supported_locales') as $locale)
-        <x-tiptap-editor
-            :label="__('Description').' ('.strtoupper($locale).')'"
-            name="description[{{ $locale }}]"
-            :content="$descriptionTranslations[$locale] ?? ''"
-        />
+        <div x-show="$store.editorLanguage.isShown(@js($locale))" @unless ($locale === config('app.fallback_locale')) x-cloak @endunless>
+            <x-tiptap-editor
+                :label="__('Description').' ('.strtoupper($locale).')'"
+                name="description[{{ $locale }}]"
+                :content="$descriptionTranslations[$locale] ?? ''"
+            />
+        </div>
     @endforeach
 
     <div class="grid gap-6 sm:grid-cols-3">

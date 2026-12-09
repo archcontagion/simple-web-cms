@@ -33,7 +33,7 @@
             <flux:badge size="sm" color="amber" x-show="hasUnsavedChanges" x-cloak>{{ __('Unsaved changes') }}</flux:badge>
         </div>
 
-        <form id="{{ $formId }}" method="POST" action="{{ route('navigation.update', $location->value) }}" x-on:submit="prepareSubmit($event)">
+        <form id="{{ $formId }}" method="POST" action="{{ route('navigation.update', $location->value) }}" x-on:submit="prepareSubmit($event)" data-unsaved-changes-guard>
             @csrf
             @method('PUT')
             <input type="hidden" name="menu_location" value="{{ $location->value }}">

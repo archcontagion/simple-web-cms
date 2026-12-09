@@ -6,6 +6,8 @@
 @endphp
 
 <div class="space-y-6" x-data="slugFromTitle(@js($nameValue), @js($slugValue), @js(isset($filterOption)))">
+    <x-editor-language-switch />
+
     <x-translatable-input
         name="name"
         :label="__('Name')"

@@ -101,6 +101,8 @@
             </flux:toast.group>
         @endpersist
 
+        <x-unsaved-changes-modal />
+
         @fluxScripts
     </body>
 </html>

@@ -5,7 +5,7 @@
             <x-form-actions form="filter-option-form" :submit-label="__('Save')" :cancel-url="route($routeNamePrefix.'.index')" />
         </div>
 
-        <form id="filter-option-form" method="POST" action="{{ route($routeNamePrefix.'.update', $filterOption->id) }}" class="space-y-6">
+        <form id="filter-option-form" method="POST" data-unsaved-changes-guard action="{{ route($routeNamePrefix.'.update', $filterOption->id) }}" class="space-y-6">
             @csrf
             @method('PUT')
 

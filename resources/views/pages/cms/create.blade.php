@@ -8,7 +8,7 @@
             <x-form-actions form="page-form" :submit-label="__('Save as draft')" :publish-label="__('Save & publish')" :cancel-url="route('pages.index')" />
         </div>
 
-        <form id="page-form" method="POST" action="{{ route('pages.store') }}" class="space-y-6">
+        <form id="page-form" method="POST" data-unsaved-changes-guard action="{{ route('pages.store') }}" class="space-y-6">
             @csrf
 
             @include('pages.cms._form', [

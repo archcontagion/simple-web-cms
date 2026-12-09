@@ -8,7 +8,7 @@
             <x-form-actions form="artwork-form" :submit-label="__('Save as draft')" :publish-label="__('Save & publish')" :cancel-url="route('pages.artworks.index', $page)" />
         </div>
 
-        <form id="artwork-form" method="POST" action="{{ route('pages.artworks.store', $page) }}" enctype="multipart/form-data" class="space-y-6">
+        <form id="artwork-form" method="POST" data-unsaved-changes-guard action="{{ route('pages.artworks.store', $page) }}" enctype="multipart/form-data" class="space-y-6">
             @csrf
 
             @include('pages.artworks._form')
