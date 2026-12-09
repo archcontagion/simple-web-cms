@@ -47,14 +47,14 @@
             <div x-data="artworkGallery" class="space-y-6">
                 {{--
                     One row on larger screens: category buttons, then medium and year dropdowns, the
-                    result count and a reset. On phones the categories scroll sideways in one line.
+                    result count and a reset. On phones (below 640px) the categories are stacked.
                 --}}
                 <div class="flex flex-col gap-3 text-sm lg:flex-row lg:items-center" role="group" aria-label="{{ __('Filter artworks') }}">
                     @if ($categoryOptions !== [])
-                        <div class="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0">
+                        <div class="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
                             <button
                                 type="button"
-                                class="shrink-0 rounded-full border px-3 py-1 transition-colors"
+                                class="w-full min-w-0 truncate rounded-full border px-3 py-1 transition-colors sm:w-auto sm:shrink-0"
                                 x-bind:class="isSelected('category', '') ? @js($selectedPillClasses) : @js($unselectedPillClasses)"
                                 x-bind:aria-pressed="isSelected('category', '')"
                                 x-on:click="selectFilter('category', '')"
@@ -65,7 +65,8 @@
                             @foreach ($categoryOptions as $categorySlug => $categoryName)
                                 <button
                                     type="button"
-                                    class="shrink-0 rounded-full border px-3 py-1 transition-colors"
+                                    class="w-full min-w-0 truncate rounded-full border px-3 py-1 transition-colors sm:w-auto sm:shrink-0"
+                                    title="{{ $categoryName }}"
                                     x-bind:class="isSelected('category', @js((string) $categorySlug)) ? @js($selectedPillClasses) : @js($unselectedPillClasses)"
                                     x-bind:aria-pressed="isSelected('category', @js((string) $categorySlug))"
                                     x-on:click="selectFilter('category', @js((string) $categorySlug))"
@@ -110,9 +111,22 @@
                 </div>
 
                 {{-- Phones: the script builds the slides from the grid items below. --}}
-                <div x-ref="slider" x-show="isSliderActive" x-cloak class="swiper artwork-slider">
-                    <div class="swiper-wrapper"></div>
-                    <div class="swiper-pagination"></div>
+                <div x-show="isSliderActive" x-cloak>
+                    {{-- The arrows are centred on the slides; the counter sits below, outside this box. --}}
+                    <div class="relative">
+                        <div x-ref="slider" class="swiper artwork-slider">
+                            <div class="swiper-wrapper"></div>
+                        </div>
+
+                        <button type="button" x-ref="sliderPreviousButton" class="artwork-slider-arrow artwork-slider-arrow-previous" aria-label="{{ __('Previous artwork') }}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-5"><path d="M15 6l-6 6 6 6" /></svg>
+                        </button>
+                        <button type="button" x-ref="sliderNextButton" class="artwork-slider-arrow artwork-slider-arrow-next" aria-label="{{ __('Next artwork') }}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-5"><path d="M9 6l6 6-6 6" /></svg>
+                        </button>
+                    </div>
+
+                    <div x-ref="sliderPagination" class="artwork-slider-pagination"></div>
                 </div>
 
                 {{-- Larger screens (and without JavaScript): Masonry positions the items; the sizer element defines the column width. --}}

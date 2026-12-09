@@ -1,7 +1,8 @@
 import imagesLoaded from 'imagesloaded';
 import Masonry from 'masonry-layout';
 import Swiper from 'swiper';
-import { A11y, Keyboard, Pagination } from 'swiper/modules';
+// Manipulation provides removeAllSlides()/appendSlide(), used to rebuild the slides when filtering.
+import { A11y, Keyboard, Manipulation, Navigation, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/a11y';
 import 'swiper/css/pagination';
@@ -30,7 +31,8 @@ const MOBILE_MEDIA_QUERY = '(max-width: 639px)';
  * - x-ref="grid" containing a [data-artwork-grid-sizer] element (sets the column width)
  * - grid items with data-artwork-item, data-category, data-medium, data-year, data-base-href
  *   and optionally data-slide-src / data-slide-srcset (a larger image for the slider)
- * - x-ref="slider": a Swiper container with an empty .swiper-wrapper and .swiper-pagination
+ * - x-ref="slider": a Swiper container with an empty .swiper-wrapper; x-ref="sliderPagination" for the
+ *   counter and x-ref="sliderPreviousButton" / x-ref="sliderNextButton" for the arrows
  *
  * The grid items are the single source: slider slides are built from them, so the
  * artworks are not rendered twice in the HTML.
@@ -140,13 +142,15 @@ export function registerArtworkGallery(Alpine) {
                 }
 
                 artworkSlider = new Swiper(this.$refs.slider, {
-                    modules: [A11y, Keyboard, Pagination],
+                    modules: [A11y, Keyboard, Manipulation, Navigation, Pagination],
                     // A sliver of the neighbouring slides shows that the gallery can be swiped.
                     slidesPerView: 1.15,
                     centeredSlides: true,
                     spaceBetween: 12,
                     keyboard: { enabled: true },
-                    pagination: { el: this.$refs.slider.querySelector('.swiper-pagination'), type: 'fraction' },
+                    pagination: { el: this.$refs.sliderPagination, type: 'fraction' },
+                    // Swiper marks the arrow at either end with "swiper-button-disabled" (styled in app.css).
+                    navigation: { prevEl: this.$refs.sliderPreviousButton, nextEl: this.$refs.sliderNextButton },
                 });
 
                 this.refreshSlides();

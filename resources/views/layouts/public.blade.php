@@ -78,44 +78,54 @@
         @endif
 
         <div class="mx-auto max-w-site">
-            <header class="border-b border-zinc-200 dark:border-zinc-700">
-                <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-4">
+            {{--
+                Below lg (1024px, i.e. phones and tablets) the navigation folds into a hamburger
+                menu that opens below the header; from lg on it is shown in the header bar.
+            --}}
+            <header
+                class="border-b border-zinc-200 dark:border-zinc-700"
+                x-data="{ isMobileMenuOpen: false }"
+                x-on:keydown.escape.window="isMobileMenuOpen = false"
+            >
+                <div class="flex items-center justify-between gap-x-6 px-6 py-8">
                     <a href="{{ LocalizedUrl::route('home') }}" class="flex items-center gap-2 font-medium">
                         <x-app-logo-icon class="size-6 shrink-0" />
                         {{ config('app.name', 'Laravel') }}
                     </a>
 
-                    <x-site-navigation :location="NavigationLocation::Header" class="flex-1" />
+                    <x-site-navigation :location="NavigationLocation::Header" class="hidden flex-1 lg:block" />
 
-                    <nav class="flex items-center gap-3 text-sm">
-                        <div class="flex items-center gap-1" aria-label="{{ __('Language') }}">
-                            @foreach (TranslatedInput::supportedLocales() as $locale)
-                                {{-- The same page in the other language; data-language-switch lets the gallery script carry its filters over. --}}
-                                <a
-                                    href="{{ LocalizedUrl::currentPage($locale) }}"
-                                    hreflang="{{ $locale }}"
-                                    lang="{{ $locale }}"
-                                    data-language-switch
-                                    @class([
-                                        'rounded px-1.5 py-0.5 uppercase',
-                                        'bg-zinc-100 font-semibold dark:bg-zinc-800' => app()->getLocale() === $locale,
-                                        'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100' => app()->getLocale() !== $locale,
-                                    ])
-                                    @if (app()->getLocale() === $locale) aria-current="true" @endif
-                                >{{ $locale }}</a>
-                            @endforeach
-                        </div>
+                    <div class="hidden items-center gap-3 text-sm lg:flex">
+                        @include('partials.public-header-tools')
+                    </div>
 
-                        @auth
-                            <a href="{{ route('dashboard') }}" class="underline-offset-4 hover:underline">
-                                {{ __('Dashboard') }}
-                            </a>
-                        @else
-                            <a href="{{ route('login') }}" class="underline-offset-4 hover:underline">
-                                {{ __('Log in') }}
-                            </a>
-                        @endauth
-                    </nav>
+                    <button
+                        type="button"
+                        class="-me-2 inline-flex size-10 cursor-pointer items-center justify-center rounded-md hover:bg-zinc-100 lg:hidden dark:hover:bg-zinc-800"
+                        aria-controls="mobile-menu"
+                        x-bind:aria-expanded="isMobileMenuOpen.toString()"
+                        x-bind:aria-label="isMobileMenuOpen ? @js(__('Close menu')) : @js(__('Open menu'))"
+                        aria-label="{{ __('Open menu') }}"
+                        x-on:click="isMobileMenuOpen = ! isMobileMenuOpen"
+                    >
+                        {{-- Hamburger while closed, × while open. --}}
+                        <svg x-show="! isMobileMenuOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" class="size-6"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                        <svg x-show="isMobileMenuOpen" x-cloak viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" class="size-6"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                    </button>
+                </div>
+
+                <div
+                    id="mobile-menu"
+                    x-show="isMobileMenuOpen"
+                    x-cloak
+                    x-transition.opacity
+                    class="space-y-6 border-t border-zinc-200 px-6 py-4 lg:hidden dark:border-zinc-700"
+                >
+                    <x-site-navigation :location="NavigationLocation::Header" variant="stacked" />
+
+                    <div class="flex items-center justify-between gap-3 text-sm">
+                        @include('partials.public-header-tools')
+                    </div>
                 </div>
             </header>
 

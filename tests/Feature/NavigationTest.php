@@ -172,6 +172,28 @@ class NavigationTest extends TestCase
     /**
      * @return array<string, mixed>
      */
+    public function test_header_has_a_hamburger_menu_below_the_large_breakpoint(): void
+    {
+        $workPage = Page::factory()->create(['title' => 'Work', 'slug' => 'work']);
+        Page::factory()->childOf($workPage)->create(['title' => 'Paintings', 'slug' => 'paintings']);
+        $aboutPage = Page::factory()->create(['title' => 'About', 'slug' => 'about']);
+        NavigationItem::factory()->forPage($workPage)->create(['sort_order' => 0]);
+        NavigationItem::factory()->forPage($aboutPage)->create(['sort_order' => 1]);
+
+        $html = (string) $this->get('/paintings')->assertOk()->getContent();
+
+        // The bar is hidden below lg, the hamburger button and its menu from lg on.
+        $this->assertStringContainsString('class="hidden flex-1 lg:block"', $html);
+        $this->assertMatchesRegularExpression('/<button[^>]*class="[^"]*lg:hidden[^"]*"[^>]*aria-controls="mobile-menu"/s', $html);
+        $this->assertMatchesRegularExpression('/<div\s+id="mobile-menu"\s+x-show="isMobileMenuOpen"/s', $html);
+
+        // The mobile menu lists the links one per line; the group with the current page starts unfolded.
+        $this->assertStringContainsString('aria-label="Subpages of Work"', $html);
+        $this->assertStringContainsString('aria-expanded="true"', $html);
+        $this->assertMatchesRegularExpression('/id="mobile-submenu-0"\s+x-show="isExpanded"\s+class=/s', $html);
+        $this->assertSame(2, substr_count($html, 'aria-label="Main navigation"'));
+    }
+
     private function externalLink(string $title, string $url): array
     {
         return [
