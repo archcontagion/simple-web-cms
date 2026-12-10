@@ -1,11 +1,13 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/livewire-starter-kit",
+    "name": "archcontagion/simple-web-cms",
     "type": "project",
-    "description": "The official Laravel starter kit for Livewire.",
+    "description": "A multilingual CMS for an artist's portfolio site: pages, art galleries, blog and video galleries with a draft/publish workflow.",
     "keywords": [
         "laravel",
-        "framework"
+        "cms",
+        "portfolio",
+        "gallery"
     ],
     "license": "MIT",
     "require": {

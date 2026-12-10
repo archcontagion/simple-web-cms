@@ -1,114 +1,139 @@
-# Laravel CMS Starter
+# Simple Web CMS
 
-A Laravel application based on the Livewire starter kit, extended with a simple page CMS. Authentication and settings use Livewire + Flux; the page CMS uses classical MVC (controllers, form requests, and Blade).
+A multilingual content management system for an artist's portfolio site, built with Laravel 13. Editors manage pages, art galleries, blog posts and video galleries in an admin area. Changes to published content wait as drafts until they are published, and visitors browse a fast public site that sets no cookies.
+
+## Features
+
+### Content
+
+- **Nested pages** of four types:
+  - **Standard page**: a rich-text page.
+  - **Gallery**: artworks with images, which visitors can filter by category and medium.
+  - **Blog**: posts, paginated (10 per page by default).
+  - **Video gallery**: YouTube and Vimeo videos, sorted into ordered groups. The title and thumbnail are fetched when a video is added and the thumbnail is stored locally. The video player loads only when a visitor clicks a video.
+- **Start page**: any published page can serve as the site root at `/`.
+- **Rich text** with the TipTap editor, including images from a shared **media library**. HTML is sanitized on save.
+- **Navigation editor** for the header and footer menus, on the dashboard.
+
+### Publishing workflow
+
+- Pages, artworks, posts and videos are either *draft* or *published*.
+- When an editor saves changes to published content, the changes are stored as *pending changes*. Visitors keep seeing the live version until the changes are published. Pending changes can be previewed or discarded. This includes a replaced artwork image.
+- Navigation menus use the same draft/publish model.
+- An unsaved-changes warning protects open forms.
+
+### Languages
+
+- All content can be translated. The supported languages are set in `config/cms.php` (default: English and German). The primary language is required, and it is shown when a translation is missing.
+- Public URLs per language: the primary language has no prefix (`/about`) and the other languages have one (`/de/about`).
+- The admin area has a language switch for editing translations.
+
+### Public site and SEO
+
+- The public site sets no session or CSRF cookie for ordinary visitors. Only logged-in browsers get a session.
+- `/sitemap.xml` is generated from published content, with links for every language and image entries for artworks. `<lastmod>` changes only when the live version changes, not when drafts are saved.
+- `/robots.txt` points to the sitemap.
+
+### Accounts
+
+- Registration, login, email verification and password reset, with optional two-factor authentication and passkeys, from the Laravel Livewire starter kit (Fortify).
 
 ## Stack
 
 - PHP 8.6, Laravel 13
-- Livewire 4 + Flux (auth, settings, UI components)
-- Fortify (authentication)
-- TipTap (rich text for page bodies)
-- Vite / Vite+ for frontend assets
+- Livewire 4 and Flux for authentication, settings and UI components
+- Fortify for authentication
+- spatie/laravel-medialibrary for images and conversions
+- spatie/laravel-translatable for translated fields
+- TipTap for rich text
+- Vite and Tailwind CSS for front-end assets
 - SQLite by default
 
-## Features
-
-- **Auth** — register, login, email verification, password reset, optional 2FA / passkeys (via starter kit feature installer)
-- **Page CMS** — create, edit, delete nested pages with draft/published status
-- **Public pages** — published pages at `/{slug}`; optional site root page served at `/`
-- **Admin** — manage pages at `/admin/pages` (auth + verified required)
+The CMS itself uses **classic MVC, not Livewire**: controllers, form requests and Blade views.
 
 ## Requirements
 
-- PHP 8.6 with extensions required by Laravel
+- PHP 8.6 with the extensions Laravel needs, plus GD or Imagick for image conversions
 - Composer
 - Node.js 20+ and [pnpm](https://pnpm.io/)
 
 ## Setup
 
-From the `site` directory:
-
 ```bash
 composer install
-copy .env.example .env   # Windows
-# cp .env.example .env   # macOS / Linux
-
+cp .env.example .env        # Windows: copy .env.example .env
 php artisan key:generate
-# Ensure database/database.sqlite exists if using SQLite
-php artisan migrate
+php artisan migrate         # creates database/database.sqlite if needed
+php artisan storage:link    # serves uploaded images
 
 pnpm install
 pnpm run build
 ```
 
-Optional seed data (test user + sample pages):
+Optional sample data:
 
 ```bash
 php artisan db:seed
 ```
 
-Seeded login (if seeded):
+This creates a test user, `test@example.com` with the password `password`, along with sample pages.
 
-- Email: `test@example.com`
-- Password: `password` (factory default)
-
-## Start the app
-
-**Recommended** — start PHP, queue worker, and Vite together:
+## Development
 
 ```bash
 composer run dev
 ```
 
-Then open **http://127.0.0.1:8000** (or `http://localhost:8000`).
+This starts the Laravel server, the queue worker and Vite together. Open **http://127.0.0.1:8000**.
 
-| Process                   | URL / role                                                                              |
-| ------------------------- | --------------------------------------------------------------------------------------- |
-| Laravel (`artisan serve`) | App — **http://127.0.0.1:8000**                                                         |
-| Vite (`pnpm run dev`)     | Assets — `http://localhost:5173` (used by the app; do not open this alone for browsing) |
+`pnpm run dev` starts only Vite, which serves the assets at `:5173`. Opening `:8000` then fails with *connection refused*, so use `composer run dev`.
 
-### Common mistake
-
-`pnpm run dev` / `pn dev` only starts Vite. Visiting `localhost:8000` then fails with **ERR_CONNECTION_REFUSED** because the PHP server is not running. Use `composer run dev` instead.
-
-### Manual (two terminals)
+### Quality checks
 
 ```bash
-php artisan serve
-pnpm run dev
+php artisan test                           # tests
+php artisan test --filter=Sitemap          # a single test class
+composer run lint                          # Pint (fix)
+composer run lint:check                    # Pint (check only)
+composer run types:check                   # PHPStan / Larastan
+composer test                              # lint check + types + tests
 ```
 
-## Useful URLs
+## URLs
 
-| Path           | Description                                      |
-| -------------- | ------------------------------------------------ |
-| `/`            | Home (published root page, or default home view) |
-| `/login`       | Sign in                                          |
-| `/dashboard`   | Authenticated dashboard                          |
-| `/admin/pages` | Page CMS admin                                   |
-| `/{slug}`      | Public published page                            |
+| Path | Description |
+| --- | --- |
+| `/` | Start page, or the default home view |
+| `/{page}` | Published page |
+| `/{page}/{entry}` | Artwork or blog post on its gallery or blog page |
+| `/{locale}/…` | The same in a language other than the primary one |
+| `/sitemap.xml`, `/robots.txt` | Generated for search engines |
+| `/login` | Sign in |
+| `/dashboard` | Navigation editor |
+| `/admin/pages` | Page management, and from there artworks, posts and videos |
+| `/admin/library-images` | Media library |
+| `/admin/categories`, `/admin/artwork-mediums` | Gallery filter options |
 
-## Tests
+Public pages are served by catch-all routes registered **last** in `routes/web.php`. A list of reserved first path segments keeps these routes from capturing application paths. When you add a new top-level route, add its first segment to that list.
 
-```bash
-php artisan test
-# or a subset:
-php artisan test --filter=PageManagement
-```
+## Project layout
 
-## Project layout (CMS)
-
-| Path                                            | Role                             |
-| ----------------------------------------------- | -------------------------------- |
-| `app/Http/Controllers/Admin/PageController.php` | Admin CRUD                       |
-| `app/Http/Controllers/PageController.php`       | Public home + show               |
-| `app/Http/Requests/StorePageRequest.php`        | Create validation                |
-| `app/Http/Requests/UpdatePageRequest.php`       | Update validation                |
-| `app/Models/Page.php`                           | Page domain logic                |
-| `resources/views/pages/cms/`                    | Admin + public Blade views       |
-| `routes/pages.php`                              | Admin page routes                |
-| `routes/web.php`                                | Home, dashboard, public `{slug}` |
+| Path | Role |
+| --- | --- |
+| `app/Http/Controllers/Admin/` | Admin CRUD, publishing, previews, navigation, media library |
+| `app/Http/Controllers/PageController.php` | Public home, pages and entries |
+| `app/Http/Controllers/SitemapController.php` | Sitemap and robots.txt |
+| `app/Http/Requests/` | Form requests (validation) |
+| `app/Models/` | `Page`, `Artwork`, `Post`, `Video`, `VideoGroup`, `LibraryImage`, `NavigationItem`, … |
+| `app/Models/Concerns/` | Shared publishing logic (`HasPublicationStatus`, `HasPendingChanges`) |
+| `app/Enums/` | Page types, statuses, navigation locations, video platforms |
+| `app/Support/` | HTML sanitizer, localized URLs, sitemap builder, gallery filter, video metadata, … |
+| `config/cms.php` | Supported languages, posts per blog page |
+| `lang/de.json` | German interface strings |
+| `resources/views/pages/` | Admin and public Blade views |
+| `routes/pages.php` | Admin routes (`/admin/...`) |
+| `routes/web.php` | Dashboard, sitemap and localized public routes |
 
 ## License
 
-MIT (Laravel starter kit).
+MIT
