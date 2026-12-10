@@ -12,7 +12,7 @@ use Stringable;
 
 trait PageValidationRules
 {
-    use TranslatableValidationRules;
+    use SearchAndSharingValidationRules;
 
     /**
      * Slugs that would collide with application routes at /{slug}.
@@ -121,6 +121,7 @@ trait PageValidationRules
                     }
                 },
             ],
+            ...$this->searchAndSharingRules(),
         ];
     }
 }

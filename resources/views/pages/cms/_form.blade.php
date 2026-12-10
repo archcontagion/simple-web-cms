@@ -165,4 +165,6 @@
             />
         </div>
     @endforeach
+
+    <x-search-and-sharing-fields :content="$page ?? null" />
 </div>

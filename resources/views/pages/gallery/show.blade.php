@@ -23,9 +23,10 @@
 @endphp
 
 <x-layouts::public
-    :title="$page->title"
-    :description="\App\Support\MetaText::fromHtml($page->body)"
-    :image="$artworks->first()?->imageUrl(\App\Models\Artwork::LARGE_CONVERSION)"
+    :title="$page->seoTitleOr($page->title)"
+    :description="$page->metaDescriptionOr(\App\Support\MetaText::fromHtml($page->body))"
+    :image="$page->shareImageUrlOr($artworks->first()?->shareImageUrl() ?: null)"
+    :noindex="$page->noindex"
 >
     <article class="space-y-8">
         <header class="space-y-4">

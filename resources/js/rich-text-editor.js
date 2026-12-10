@@ -2,6 +2,7 @@ import { Editor } from '@tiptap/core';
 import Image from '@tiptap/extension-image';
 import { NodeSelection } from '@tiptap/pm/state';
 import StarterKit from '@tiptap/starter-kit';
+import { fetchLibraryImages, uploadLibraryImage } from './library-images';
 
 /**
  * Layout options for images in rich text. Each becomes a CSS class on the <img>
@@ -254,13 +255,7 @@ export function registerRichTextEditor(Alpine) {
 
             async loadLibraryImages() {
                 try {
-                    const response = await fetch(libraryUrls.picker, { headers: { Accept: 'application/json' } });
-
-                    if (!response.ok) {
-                        throw new Error(response.statusText);
-                    }
-
-                    this.libraryImages = (await response.json()).images;
+                    this.libraryImages = await fetchLibraryImages(libraryUrls.picker);
                 } catch {
                     this.libraryImages = [];
                     this.pickerError = this.$el.dataset.loadErrorMessage;
@@ -280,30 +275,13 @@ export function registerRichTextEditor(Alpine) {
                     return;
                 }
 
-                const formData = new FormData();
-                formData.append('image', imageFile);
-
                 this.isUploading = true;
                 this.pickerError = '';
 
                 try {
-                    const response = await fetch(libraryUrls.upload, {
-                        method: 'POST',
-                        body: formData,
-                        headers: {
-                            Accept: 'application/json',
-                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content ?? '',
-                        },
-                    });
-                    const responseData = await response.json();
-
-                    if (!response.ok) {
-                        // Laravel validation errors: { errors: { image: ["…"] } }
-                        throw new Error(responseData.errors?.image?.[0] ?? responseData.message ?? response.statusText);
-                    }
-
-                    this.libraryImages = [responseData.image, ...(this.libraryImages ?? [])];
-                    this.chooseLibraryImage(responseData.image);
+                    const uploadedImage = await uploadLibraryImage(libraryUrls.upload, imageFile);
+                    this.libraryImages = [uploadedImage, ...(this.libraryImages ?? [])];
+                    this.chooseLibraryImage(uploadedImage);
                 } catch (uploadError) {
                     this.pickerError = uploadError.message;
                 } finally {

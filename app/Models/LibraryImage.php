@@ -43,6 +43,12 @@ class LibraryImage extends Model implements HasMedia
     public const PREVIEW_CONVERSION = 'preview';
 
     /**
+     * JPEG version for link previews (Open Graph): many sites that show previews do not
+     * read AVIF. 1200px is the width they display; the whole image is kept (no cropping).
+     */
+    public const SHARE_CONVERSION = 'share';
+
+    /**
      * Largest accepted upload in kilobytes (20 MB).
      */
     public const MAXIMUM_UPLOAD_KILOBYTES = 20480;
@@ -76,6 +82,18 @@ class LibraryImage extends Model implements HasMedia
             ->nonQueued()
             ->format('avif')
             ->fit(Fit::Max, 320, 320);
+
+        $this->addMediaConversion(self::SHARE_CONVERSION)
+            ->format('jpg')
+            ->fit(Fit::Max, 1200, 1200);
+    }
+
+    /**
+     * Absolute URL for link previews; the original upload until the queued JPEG exists.
+     */
+    public function shareImageUrl(): string
+    {
+        return $this->image()?->getAvailableUrl([self::SHARE_CONVERSION]) ?? '';
     }
 
     public function image(): ?Media
@@ -148,6 +166,23 @@ class LibraryImage extends Model implements HasMedia
 
         foreach (Artwork::query()->lazy() as $artwork) {
             $recordUsages($artwork->getTranslations('description'), $artwork->title, route('pages.artworks.edit', [$artwork->page_id, $artwork->id]));
+        }
+
+        // Share images of pages and posts, in the live version or in unpublished changes.
+        $recordShareImageUsage = function (Page|Post $content, string $editUrl) use (&$usagesByImageId): void {
+            $shareImageIds = array_unique(array_filter([$content->share_image_id, $content->pending_changes['share_image_id'] ?? null]));
+
+            foreach ($shareImageIds as $imageId) {
+                $usagesByImageId[(int) $imageId][] = ['title' => $content->title.' ('.__('share image').')', 'editUrl' => $editUrl];
+            }
+        };
+
+        foreach (Page::query()->lazy() as $page) {
+            $recordShareImageUsage($page, route('pages.edit', $page));
+        }
+
+        foreach (Post::query()->lazy() as $post) {
+            $recordShareImageUsage($post, route('pages.posts.edit', [$post->page_id, $post->id]));
         }
 
         return $usagesByImageId;

@@ -8,7 +8,7 @@
 <x-layouts::public
     :title="$artwork->title.' – '.$page->title"
     :description="filled($artwork->description) ? \App\Support\MetaText::fromHtml($artwork->description) : $artwork->title"
-    :image="$artwork->imageUrl(Artwork::LARGE_CONVERSION)"
+    :image="$artwork->shareImageUrl() ?: null"
     open-graph-type="article"
 >
     <article class="space-y-6">

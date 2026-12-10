@@ -63,6 +63,12 @@ class Artwork extends Model implements HasMedia
     public const LARGE_CONVERSION = 'large';
 
     /**
+     * JPEG version for link previews (Open Graph): many sites that show previews do not
+     * read AVIF. 1200px is the width they display; the whole image is kept (no cropping).
+     */
+    public const SHARE_CONVERSION = 'share';
+
+    /**
      * @var list<string>
      */
     public array $translatable = ['title', 'description'];
@@ -185,9 +191,9 @@ class Artwork extends Model implements HasMedia
      * The thumbnail is generated during the upload, so the gallery never shows the
      * full-size original; the large version is generated on the queue.
      *
-     * All conversions are saved as AVIF (much smaller than JPEG/PNG at the same
-     * quality); the responsive variants inherit that format. The original upload
-     * is kept unchanged.
+     * The conversions shown on the site are saved as AVIF (much smaller than JPEG/PNG
+     * at the same quality); the responsive variants inherit that format. Only the share
+     * version for link previews is a JPEG. The original upload is kept unchanged.
      */
     public function registerMediaConversions(?Media $media = null): void
     {
@@ -201,6 +207,18 @@ class Artwork extends Model implements HasMedia
             ->withResponsiveImages()
             ->format('avif')
             ->fit(Fit::Max, 1600, 1600);
+
+        $this->addMediaConversion(self::SHARE_CONVERSION)
+            ->format('jpg')
+            ->fit(Fit::Max, 1200, 1200);
+    }
+
+    /**
+     * Absolute URL for link previews; the original upload until the queued JPEG exists.
+     */
+    public function shareImageUrl(): string
+    {
+        return $this->image()?->getAvailableUrl([self::SHARE_CONVERSION]) ?? '';
     }
 
     /**

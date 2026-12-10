@@ -1,4 +1,10 @@
-<x-layouts::public :title="$post->title.' – '.$page->title" :description="$post->excerpt(\App\Support\MetaText::DESCRIPTION_LENGTH)" open-graph-type="article">
+<x-layouts::public
+    :title="$post->seoTitleOr($post->title.' – '.$page->title)"
+    :description="$post->metaDescriptionOr($post->excerpt(\App\Support\MetaText::DESCRIPTION_LENGTH))"
+    :image="$post->shareImageUrlOr(null)"
+    :noindex="$post->noindex"
+    open-graph-type="article"
+>
     <article class="space-y-6">
         <a href="{{ $page->publicUrl() }}" class="text-sm underline-offset-4 hover:underline">
             ← {{ __('Back to :page', ['page' => $page->title]) }}

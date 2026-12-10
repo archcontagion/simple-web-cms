@@ -6,6 +6,8 @@
     'image' => null,
     // Open Graph type: "website" for overviews, "article" for single entries.
     'openGraphType' => 'website',
+    // Keep search engines away from this page (a page's or post's "Hide from search engines").
+    'noindex' => false,
 ])
 
 @php
@@ -24,6 +26,11 @@
     $contentPreview ??= null;
     $isNavigationPreview = NavigationMenu::isPreviewingDrafts();
     $isPreview = $contentPreview !== null || $isNavigationPreview;
+
+    // Last fallback for link previews: the site-wide image from config/cms.php.
+    // Open Graph needs absolute URLs; media URLs are site-relative ("/storage/…").
+    $image = filled($image) ? $image : config('cms.default_share_image');
+    $image = filled($image) ? url($image) : null;
 @endphp
 
 <!DOCTYPE html>
@@ -33,6 +40,8 @@
 
         @if ($isPreview)
             <meta name="robots" content="noindex, nofollow" />
+        @elseif ($noindex)
+            <meta name="robots" content="noindex" />
         @endif
 
         <link rel="canonical" href="{{ $canonicalUrl }}" />

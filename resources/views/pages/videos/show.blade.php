@@ -16,9 +16,10 @@
 @endphp
 
 <x-layouts::public
-    :title="$page->title"
-    :description="\App\Support\MetaText::fromHtml($page->body)"
-    :image="$videos->first()?->thumbnailUrl() ?: null"
+    :title="$page->seoTitleOr($page->title)"
+    :description="$page->metaDescriptionOr(\App\Support\MetaText::fromHtml($page->body))"
+    :image="$page->shareImageUrlOr($videos->first()?->shareImageUrl() ?: null)"
+    :noindex="$page->noindex"
 >
     <article class="space-y-8">
         <header class="space-y-4">

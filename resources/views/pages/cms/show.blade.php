@@ -1,4 +1,9 @@
-<x-layouts::public :title="$page->title" :description="\App\Support\MetaText::fromHtml($page->body)">
+<x-layouts::public
+    :title="$page->seoTitleOr($page->title)"
+    :description="$page->metaDescriptionOr(\App\Support\MetaText::fromHtml($page->body))"
+    :image="$page->shareImageUrlOr(null)"
+    :noindex="$page->noindex"
+>
     <article class="space-y-6">
         <header>
             <h1 class="text-fluid-3xl font-semibold tracking-tight">{{ $page->title }}</h1>

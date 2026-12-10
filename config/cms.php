@@ -25,4 +25,18 @@ return [
 
     'posts_per_page' => 10,
 
+    /*
+    |--------------------------------------------------------------------------
+    | Default Share Image
+    |--------------------------------------------------------------------------
+    |
+    | Image for link previews (Open Graph) of pages that have neither a share
+    | image of their own nor an automatic one (e.g. a gallery's first artwork).
+    | A path below public/ (e.g. "images/share.jpg") or an absolute URL; JPEG
+    | or PNG, ideally 1200 × 630 pixels. Empty: no image.
+    |
+    */
+
+    'default_share_image' => env('CMS_DEFAULT_SHARE_IMAGE'),
+
 ];

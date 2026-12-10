@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\PageStatus;
 use App\Models\Concerns\HasPendingChanges;
 use App\Models\Concerns\HasPublicationStatus;
+use App\Models\Concerns\HasSearchAndSharingSettings;
 use App\Support\LocalizedUrl;
 use App\Support\MetaText;
 use Carbon\CarbonImmutable;
@@ -24,6 +25,10 @@ use Spatie\Translatable\HasTranslations;
  * @property string $title
  * @property string $slug
  * @property string $body
+ * @property string|null $seo_title
+ * @property string|null $meta_description
+ * @property int|null $share_image_id
+ * @property bool $noindex
  * @property PageStatus $status
  * @property CarbonImmutable|null $published_at
  * @property array<string, mixed>|null $pending_changes
@@ -31,8 +36,9 @@ use Spatie\Translatable\HasTranslations;
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Page $page
+ * @property-read LibraryImage|null $shareImage
  */
-#[Fillable(['title', 'slug', 'body', 'status', 'published_at'])]
+#[Fillable(['title', 'slug', 'body', 'seo_title', 'meta_description', 'share_image_id', 'noindex', 'status', 'published_at'])]
 class Post extends Model
 {
     /** @use HasFactory<PostFactory> */
@@ -40,12 +46,13 @@ class Post extends Model
 
     use HasPendingChanges;
     use HasPublicationStatus;
+    use HasSearchAndSharingSettings;
     use HasTranslations;
 
     /**
      * @var list<string>
      */
-    public array $translatable = ['title', 'body'];
+    public array $translatable = ['title', 'body', 'seo_title', 'meta_description'];
 
     /**
      * @return array<string, string>
@@ -71,7 +78,7 @@ class Post extends Model
      */
     public function publishableAttributes(): array
     {
-        return ['title', 'slug', 'body', 'published_at'];
+        return ['title', 'slug', 'body', 'published_at', ...self::SEARCH_AND_SHARING_ATTRIBUTES];
     }
 
     /**

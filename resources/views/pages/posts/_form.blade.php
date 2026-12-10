@@ -50,4 +50,6 @@
             />
         </div>
     @endforeach
+
+    <x-search-and-sharing-fields :content="$post ?? null" />
 </div>

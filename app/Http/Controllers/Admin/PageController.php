@@ -11,6 +11,7 @@ use App\Models\Artwork;
 use App\Models\Page;
 use App\Models\Video;
 use App\Support\HtmlSanitizer;
+use App\Support\SearchAndSharingInput;
 use App\Support\TranslatedInput;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -208,6 +209,7 @@ class PageController extends Controller
                 fn (string $bodyHtml) => HtmlSanitizer::sanitize($bodyHtml),
             ),
             'parent_id' => filled($validated['parent_id'] ?? null) ? (int) $validated['parent_id'] : null,
+            ...SearchAndSharingInput::values($validated),
         ];
     }
 

@@ -11,8 +11,10 @@ use Illuminate\Database\Eloquent\Builder;
 
 /**
  * Collects every publicly visible URL for sitemap.xml: published pages, and the
- * published artworks and posts of published gallery and blog pages. Each entry
- * holds the URL in every language so the sitemap can list them as alternates.
+ * published artworks and posts of published gallery and blog pages. Pages and posts
+ * hidden from search engines (noindex) are left out; the entries of a hidden page
+ * are not, since the setting applies to that page only. Each entry holds the URL in
+ * every language so the sitemap can list them as alternates.
  */
 final class SitemapBuilder
 {
@@ -24,10 +26,14 @@ final class SitemapBuilder
         $entriesByPrimaryUrl = [];
 
         // The home page always exists: the site root page, or the default welcome page.
-        $homeEntry = $this->entry(fn (string $locale): string => LocalizedUrl::route('home', [], $locale), Page::publishedRoot()?->content_changed_at);
-        $entriesByPrimaryUrl[$homeEntry['urlsByLocale'][TranslatedInput::primaryLocale()]] = $homeEntry;
+        $rootPage = Page::publishedRoot();
 
-        $publishedPages = Page::query()->published()->orderBy('id')->get();
+        if ($rootPage === null || ! $rootPage->noindex) {
+            $homeEntry = $this->entry(fn (string $locale): string => LocalizedUrl::route('home', [], $locale), $rootPage?->content_changed_at);
+            $entriesByPrimaryUrl[$homeEntry['urlsByLocale'][TranslatedInput::primaryLocale()]] = $homeEntry;
+        }
+
+        $publishedPages = Page::query()->published()->where('noindex', false)->orderBy('id')->get();
 
         foreach ($publishedPages as $page) {
             $pageEntry = $this->entry(fn (string $locale): string => $page->publicUrl($locale), $page->content_changed_at);
@@ -56,6 +62,7 @@ final class SitemapBuilder
 
         $publishedPosts = Post::query()
             ->published()
+            ->where('noindex', false)
             ->whereHas('page', fn (Builder $pageQuery) => $pageQuery->published()->where('type', PageType::Blog))
             ->with('page')
             ->orderBy('id')

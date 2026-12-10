@@ -9,6 +9,7 @@ use App\Http\Requests\SavePostRequest;
 use App\Models\Page;
 use App\Models\Post;
 use App\Support\HtmlSanitizer;
+use App\Support\SearchAndSharingInput;
 use App\Support\TranslatedInput;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -157,6 +158,7 @@ class PostController extends Controller
                 fn (string $bodyHtml) => HtmlSanitizer::sanitize($bodyHtml),
             ),
             'published_at' => $validated['published_at'] ?? null,
+            ...SearchAndSharingInput::values($validated),
         ];
     }
 }

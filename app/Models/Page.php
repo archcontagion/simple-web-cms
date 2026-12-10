@@ -6,6 +6,7 @@ use App\Enums\PageStatus;
 use App\Enums\PageType;
 use App\Models\Concerns\HasPendingChanges;
 use App\Models\Concerns\HasPublicationStatus;
+use App\Models\Concerns\HasSearchAndSharingSettings;
 use App\Support\LocalizedUrl;
 use Carbon\CarbonImmutable;
 use Database\Factories\PageFactory;
@@ -30,6 +31,10 @@ use Spatie\Translatable\HasTranslations;
  * @property string $slug
  * @property PageType $type
  * @property string|null $body
+ * @property string|null $seo_title
+ * @property string|null $meta_description
+ * @property int|null $share_image_id
+ * @property bool $noindex
  * @property PageStatus $status
  * @property bool $is_root
  * @property CarbonImmutable|null $published_at
@@ -38,13 +43,14 @@ use Spatie\Translatable\HasTranslations;
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Page|null $parent
+ * @property-read LibraryImage|null $shareImage
  * @property-read Collection<int, Page> $children
  * @property-read Collection<int, Artwork> $artworks
  * @property-read Collection<int, Post> $posts
  * @property-read Collection<int, Video> $videos
  * @property-read Collection<int, VideoGroup> $videoGroups
  */
-#[Fillable(['parent_id', 'title', 'slug', 'type', 'body', 'status', 'is_root', 'published_at'])]
+#[Fillable(['parent_id', 'title', 'slug', 'type', 'body', 'seo_title', 'meta_description', 'share_image_id', 'noindex', 'status', 'is_root', 'published_at'])]
 class Page extends Model implements HasMedia
 {
     /** @use HasFactory<PageFactory> */
@@ -52,6 +58,7 @@ class Page extends Model implements HasMedia
 
     use HasPendingChanges;
     use HasPublicationStatus;
+    use HasSearchAndSharingSettings;
     use HasTranslations;
     use InteractsWithMedia;
 
@@ -65,7 +72,7 @@ class Page extends Model implements HasMedia
     /**
      * @var list<string>
      */
-    public array $translatable = ['title', 'body'];
+    public array $translatable = ['title', 'body', 'seo_title', 'meta_description'];
 
     /**
      * @var array<string, mixed>
@@ -94,7 +101,7 @@ class Page extends Model implements HasMedia
      */
     public function publishableAttributes(): array
     {
-        return ['title', 'slug', 'type', 'body', 'parent_id'];
+        return ['title', 'slug', 'type', 'body', 'parent_id', ...self::SEARCH_AND_SHARING_ATTRIBUTES];
     }
 
     /**

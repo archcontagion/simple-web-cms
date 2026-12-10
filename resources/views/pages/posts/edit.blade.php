@@ -14,7 +14,7 @@
 
         <x-publication-panel
             :content="$livePost"
-            :field-labels="['title' => __('Title'), 'slug' => __('Slug'), 'body' => __('Text'), 'published_at' => __('Publication date')]"
+            :field-labels="['title' => __('Title'), 'slug' => __('Slug'), 'body' => __('Text'), 'published_at' => __('Publication date'), 'seo_title' => __('SEO title'), 'meta_description' => __('Meta description'), 'share_image_id' => __('Share image'), 'noindex' => __('Hide from search engines')]"
             :action-routes="['publish' => 'pages.posts.publish', 'unpublish' => 'pages.posts.unpublish', 'discard' => 'pages.posts.discard-changes', 'preview' => 'pages.posts.preview']"
             :route-parameters="[$page, $livePost]"
         />

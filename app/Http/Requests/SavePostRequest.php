@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests;
 
-use App\Concerns\TranslatableValidationRules;
+use App\Concerns\SearchAndSharingValidationRules;
 use App\Models\Page;
 use App\Models\Post;
 use Closure;
@@ -16,7 +16,7 @@ use Stringable;
  */
 class SavePostRequest extends FormRequest
 {
-    use TranslatableValidationRules;
+    use SearchAndSharingValidationRules;
 
     public function authorize(): bool
     {
@@ -45,6 +45,7 @@ class SavePostRequest extends FormRequest
             // Set by the "Save & publish" button; plain saving keeps the live version unchanged.
             'publish' => ['nullable', 'boolean'],
             'published_at' => ['nullable', 'date'],
+            ...$this->searchAndSharingRules(),
         ];
     }
 }

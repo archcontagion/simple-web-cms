@@ -65,6 +65,12 @@ class Video extends Model implements HasMedia
     public const CARD_CONVERSION = 'card';
 
     /**
+     * JPEG version for link previews (Open Graph): many sites that show previews do not
+     * read AVIF.
+     */
+    public const SHARE_CONVERSION = 'share';
+
+    /**
      * @var list<string>
      */
     public array $translatable = ['title', 'description'];
@@ -133,6 +139,18 @@ class Video extends Model implements HasMedia
             ->withResponsiveImages()
             ->format('avif')
             ->fit(Fit::Max, 960, 960);
+
+        $this->addMediaConversion(self::SHARE_CONVERSION)
+            ->format('jpg')
+            ->fit(Fit::Max, 1200, 1200);
+    }
+
+    /**
+     * Absolute URL for link previews; the stored thumbnail until the queued JPEG exists.
+     */
+    public function shareImageUrl(): string
+    {
+        return $this->thumbnail()?->getAvailableUrl([self::SHARE_CONVERSION]) ?? '';
     }
 
     public function thumbnail(): ?Media

@@ -31,6 +31,12 @@ A multilingual content management system for an artist's portfolio site, built w
 ### Public site and SEO
 
 - The public site sets no session or CSRF cookie for ordinary visitors. Only logged-in browsers get a session.
+- Meta and Open Graph tags are generated automatically: title, a description taken from the text, canonical and `hreflang` links, and a preview image where there is one (an artwork, a gallery's first artwork, a video thumbnail).
+- **Search & sharing** (optional, per page and post, in a collapsed form section):
+  - SEO title, meta description and share image, which override the automatic values. The texts are per language and don't fall back to the primary language.
+  - "Hide from search engines" adds `<meta name="robots" content="noindex">` and leaves the page or post out of the sitemap.
+  - These fields go through the draft/publish workflow like the rest of the content.
+- Link preview images are JPEG versions (`share` conversion), because many sites don't read AVIF. Pages without any image use the site-wide default from `CMS_DEFAULT_SHARE_IMAGE` (`config/cms.php`).
 - `/sitemap.xml` is generated from published content, with links for every language and image entries for artworks. `<lastmod>` changes only when the live version changes, not when drafts are saved.
 - `/robots.txt` points to the sitemap.
 
@@ -68,6 +74,12 @@ php artisan storage:link    # serves uploaded images
 
 pnpm install
 pnpm run build
+```
+
+The JPEG share versions of images are generated on the queue. For images uploaded before this feature was added, generate them once:
+
+```bash
+php artisan media-library:regenerate --only-missing
 ```
 
 Optional sample data:
@@ -128,7 +140,7 @@ Public pages are served by catch-all routes registered **last** in `routes/web.p
 | `app/Models/Concerns/` | Shared publishing logic (`HasPublicationStatus`, `HasPendingChanges`) |
 | `app/Enums/` | Page types, statuses, navigation locations, video platforms |
 | `app/Support/` | HTML sanitizer, localized URLs, sitemap builder, gallery filter, video metadata, … |
-| `config/cms.php` | Supported languages, posts per blog page |
+| `config/cms.php` | Supported languages, posts per blog page, default share image |
 | `lang/de.json` | German interface strings |
 | `resources/views/pages/` | Admin and public Blade views |
 | `routes/pages.php` | Admin routes (`/admin/...`) |

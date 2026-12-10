@@ -152,7 +152,9 @@ class GalleryPublicTest extends TestCase
 
         $this->get('/gallery/harbour')
             ->assertOk()
-            ->assertSee('<meta property="og:image" content="'.$artwork->refresh()->imageUrl(Artwork::LARGE_CONVERSION).'" />', false);
+            // Link previews get the absolute URL of the JPEG share version (many sites do not read AVIF).
+            ->assertSee('<meta property="og:image" content="'.url($artwork->refresh()->shareImageUrl()).'" />', false)
+            ->assertSee('-share.jpg', false);
     }
 
     public function test_entry_url_below_a_standard_page_returns_not_found(): void
