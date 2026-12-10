@@ -34,6 +34,7 @@ use Spatie\Translatable\HasTranslations;
  * @property bool $is_root
  * @property CarbonImmutable|null $published_at
  * @property array<string, mixed>|null $pending_changes
+ * @property CarbonImmutable|null $content_changed_at
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Page|null $parent
@@ -288,10 +289,10 @@ class Page extends Model implements HasMedia
         $frontierIds = [$this->id];
 
         while ($frontierIds !== []) {
-            $childIds = static::query()
-                ->whereIn('parent_id', $frontierIds)
-                ->pluck('id')
-                ->all();
+            $childIdValues = static::query()->whereIn('parent_id', $frontierIds)->pluck('id')->all();
+
+            // Some database drivers return ids as strings; normalise them to an integer list.
+            $childIds = array_values(array_map(intval(...), $childIdValues));
 
             $descendantIds = [...$descendantIds, ...$childIds];
             $frontierIds = $childIds;

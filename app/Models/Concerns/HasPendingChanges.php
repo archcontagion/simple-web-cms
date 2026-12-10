@@ -22,6 +22,10 @@ use Illuminate\Database\Eloquent\Builder;
  * Files that wait for publishing (e.g. a replaced artwork image) are handled by the
  * model through the pending-file hooks at the end of this trait.
  *
+ * `content_changed_at` records when the live version last changed. Unlike `updated_at`
+ * it is not moved by saving or discarding pending changes, so it is what the sitemap
+ * reports as the last modification.
+ *
  * Used together with HasPublicationStatus and HasTranslations.
  */
 trait HasPendingChanges
@@ -40,9 +44,16 @@ trait HasPendingChanges
      */
     abstract protected function slugSiblingsQuery(): Builder;
 
+    public static function bootHasPendingChanges(): void
+    {
+        static::saving(function (self $content): void {
+            $content->recordLiveContentChange();
+        });
+    }
+
     public function initializeHasPendingChanges(): void
     {
-        $this->mergeCasts(['pending_changes' => 'array']);
+        $this->mergeCasts(['pending_changes' => 'array', 'content_changed_at' => 'datetime']);
     }
 
     public function hasPendingChanges(): bool
@@ -112,6 +123,12 @@ trait HasPendingChanges
      */
     public function publishPendingChanges(): void
     {
+        // A waiting file (e.g. a new artwork image) lives in another table, so publishing
+        // only that would leave this model's columns unchanged; record the change here.
+        if ($this->hasPendingFiles()) {
+            $this->content_changed_at = now();
+        }
+
         if ($this->pending_changes !== null) {
             $this->applyValues($this->pending_changes);
             $this->pending_changes = null;
@@ -243,6 +260,20 @@ trait HasPendingChanges
      * Pending-file hook: let this (unsaved) copy show waiting files, for the preview.
      */
     protected function showPendingFiles(): void {}
+
+    /**
+     * Stamp content_changed_at when a save changes a column visitors can see. A save that
+     * only stores or clears pending changes leaves the live version (and the stamp) as it is.
+     */
+    private function recordLiveContentChange(): void
+    {
+        $bookkeepingColumns = ['pending_changes', 'content_changed_at', $this->getUpdatedAtColumn()];
+        $changedLiveColumns = array_diff(array_keys($this->getDirty()), $bookkeepingColumns);
+
+        if ($changedLiveColumns !== []) {
+            $this->content_changed_at = now();
+        }
+    }
 
     private function hasPendingFiles(): bool
     {

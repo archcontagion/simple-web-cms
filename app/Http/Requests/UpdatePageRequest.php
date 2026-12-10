@@ -30,7 +30,8 @@ class UpdatePageRequest extends FormRequest
     }
 
     /**
-     * @return array<string, mixed>
+     * Fill in defaults for fields the form may leave out (the page keeps its type), so the
+     * rules see complete input.
      */
     protected function prepareForValidation(): void
     {

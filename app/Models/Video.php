@@ -43,6 +43,7 @@ use Spatie\Translatable\HasTranslations;
  * @property PageStatus $status
  * @property CarbonImmutable|null $published_at
  * @property array<string, mixed>|null $pending_changes
+ * @property CarbonImmutable|null $content_changed_at
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Page $page

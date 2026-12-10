@@ -24,13 +24,13 @@ final class SitemapBuilder
         $entriesByPrimaryUrl = [];
 
         // The home page always exists: the site root page, or the default welcome page.
-        $homeEntry = $this->entry(fn (string $locale): string => LocalizedUrl::route('home', [], $locale), Page::publishedRoot()?->updated_at);
+        $homeEntry = $this->entry(fn (string $locale): string => LocalizedUrl::route('home', [], $locale), Page::publishedRoot()?->content_changed_at);
         $entriesByPrimaryUrl[$homeEntry['urlsByLocale'][TranslatedInput::primaryLocale()]] = $homeEntry;
 
         $publishedPages = Page::query()->published()->orderBy('id')->get();
 
         foreach ($publishedPages as $page) {
-            $pageEntry = $this->entry(fn (string $locale): string => $page->publicUrl($locale), $page->updated_at);
+            $pageEntry = $this->entry(fn (string $locale): string => $page->publicUrl($locale), $page->content_changed_at);
 
             // The root page shares its URL with the home entry; keep only one of them.
             $entriesByPrimaryUrl[$pageEntry['urlsByLocale'][TranslatedInput::primaryLocale()]] ??= $pageEntry;
@@ -48,7 +48,7 @@ final class SitemapBuilder
 
             $artworkEntry = $this->entry(
                 fn (string $locale): string => $artwork->publicUrl([], $locale),
-                $artwork->updated_at,
+                $artwork->content_changed_at,
                 $imageUrl !== '' ? [$imageUrl] : [],
             );
             $entriesByPrimaryUrl[$artworkEntry['urlsByLocale'][TranslatedInput::primaryLocale()]] = $artworkEntry;
@@ -62,7 +62,7 @@ final class SitemapBuilder
             ->get();
 
         foreach ($publishedPosts as $post) {
-            $postEntry = $this->entry(fn (string $locale): string => $post->publicUrl($locale), $post->updated_at);
+            $postEntry = $this->entry(fn (string $locale): string => $post->publicUrl($locale), $post->content_changed_at);
             $entriesByPrimaryUrl[$postEntry['urlsByLocale'][TranslatedInput::primaryLocale()]] = $postEntry;
         }
 

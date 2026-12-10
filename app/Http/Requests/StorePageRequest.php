@@ -27,7 +27,7 @@ class StorePageRequest extends FormRequest
     }
 
     /**
-     * @return array<string, mixed>
+     * Fill in defaults for fields the form may leave out, so the rules see complete input.
      */
     protected function prepareForValidation(): void
     {
