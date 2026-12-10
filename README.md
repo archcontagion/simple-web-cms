@@ -126,7 +126,7 @@ composer test                              # lint check + types + tests
 | `/admin/library-images` | Media library |
 | `/admin/categories`, `/admin/artwork-mediums` | Gallery filter options |
 
-Public pages are served by catch-all routes registered **last** in `routes/web.php`. A list of reserved first path segments keeps these routes from capturing application paths. When you add a new top-level route, add its first segment to that list.
+Public pages are served by catch-all routes registered **last** in `routes/web.php`. The reserved first path segments in `app/Support/ReservedPathSegments.php` keep these routes from capturing application paths, and page validation rejects the same segments as slugs. When you add a new top-level route, add its first segment there; `ReservedPathSegmentsTest` fails if you forget.
 
 ## Project layout
 

@@ -6,6 +6,7 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\SetLocaleFromUrl;
 use App\Http\Middleware\StartSessionForReturningVisitors;
 use App\Support\LocalizedUrl;
+use App\Support\ReservedPathSegments;
 use App\Support\TranslatedInput;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Session\Middleware\StartSession;
@@ -39,10 +40,10 @@ Route::withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, Pr
          *
          * Registered last so application routes win. Prefixed languages are registered before
          * the primary language, otherwise "/de/about" would be caught as page "de", entry "about".
-         * The first path segment may not be one of the application's own route prefixes.
+         * The first path segment may not be one of the application's own route prefixes
+         * (App\Support\ReservedPathSegments; page validation rejects the same list as slugs).
          */
-        $reservedFirstSegments = ['admin', 'dashboard', 'login', 'logout', 'register', 'settings', 'storage', 'user', 'email', 'passkeys', 'up', 'livewire', ...LocalizedUrl::prefixedLocales()];
-        $publicPageSlugPattern = '^(?!'.implode('|', array_map(fn (string $segment): string => $segment.'$', $reservedFirstSegments)).')[^/]+';
+        $publicPageSlugPattern = '^(?!'.implode('|', array_map(fn (string $segment): string => $segment.'$', ReservedPathSegments::all())).')[^/]+';
 
         $localesInRegistrationOrder = [...LocalizedUrl::prefixedLocales(), TranslatedInput::primaryLocale()];
 

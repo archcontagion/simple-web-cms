@@ -21,6 +21,9 @@ class SearchAndSharingTest extends TestCase
 
     public function test_empty_settings_use_the_automatic_values(): void
     {
+        // Independent of a default image configured in the local .env.
+        config(['cms.default_share_image' => null]);
+
         Page::factory()->create([
             'title' => ['en' => 'About me'],
             'slug' => 'about',

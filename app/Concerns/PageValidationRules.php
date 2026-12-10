@@ -4,7 +4,7 @@ namespace App\Concerns;
 
 use App\Enums\PageType;
 use App\Models\Page;
-use App\Support\LocalizedUrl;
+use App\Support\ReservedPathSegments;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Validation\Rule;
@@ -13,29 +13,6 @@ use Stringable;
 trait PageValidationRules
 {
     use SearchAndSharingValidationRules;
-
-    /**
-     * Slugs that would collide with application routes at /{slug}.
-     *
-     * @var list<string>
-     */
-    private const RESERVED_SLUGS = [
-        'admin',
-        'dashboard',
-        'email',
-        'forgot-password',
-        'livewire',
-        'login',
-        'logout',
-        'passkeys',
-        'register',
-        'reset-password',
-        'settings',
-        'storage',
-        'two-factor-challenge',
-        'up',
-        'user',
-    ];
 
     /**
      * Get the validation rules used to validate pages.
@@ -53,8 +30,9 @@ trait PageValidationRules
                 'string',
                 'max:255',
                 'alpha_dash',
-                // Language codes are URL prefixes (/de/...), so they cannot be page slugs either.
-                Rule::notIn([...self::RESERVED_SLUGS, ...LocalizedUrl::prefixedLocales()]),
+                // Pages are served at /{slug}, so a slug may not be an application route
+                // prefix or a language code (/de/...).
+                Rule::notIn(ReservedPathSegments::all()),
                 $pageId === null
                     ? Rule::unique(Page::class)
                     : Rule::unique(Page::class)->ignore($pageId),
