@@ -113,21 +113,27 @@
 
                 {{-- Phones: the script builds the slides from the grid items below. --}}
                 <div x-show="isSliderActive" x-cloak>
-                    {{-- The arrows are centred on the slides; the counter sits below, outside this box. --}}
-                    <div class="relative">
-                        <div x-ref="slider" class="swiper artwork-slider">
-                            <div class="swiper-wrapper"></div>
+                    {{-- Above the slides: the arrows on the left, the progress bar filling the rest of the line. --}}
+                    <div class="mb-3 flex items-center gap-4">
+                        {{-- Negative margin lines the first arrow icon up with the content edge; the buttons keep a large tap area. --}}
+                        <div class="-ms-2.5 flex items-center">
+                            <button type="button" x-ref="sliderPreviousButton" class="artwork-slider-arrow" aria-label="{{ __('Previous artwork') }}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-5"><path d="M15 6l-6 6 6 6" /></svg>
+                            </button>
+                            <button type="button" x-ref="sliderNextButton" class="artwork-slider-arrow" aria-label="{{ __('Next artwork') }}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-5"><path d="M9 6l6 6-6 6" /></svg>
+                            </button>
                         </div>
 
-                        <button type="button" x-ref="sliderPreviousButton" class="artwork-slider-arrow artwork-slider-arrow-previous" aria-label="{{ __('Previous artwork') }}">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-5"><path d="M15 6l-6 6 6 6" /></svg>
-                        </button>
-                        <button type="button" x-ref="sliderNextButton" class="artwork-slider-arrow artwork-slider-arrow-next" aria-label="{{ __('Next artwork') }}">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-5"><path d="M9 6l6 6-6 6" /></svg>
-                        </button>
+                        {{-- Swiper's A11y module already announces the slide position, so the bar is decorative. --}}
+                        <div class="artwork-slider-progress" aria-hidden="true">
+                            <div class="artwork-slider-progress-fill" x-bind:style="{ transform: `scaleX(${sliderProgress})` }"></div>
+                        </div>
                     </div>
 
-                    <div x-ref="sliderPagination" class="artwork-slider-pagination"></div>
+                    <div x-ref="slider" class="swiper artwork-slider">
+                        <div class="swiper-wrapper"></div>
+                    </div>
                 </div>
 
                 {{-- Larger screens (and without JavaScript): Masonry positions the items; the sizer element defines the column width. --}}

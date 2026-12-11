@@ -50,17 +50,25 @@
             <figcaption class="mx-auto max-w-3xl space-y-3">
                 <h1 class="text-fluid-2xl font-semibold tracking-tight">{{ $artwork->title }}</h1>
 
-                <dl class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-zinc-500">
-                    @if ($artwork->category)
-                        <div class="flex gap-1"><dt>{{ __('Category') }}:</dt><dd>{{ $artwork->category->name }}</dd></div>
+                <div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 text-sm text-zinc-500">
+                    <dl class="contents">
+                        @if ($artwork->category)
+                            <div class="flex gap-1"><dt>{{ __('Category') }}:</dt><dd>{{ $artwork->category->name }}</dd></div>
+                        @endif
+                        @if ($artwork->artworkMedium)
+                            <div class="flex gap-1"><dt>{{ __('Medium') }}:</dt><dd>{{ $artwork->artworkMedium->name }}</dd></div>
+                        @endif
+                        @if ($artwork->year())
+                            <div class="flex gap-1"><dt>{{ __('Year') }}:</dt><dd>{{ $artwork->year() }}</dd></div>
+                        @endif
+                    </dl>
+
+                    @if ($originalImageUrl)
+                        <a href="{{ $originalImageUrl }}" target="_blank" class="underline underline-offset-4 hover:text-zinc-700 dark:hover:text-zinc-300">
+                            {{ __('View full size') }}
+                        </a>
                     @endif
-                    @if ($artwork->artworkMedium)
-                        <div class="flex gap-1"><dt>{{ __('Medium') }}:</dt><dd>{{ $artwork->artworkMedium->name }}</dd></div>
-                    @endif
-                    @if ($artwork->year())
-                        <div class="flex gap-1"><dt>{{ __('Year') }}:</dt><dd>{{ $artwork->year() }}</dd></div>
-                    @endif
-                </dl>
+                </div>
 
                 @if (filled($artwork->description))
                     {{-- Sanitized on save (HtmlSanitizer), like page and post bodies. --}}

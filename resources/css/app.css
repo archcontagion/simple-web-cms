@@ -206,44 +206,50 @@ select:focus[data-flux-control] {
 }
 
 /* Gallery slider on phones (see resources/js/artwork-gallery.js) */
-.artwork-slider-pagination {
-    margin-top: 0.75rem;
-    text-align: center;
-    font-size: 0.875rem;
-}
-
-/*
- * Previous/next arrows, vertically centred on the image: the slide also holds the
- * caption below the image (about 1.75rem), so the centre is moved up by half of that.
- */
+/* Previous/next arrows between the filters and the slides: plain icons with a large tap area. */
 .artwork-slider-arrow {
-    position: absolute;
-    top: calc(50% - 0.875rem);
-    z-index: 10;
     display: flex;
     width: 2.5rem;
     height: 2.5rem;
     align-items: center;
     justify-content: center;
-    border-radius: 9999px;
-    background-color: rgb(0 0 0 / 0.6);
-    color: white;
     cursor: pointer;
-    transform: translateY(-50%);
-    transition: background-color 0.15s, opacity 0.15s;
+    transition: opacity 0.15s;
 }
 
 .artwork-slider-arrow:hover,
 .artwork-slider-arrow:focus-visible {
-    background-color: rgb(0 0 0 / 0.85);
+    opacity: 0.6;
 }
 
-.artwork-slider-arrow-previous {
-    left: 0.25rem;
+/*
+ * 1px progress bar: grey track, black fill that grows with the current slide
+ * (full on the last one). The script sets the fill's scaleX between 0 and 1.
+ */
+.artwork-slider-progress {
+    position: relative;
+    flex: 1;
+    height: 1px;
+    overflow: hidden;
+    background-color: var(--color-zinc-300);
 }
 
-.artwork-slider-arrow-next {
-    right: 0.25rem;
+.artwork-slider-progress-fill {
+    position: absolute;
+    inset: 0;
+    background-color: black;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease-out;
+}
+
+.dark .artwork-slider-progress {
+    background-color: var(--color-zinc-700);
+}
+
+/* On the dark theme a black fill would be invisible. */
+.dark .artwork-slider-progress-fill {
+    background-color: white;
 }
 
 /* Swiper's classes: at the first/last slide, and when there is only one slide. */

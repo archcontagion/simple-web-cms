@@ -2,10 +2,9 @@ import imagesLoaded from 'imagesloaded';
 import Masonry from 'masonry-layout';
 import Swiper from 'swiper';
 // Manipulation provides removeAllSlides()/appendSlide(), used to rebuild the slides when filtering.
-import { A11y, Keyboard, Manipulation, Navigation, Pagination } from 'swiper/modules';
+import { A11y, Keyboard, Manipulation, Navigation } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/a11y';
-import 'swiper/css/pagination';
 import { observeLazyImages } from './lazy-images';
 
 /**
@@ -31,8 +30,9 @@ const MOBILE_MEDIA_QUERY = '(max-width: 639px)';
  * - x-ref="grid" containing a [data-artwork-grid-sizer] element (sets the column width)
  * - grid items with data-artwork-item, data-category, data-medium, data-year, data-base-href
  *   and optionally data-slide-src / data-slide-srcset (a larger image for the slider)
- * - x-ref="slider": a Swiper container with an empty .swiper-wrapper; x-ref="sliderPagination" for the
- *   counter and x-ref="sliderPreviousButton" / x-ref="sliderNextButton" for the arrows
+ * - x-ref="slider": a Swiper container with an empty .swiper-wrapper, and
+ *   x-ref="sliderPreviousButton" / x-ref="sliderNextButton" for the arrows
+ * - a progress bar fill bound to sliderProgress (0 to 1, reaching 1 on the last slide)
  *
  * The grid items are the single source: slider slides are built from them, so the
  * artworks are not rendered twice in the HTML.
@@ -52,6 +52,7 @@ export function registerArtworkGallery(Alpine) {
         return {
             selectedFilters: { category: '', medium: '', year: '' },
             isSliderActive: false,
+            sliderProgress: 0,
 
             init() {
                 artworkItems = Array.from(this.$refs.grid.querySelectorAll('[data-artwork-item]'));
@@ -142,18 +143,28 @@ export function registerArtworkGallery(Alpine) {
                 }
 
                 artworkSlider = new Swiper(this.$refs.slider, {
-                    modules: [A11y, Keyboard, Manipulation, Navigation, Pagination],
+                    modules: [A11y, Keyboard, Manipulation, Navigation],
                     // A sliver of the neighbouring slides shows that the gallery can be swiped.
                     slidesPerView: 1.15,
                     centeredSlides: true,
                     spaceBetween: 12,
                     keyboard: { enabled: true },
-                    pagination: { el: this.$refs.sliderPagination, type: 'fraction' },
                     // Swiper marks the arrow at either end with "swiper-button-disabled" (styled in app.css).
                     navigation: { prevEl: this.$refs.sliderPreviousButton, nextEl: this.$refs.sliderNextButton },
+                    on: { slideChange: () => this.updateSliderProgress() },
                 });
 
                 this.refreshSlides();
+            },
+
+            /**
+             * The share of slides seen so far, counting the current one: the bar is
+             * partly filled on the first slide and full on the last.
+             */
+            updateSliderProgress() {
+                const slideCount = artworkSlider?.slides.length ?? 0;
+
+                this.sliderProgress = slideCount === 0 ? 0 : (artworkSlider.activeIndex + 1) / slideCount;
             },
 
             destroySlider() {
@@ -174,6 +185,8 @@ export function registerArtworkGallery(Alpine) {
                 artworkSlider.removeAllSlides();
                 artworkSlider.appendSlide(visibleItems.map((item) => this.createSlideElement(item)));
                 artworkSlider.slideTo(0, 0);
+                // slideTo() fires no slideChange when already on the first slide, but the slide count may have changed.
+                this.updateSliderProgress();
             },
 
             createSlideElement(gridItem) {
