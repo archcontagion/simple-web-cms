@@ -15,6 +15,7 @@
     "Dashboard": "Dashboard",
     "Filter artworks": "Werke filtern",
     "Footer navigation": "Fußzeilen-Navigation",
+    "Go to the home page": "Zur Startseite",
     "Language": "Sprache",
     "Log in": "Anmelden",
     "Main navigation": "Hauptnavigation",
@@ -25,6 +26,7 @@
     "No posts yet.": "Noch keine Beiträge.",
     "No videos yet.": "Noch keine Videos.",
     "Open menu": "Menü öffnen",
+    "Page not found": "Seite nicht gefunden",
     "Play video: :title": "Video abspielen: :title",
     "Previous": "Zurück",
     "Previous artwork": "Vorheriges Werk",
@@ -32,6 +34,7 @@
     "Read more": "Weiterlesen",
     "Reset": "Zurücksetzen",
     "Subpages of :page": "Unterseiten von :page",
+    "The page you are looking for does not exist or has been moved.": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
     "View full size": "In voller Größe ansehen",
     "Year": "Jahr"
 }

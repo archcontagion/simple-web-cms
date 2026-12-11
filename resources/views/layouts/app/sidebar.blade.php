@@ -35,6 +35,8 @@
 
             <flux:spacer />
 
+            <x-appearance-switch class="hidden lg:flex" />
+
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
         </flux:sidebar>
 
@@ -43,6 +45,8 @@
             <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
 
             <flux:spacer />
+
+            <x-appearance-switch class="me-2" />
 
             <flux:dropdown position="top" align="end">
                 <flux:profile
