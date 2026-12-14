@@ -1,0 +1,2336 @@
+{
+  "nodes": [
+    {
+      "id": "app_concerns_pagevalidationrules",
+      "label": "PageValidationRules.php",
+      "file_type": "code",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_concerns_pagevalidationrules_pagevalidationrules",
+      "label": "PageValidationRules",
+      "file_type": "code",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L13",
+      "metadata": {
+        "type_path": "PageValidationRules"
+      },
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "searchandsharingvalidationrules",
+      "label": "SearchAndSharingValidationRules",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_concerns_pagevalidationrules_pagevalidationrules_pagerules",
+      "label": ".pageRules()",
+      "file_type": "code",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L22",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "tryFrom",
+            "receiver_type": "PageType",
+            "lang": "php",
+            "line": "L24",
+            "file": "app/Concerns/PageValidationRules.php"
+          },
+          {
+            "callee": "notIn",
+            "receiver_type": "Rule",
+            "lang": "php",
+            "line": "L35",
+            "file": "app/Concerns/PageValidationRules.php"
+          },
+          {
+            "callee": "unique",
+            "receiver_type": "Rule",
+            "lang": "php",
+            "line": "L37",
+            "file": "app/Concerns/PageValidationRules.php"
+          },
+          {
+            "callee": "enum",
+            "receiver_type": "Rule",
+            "lang": "php",
+            "line": "L42",
+            "file": "app/Concerns/PageValidationRules.php"
+          },
+          {
+            "callee": "exists",
+            "receiver_type": "Rule",
+            "lang": "php",
+            "line": "L61",
+            "file": "app/Concerns/PageValidationRules.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "app_concerns_pagevalidationrules_closure_1",
+      "label": "{closure#1}()",
+      "file_type": "code",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L43",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "query",
+            "receiver_type": "Page",
+            "lang": "php",
+            "line": "L48",
+            "file": "app/Concerns/PageValidationRules.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "closure",
+      "label": "Closure",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_concerns_pagevalidationrules_closure_2",
+      "label": "{closure#2}()",
+      "file_type": "code",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L62",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "query",
+            "receiver_type": "Page",
+            "lang": "php",
+            "line": "L76",
+            "file": "app/Concerns/PageValidationRules.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "app_concerns_pagevalidationrules_closure_3",
+      "label": "{closure#3}()",
+      "file_type": "code",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L90",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "query",
+            "receiver_type": "Page",
+            "lang": "php",
+            "line": "L91",
+            "file": "app/Concerns/PageValidationRules.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "app_support_reservedpathsegments",
+      "label": "ReservedPathSegments.php",
+      "file_type": "code",
+      "source_file": "app/Support/ReservedPathSegments.php",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_support_reservedpathsegments_reservedpathsegments",
+      "label": "ReservedPathSegments",
+      "file_type": "code",
+      "source_file": "app/Support/ReservedPathSegments.php",
+      "source_location": "L14",
+      "metadata": {
+        "type_path": "ReservedPathSegments"
+      },
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "app_support_reservedpathsegments_reservedpathsegments_all",
+      "label": ".all()",
+      "file_type": "code",
+      "source_file": "app/Support/ReservedPathSegments.php",
+      "source_location": "L43",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "prefixedLocales",
+            "receiver_type": "LocalizedUrl",
+            "lang": "php",
+            "line": "L45",
+            "file": "app/Support/ReservedPathSegments.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_js_artwork_gallery",
+      "label": "artwork-gallery.js",
+      "file_type": "code",
+      "source_file": "resources/js/artwork-gallery.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_js_artwork_gallery_filter_order",
+      "label": "FILTER_ORDER",
+      "file_type": "code",
+      "source_file": "resources/js/artwork-gallery.js",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_js_artwork_gallery_registerartworkgallery",
+      "label": "registerArtworkGallery()",
+      "file_type": "code",
+      "source_file": "resources/js/artwork-gallery.js",
+      "source_location": "L40",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_components_appearance_switch_blade",
+      "label": "appearance-switch.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/components/appearance-switch.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_errors_404_blade",
+      "label": "404.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/errors/404.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_layouts_app_sidebar_blade",
+      "label": "sidebar.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/layouts/app/sidebar.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_layouts_app_sidebar_blade_php_partials_head",
+      "label": "partials.head",
+      "file_type": "code",
+      "source_file": "resources/views/layouts/app/sidebar.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_layouts_public_blade",
+      "label": "public.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/layouts/public.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_layouts_public_blade_php_partials_head",
+      "label": "partials.head",
+      "file_type": "code",
+      "source_file": "resources/views/layouts/public.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "partials_public_header_tools",
+      "label": "partials.public-header-tools",
+      "file_type": "code",
+      "source_file": "resources/views/layouts/public.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_pages_gallery_artwork_blade",
+      "label": "artwork.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/pages/gallery/artwork.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_pages_gallery_show_blade",
+      "label": "show.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/pages/gallery/show.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_pages_settings_two_factor_setup_modal_blade",
+      "label": "⚡two-factor-setup-modal.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/pages/settings/⚡two-factor-setup-modal.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resetverification",
+      "label": "resetVerification",
+      "file_type": "code",
+      "source_file": "resources/views/pages/settings/⚡two-factor-setup-modal.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "confirmtwofactor",
+      "label": "confirmTwoFactor",
+      "file_type": "code",
+      "source_file": "resources/views/pages/settings/⚡two-factor-setup-modal.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "showverificationifnecessary",
+      "label": "showVerificationIfNecessary",
+      "file_type": "code",
+      "source_file": "resources/views/pages/settings/⚡two-factor-setup-modal.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "resources_views_partials_head_blade",
+      "label": "head.blade.php",
+      "file_type": "code",
+      "source_file": "resources/views/partials/head.blade.php",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "routes_web",
+      "label": "web.php",
+      "file_type": "code",
+      "source_file": "routes/web.php",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "routes_web_closure_1",
+      "label": "{closure#1}()",
+      "file_type": "code",
+      "source_file": "routes/web.php",
+      "source_location": "L16",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "get",
+            "receiver_type": "Route",
+            "lang": "php",
+            "line": "L18",
+            "file": "routes/web.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "routes_web_closure_2",
+      "label": "{closure#2}()",
+      "file_type": "code",
+      "source_file": "routes/web.php",
+      "source_location": "L31",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "get",
+            "receiver_type": "Route",
+            "lang": "php",
+            "line": "L33",
+            "file": "routes/web.php"
+          },
+          {
+            "callee": "prefixedLocales",
+            "receiver_type": "LocalizedUrl",
+            "lang": "php",
+            "line": "L48",
+            "file": "routes/web.php"
+          },
+          {
+            "callee": "primaryLocale",
+            "receiver_type": "TranslatedInput",
+            "lang": "php",
+            "line": "L48",
+            "file": "routes/web.php"
+          },
+          {
+            "callee": "middleware",
+            "receiver_type": "Route",
+            "lang": "php",
+            "line": "L53",
+            "file": "routes/web.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "routes_web_closure_3",
+      "label": "{closure#3}()",
+      "file_type": "code",
+      "source_file": "routes/web.php",
+      "source_location": "L46",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "routes_web_closure_4",
+      "label": "{closure#4}()",
+      "file_type": "code",
+      "source_file": "routes/web.php",
+      "source_location": "L56",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "get",
+            "receiver_type": "Route",
+            "lang": "php",
+            "line": "L57",
+            "file": "routes/web.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_pages_notfoundpagetest",
+      "label": "NotFoundPageTest.php",
+      "file_type": "code",
+      "source_file": "tests/Feature/Pages/NotFoundPageTest.php",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_pages_notfoundpagetest_notfoundpagetest",
+      "label": "NotFoundPageTest",
+      "file_type": "code",
+      "source_file": "tests/Feature/Pages/NotFoundPageTest.php",
+      "source_location": "L8",
+      "metadata": {
+        "type_path": "NotFoundPageTest"
+      },
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_pages_notfoundpagetest_notfoundpagetest_test_unknown_page_shows_the_not_found_page_inside_the_site_layout",
+      "label": ".test_unknown_page_shows_the_not_found_page_inside_the_site_layout()",
+      "file_type": "code",
+      "source_file": "tests/Feature/Pages/NotFoundPageTest.php",
+      "source_location": "L12",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_pages_notfoundpagetest_notfoundpagetest_test_not_found_page_is_translated_below_a_language_prefix",
+      "label": ".test_not_found_page_is_translated_below_a_language_prefix()",
+      "file_type": "code",
+      "source_file": "tests/Feature/Pages/NotFoundPageTest.php",
+      "source_location": "L21",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_pages_notfoundpagetest_notfoundpagetest_test_url_without_matching_route_shows_the_not_found_page",
+      "label": ".test_url_without_matching_route_shows_the_not_found_page()",
+      "file_type": "code",
+      "source_file": "tests/Feature/Pages/NotFoundPageTest.php",
+      "source_location": "L32",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_pages_reservedpathsegmentstest",
+      "label": "ReservedPathSegmentsTest.php",
+      "file_type": "code",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest",
+      "label": "ReservedPathSegmentsTest",
+      "file_type": "code",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L13",
+      "metadata": {
+        "type_path": "ReservedPathSegmentsTest"
+      },
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest_test_every_application_route_segment_is_reserved",
+      "label": ".test_every_application_route_segment_is_reserved()",
+      "file_type": "code",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L28",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "getRoutes",
+            "receiver_type": "Route",
+            "lang": "php",
+            "line": "L33",
+            "file": "tests/Feature/Pages/ReservedPathSegmentsTest.php"
+          },
+          {
+            "callee": "uri",
+            "receiver_type": "RegisteredRoute",
+            "lang": "php",
+            "line": "L46",
+            "file": "tests/Feature/Pages/ReservedPathSegmentsTest.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest_test_reserved_segments_cannot_be_page_slugs",
+      "label": ".test_reserved_segments_cannot_be_page_slugs()",
+      "file_type": "code",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L53",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "factory",
+            "receiver_type": "User",
+            "lang": "php",
+            "line": "L55",
+            "file": "tests/Feature/Pages/ReservedPathSegmentsTest.php"
+          },
+          {
+            "callee": "query",
+            "receiver_type": "Page",
+            "lang": "php",
+            "line": "L67",
+            "file": "tests/Feature/Pages/ReservedPathSegmentsTest.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest_firstpathsegment",
+      "label": ".firstPathSegment()",
+      "file_type": "code",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L70",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "uri",
+            "receiver_type": "RegisteredRoute",
+            "lang": "php",
+            "line": "L72",
+            "file": "tests/Feature/Pages/ReservedPathSegmentsTest.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest_couldbepageslug",
+      "label": ".couldBePageSlug()",
+      "file_type": "code",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L79",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_searchandsharingtest",
+      "label": "SearchAndSharingTest.php",
+      "file_type": "code",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_searchandsharingtest_searchandsharingtest",
+      "label": "SearchAndSharingTest",
+      "file_type": "code",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L18",
+      "metadata": {
+        "type_path": "SearchAndSharingTest"
+      },
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_searchandsharingtest_searchandsharingtest_test_empty_settings_use_the_automatic_values",
+      "label": ".test_empty_settings_use_the_automatic_values()",
+      "file_type": "code",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L22",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "factory",
+            "receiver_type": "Page",
+            "lang": "php",
+            "line": "L27",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_searchandsharingtest_searchandsharingtest_test_settings_of_a_published_page_go_live_when_published",
+      "label": ".test_settings_of_a_published_page_go_live_when_published()",
+      "file_type": "code",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L42",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "fake",
+            "receiver_type": "Storage",
+            "lang": "php",
+            "line": "L44",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          },
+          {
+            "callee": "factory",
+            "receiver_type": "Page",
+            "lang": "php",
+            "line": "L46",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          },
+          {
+            "callee": "factory",
+            "receiver_type": "User",
+            "lang": "php",
+            "line": "L51",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_searchandsharingtest_searchandsharingtest_test_texts_do_not_fall_back_to_the_primary_language",
+      "label": ".test_texts_do_not_fall_back_to_the_primary_language()",
+      "file_type": "code",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L81",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "factory",
+            "receiver_type": "Page",
+            "lang": "php",
+            "line": "L83",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_searchandsharingtest_searchandsharingtest_test_share_image_replaces_the_automatic_gallery_image",
+      "label": ".test_share_image_replaces_the_automatic_gallery_image()",
+      "file_type": "code",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L99",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "fake",
+            "receiver_type": "Storage",
+            "lang": "php",
+            "line": "L101",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          },
+          {
+            "callee": "factory",
+            "receiver_type": "Page",
+            "lang": "php",
+            "line": "L103",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_searchandsharingtest_searchandsharingtest_test_pages_without_an_image_use_the_default_share_image",
+      "label": ".test_pages_without_an_image_use_the_default_share_image()",
+      "file_type": "code",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L110",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "factory",
+            "receiver_type": "Page",
+            "lang": "php",
+            "line": "L113",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_searchandsharingtest_searchandsharingtest_test_hidden_pages_and_posts_are_left_out_of_the_sitemap",
+      "label": ".test_hidden_pages_and_posts_are_left_out_of_the_sitemap()",
+      "file_type": "code",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L120",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "factory",
+            "receiver_type": "Page",
+            "lang": "php",
+            "line": "L122",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          },
+          {
+            "callee": "factory",
+            "receiver_type": "Post",
+            "lang": "php",
+            "line": "L125",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_searchandsharingtest_searchandsharingtest_test_hidden_start_page_leaves_the_home_page_out_of_the_sitemap",
+      "label": ".test_hidden_start_page_leaves_the_home_page_out_of_the_sitemap()",
+      "file_type": "code",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L136",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "factory",
+            "receiver_type": "Page",
+            "lang": "php",
+            "line": "L138",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_searchandsharingtest_searchandsharingtest_test_post_settings_are_shown_on_the_post_page",
+      "label": ".test_post_settings_are_shown_on_the_post_page()",
+      "file_type": "code",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L145",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "factory",
+            "receiver_type": "Page",
+            "lang": "php",
+            "line": "L147",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          },
+          {
+            "callee": "factory",
+            "receiver_type": "Post",
+            "lang": "php",
+            "line": "L148",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_searchandsharingtest_searchandsharingtest_test_saving_a_post_stores_its_settings",
+      "label": ".test_saving_a_post_stores_its_settings()",
+      "file_type": "code",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L160",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "factory",
+            "receiver_type": "Page",
+            "lang": "php",
+            "line": "L162",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          },
+          {
+            "callee": "factory",
+            "receiver_type": "Post",
+            "lang": "php",
+            "line": "L163",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          },
+          {
+            "callee": "factory",
+            "receiver_type": "User",
+            "lang": "php",
+            "line": "L165",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_searchandsharingtest_searchandsharingtest_test_share_image_must_be_a_library_image",
+      "label": ".test_share_image_must_be_a_library_image()",
+      "file_type": "code",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L180",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "factory",
+            "receiver_type": "Page",
+            "lang": "php",
+            "line": "L182",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          },
+          {
+            "callee": "factory",
+            "receiver_type": "User",
+            "lang": "php",
+            "line": "L184",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_searchandsharingtest_searchandsharingtest_test_edit_form_shows_the_section_with_the_chosen_image",
+      "label": ".test_edit_form_shows_the_section_with_the_chosen_image()",
+      "file_type": "code",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L194",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "fake",
+            "receiver_type": "Storage",
+            "lang": "php",
+            "line": "L196",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          },
+          {
+            "callee": "factory",
+            "receiver_type": "Page",
+            "lang": "php",
+            "line": "L198",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          },
+          {
+            "callee": "factory",
+            "receiver_type": "User",
+            "lang": "php",
+            "line": "L200",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_searchandsharingtest_searchandsharingtest_test_library_image_used_as_share_image_cannot_be_deleted",
+      "label": ".test_library_image_used_as_share_image_cannot_be_deleted()",
+      "file_type": "code",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L208",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "fake",
+            "receiver_type": "Storage",
+            "lang": "php",
+            "line": "L210",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          },
+          {
+            "callee": "factory",
+            "receiver_type": "Page",
+            "lang": "php",
+            "line": "L212",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          },
+          {
+            "callee": "factory",
+            "receiver_type": "User",
+            "lang": "php",
+            "line": "L214",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_feature_searchandsharingtest_searchandsharingtest_libraryimagewithfile",
+      "label": ".libraryImageWithFile()",
+      "file_type": "code",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L221",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "factory",
+            "receiver_type": "LibraryImage",
+            "lang": "php",
+            "line": "L223",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          },
+          {
+            "callee": "fake",
+            "receiver_type": "UploadedFile",
+            "lang": "php",
+            "line": "L224",
+            "file": "tests/Feature/SearchAndSharingTest.php"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "libraryimage",
+      "label": "LibraryImage",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_enums_pagetype",
+      "label": "App\\Enums\\PageType",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_models_page",
+      "label": "App\\Models\\Page",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "illuminate_contracts_validation_validationrule",
+      "label": "Illuminate\\Contracts\\Validation\\ValidationRule",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "illuminate_validation_rule",
+      "label": "Illuminate\\Validation\\Rule",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "stringable",
+      "label": "Stringable",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_http_controllers_admin_navigationcontroller",
+      "label": "App\\Http\\Controllers\\Admin\\NavigationController",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_http_controllers_pagecontroller",
+      "label": "App\\Http\\Controllers\\PageController",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_http_controllers_sitemapcontroller",
+      "label": "App\\Http\\Controllers\\SitemapController",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_http_middleware_setlocalefromurl",
+      "label": "App\\Http\\Middleware\\SetLocaleFromUrl",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_http_middleware_startsessionforreturningvisitors",
+      "label": "App\\Http\\Middleware\\StartSessionForReturningVisitors",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_support_localizedurl",
+      "label": "App\\Support\\LocalizedUrl",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_support_translatedinput",
+      "label": "App\\Support\\TranslatedInput",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "illuminate_foundation_http_middleware_preventrequestforgery",
+      "label": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "illuminate_session_middleware_startsession",
+      "label": "Illuminate\\Session\\Middleware\\StartSession",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "illuminate_support_facades_route",
+      "label": "Illuminate\\Support\\Facades\\Route",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "illuminate_view_middleware_shareerrorsfromsession",
+      "label": "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "illuminate_foundation_testing_refreshdatabase",
+      "label": "Illuminate\\Foundation\\Testing\\RefreshDatabase",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_testcase",
+      "label": "Tests\\TestCase",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_models_user",
+      "label": "App\\Models\\User",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "illuminate_routing_route",
+      "label": "Illuminate\\Routing\\Route",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_models_libraryimage",
+      "label": "App\\Models\\LibraryImage",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_models_post",
+      "label": "App\\Models\\Post",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "illuminate_http_uploadedfile",
+      "label": "Illuminate\\Http\\UploadedFile",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "illuminate_support_facades_storage",
+      "label": "Illuminate\\Support\\Facades\\Storage",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    }
+  ],
+  "edges": [
+    {
+      "source": "app_concerns_pagevalidationrules",
+      "target": "app_enums_pagetype",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_concerns_pagevalidationrules",
+      "target": "app_models_page",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_concerns_pagevalidationrules",
+      "target": "app_support_reservedpathsegments_reservedpathsegments",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_concerns_pagevalidationrules",
+      "target": "closure",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_concerns_pagevalidationrules",
+      "target": "illuminate_contracts_validation_validationrule",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_concerns_pagevalidationrules",
+      "target": "illuminate_validation_rule",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_concerns_pagevalidationrules",
+      "target": "stringable",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_concerns_pagevalidationrules",
+      "target": "app_concerns_pagevalidationrules_pagevalidationrules",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_concerns_pagevalidationrules_pagevalidationrules",
+      "target": "searchandsharingvalidationrules",
+      "relation": "mixes_in",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_concerns_pagevalidationrules_pagevalidationrules",
+      "target": "app_concerns_pagevalidationrules_pagevalidationrules_pagerules",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_concerns_pagevalidationrules",
+      "target": "app_concerns_pagevalidationrules_closure_1",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_concerns_pagevalidationrules_closure_1",
+      "target": "closure",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L43",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "app_concerns_pagevalidationrules",
+      "target": "app_concerns_pagevalidationrules_closure_2",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_concerns_pagevalidationrules_closure_2",
+      "target": "closure",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L62",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "app_concerns_pagevalidationrules",
+      "target": "app_concerns_pagevalidationrules_closure_3",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L90",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_concerns_pagevalidationrules_closure_3",
+      "target": "closure",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L90",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "app_support_reservedpathsegments",
+      "target": "app_support_reservedpathsegments_reservedpathsegments",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Support/ReservedPathSegments.php",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_support_reservedpathsegments_reservedpathsegments",
+      "target": "app_support_reservedpathsegments_reservedpathsegments_all",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/Support/ReservedPathSegments.php",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_js_artwork_gallery",
+      "target": "ref_imagesloaded",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "resources/js/artwork-gallery.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_js_artwork_gallery",
+      "target": "ref_masonry_layout",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "resources/js/artwork-gallery.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_js_artwork_gallery",
+      "target": "ref_swiper",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "resources/js/artwork-gallery.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_js_artwork_gallery",
+      "target": "ref_swiper",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "resources/js/artwork-gallery.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_js_artwork_gallery",
+      "target": "ref_swiper",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "resources/js/artwork-gallery.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_js_artwork_gallery",
+      "target": "ref_swiper",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "resources/js/artwork-gallery.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_js_artwork_gallery",
+      "target": "resources_js_lazy_images",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "resources/js/artwork-gallery.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_js_artwork_gallery",
+      "target": "resources_js_lazy_images_observelazyimages",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "resources/js/artwork-gallery.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_js_artwork_gallery",
+      "target": "resources_js_artwork_gallery_filter_order",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "resources/js/artwork-gallery.js",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_js_artwork_gallery",
+      "target": "resources_js_artwork_gallery_registerartworkgallery",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "resources/js/artwork-gallery.js",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_layouts_app_sidebar_blade",
+      "target": "resources_views_layouts_app_sidebar_blade_php_partials_head",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/layouts/app/sidebar.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_layouts_public_blade",
+      "target": "resources_views_layouts_public_blade_php_partials_head",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/layouts/public.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_layouts_public_blade",
+      "target": "partials_public_header_tools",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/layouts/public.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_layouts_public_blade",
+      "target": "partials_public_header_tools",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/layouts/public.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_pages_settings_two_factor_setup_modal_blade",
+      "target": "resetverification",
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/pages/settings/⚡two-factor-setup-modal.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_pages_settings_two_factor_setup_modal_blade",
+      "target": "confirmtwofactor",
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/pages/settings/⚡two-factor-setup-modal.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "resources_views_pages_settings_two_factor_setup_modal_blade",
+      "target": "showverificationifnecessary",
+      "relation": "binds_method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "resources/views/pages/settings/⚡two-factor-setup-modal.blade.php",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "routes_web",
+      "target": "app_http_controllers_admin_navigationcontroller",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/web.php",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "routes_web",
+      "target": "app_http_controllers_pagecontroller",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/web.php",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "routes_web",
+      "target": "app_http_controllers_sitemapcontroller",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/web.php",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "routes_web",
+      "target": "app_http_middleware_setlocalefromurl",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/web.php",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "routes_web",
+      "target": "app_http_middleware_startsessionforreturningvisitors",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/web.php",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "routes_web",
+      "target": "app_support_localizedurl",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/web.php",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "routes_web",
+      "target": "app_support_reservedpathsegments_reservedpathsegments",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/web.php",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "routes_web",
+      "target": "app_support_translatedinput",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/web.php",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "routes_web",
+      "target": "illuminate_foundation_http_middleware_preventrequestforgery",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/web.php",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "routes_web",
+      "target": "illuminate_session_middleware_startsession",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/web.php",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "routes_web",
+      "target": "illuminate_support_facades_route",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/web.php",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "routes_web",
+      "target": "illuminate_view_middleware_shareerrorsfromsession",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/web.php",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "routes_web",
+      "target": "routes_web_closure_1",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/web.php",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "routes_web",
+      "target": "routes_web_closure_2",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/web.php",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "routes_web",
+      "target": "routes_web_closure_3",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/web.php",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "routes_web",
+      "target": "routes_web_closure_4",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "routes/web.php",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_notfoundpagetest",
+      "target": "illuminate_foundation_testing_refreshdatabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/NotFoundPageTest.php",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_notfoundpagetest",
+      "target": "tests_testcase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/NotFoundPageTest.php",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_notfoundpagetest",
+      "target": "tests_feature_pages_notfoundpagetest_notfoundpagetest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/NotFoundPageTest.php",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_notfoundpagetest_notfoundpagetest",
+      "target": "tests_testcase",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/NotFoundPageTest.php",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_notfoundpagetest_notfoundpagetest",
+      "target": "illuminate_foundation_testing_refreshdatabase",
+      "relation": "mixes_in",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/NotFoundPageTest.php",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_notfoundpagetest_notfoundpagetest",
+      "target": "tests_feature_pages_notfoundpagetest_notfoundpagetest_test_unknown_page_shows_the_not_found_page_inside_the_site_layout",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/NotFoundPageTest.php",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_notfoundpagetest_notfoundpagetest",
+      "target": "tests_feature_pages_notfoundpagetest_notfoundpagetest_test_not_found_page_is_translated_below_a_language_prefix",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/NotFoundPageTest.php",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_notfoundpagetest_notfoundpagetest",
+      "target": "tests_feature_pages_notfoundpagetest_notfoundpagetest_test_url_without_matching_route_shows_the_not_found_page",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/NotFoundPageTest.php",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_reservedpathsegmentstest",
+      "target": "app_models_page",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_reservedpathsegmentstest",
+      "target": "app_models_user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_reservedpathsegmentstest",
+      "target": "app_support_reservedpathsegments_reservedpathsegments",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_reservedpathsegmentstest",
+      "target": "illuminate_foundation_testing_refreshdatabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_reservedpathsegmentstest",
+      "target": "illuminate_routing_route",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_reservedpathsegmentstest",
+      "target": "illuminate_support_facades_route",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_reservedpathsegmentstest",
+      "target": "tests_testcase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_reservedpathsegmentstest",
+      "target": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest",
+      "target": "tests_testcase",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest",
+      "target": "illuminate_foundation_testing_refreshdatabase",
+      "relation": "mixes_in",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest",
+      "target": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest_test_every_application_route_segment_is_reserved",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest",
+      "target": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest_test_reserved_segments_cannot_be_page_slugs",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest",
+      "target": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest_firstpathsegment",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest_firstpathsegment",
+      "target": "illuminate_routing_route",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L70",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest",
+      "target": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest_couldbepageslug",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest_test_every_application_route_segment_is_reserved",
+      "target": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest_firstpathsegment",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest_test_every_application_route_segment_is_reserved",
+      "target": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest_couldbepageslug",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest",
+      "target": "app_models_libraryimage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest",
+      "target": "app_models_page",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest",
+      "target": "app_models_post",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest",
+      "target": "app_models_user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest",
+      "target": "illuminate_foundation_testing_refreshdatabase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest",
+      "target": "illuminate_http_uploadedfile",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest",
+      "target": "illuminate_support_facades_storage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest",
+      "target": "tests_testcase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest",
+      "target": "tests_feature_searchandsharingtest_searchandsharingtest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest",
+      "target": "tests_testcase",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest",
+      "target": "illuminate_foundation_testing_refreshdatabase",
+      "relation": "mixes_in",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest",
+      "target": "tests_feature_searchandsharingtest_searchandsharingtest_test_empty_settings_use_the_automatic_values",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest",
+      "target": "tests_feature_searchandsharingtest_searchandsharingtest_test_settings_of_a_published_page_go_live_when_published",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest",
+      "target": "tests_feature_searchandsharingtest_searchandsharingtest_test_texts_do_not_fall_back_to_the_primary_language",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest",
+      "target": "tests_feature_searchandsharingtest_searchandsharingtest_test_share_image_replaces_the_automatic_gallery_image",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest",
+      "target": "tests_feature_searchandsharingtest_searchandsharingtest_test_pages_without_an_image_use_the_default_share_image",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L110",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest",
+      "target": "tests_feature_searchandsharingtest_searchandsharingtest_test_hidden_pages_and_posts_are_left_out_of_the_sitemap",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L120",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest",
+      "target": "tests_feature_searchandsharingtest_searchandsharingtest_test_hidden_start_page_leaves_the_home_page_out_of_the_sitemap",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L136",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest",
+      "target": "tests_feature_searchandsharingtest_searchandsharingtest_test_post_settings_are_shown_on_the_post_page",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L145",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest",
+      "target": "tests_feature_searchandsharingtest_searchandsharingtest_test_saving_a_post_stores_its_settings",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L160",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest",
+      "target": "tests_feature_searchandsharingtest_searchandsharingtest_test_share_image_must_be_a_library_image",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L180",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest",
+      "target": "tests_feature_searchandsharingtest_searchandsharingtest_test_edit_form_shows_the_section_with_the_chosen_image",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L194",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest",
+      "target": "tests_feature_searchandsharingtest_searchandsharingtest_test_library_image_used_as_share_image_cannot_be_deleted",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L208",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest",
+      "target": "tests_feature_searchandsharingtest_searchandsharingtest_libraryimagewithfile",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L221",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest_libraryimagewithfile",
+      "target": "app_models_libraryimage",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L221",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest_test_settings_of_a_published_page_go_live_when_published",
+      "target": "tests_feature_searchandsharingtest_searchandsharingtest_libraryimagewithfile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest_test_share_image_replaces_the_automatic_gallery_image",
+      "target": "tests_feature_searchandsharingtest_searchandsharingtest_libraryimagewithfile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L102",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest_test_edit_form_shows_the_section_with_the_chosen_image",
+      "target": "tests_feature_searchandsharingtest_searchandsharingtest_libraryimagewithfile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L197",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest_test_library_image_used_as_share_image_cannot_be_deleted",
+      "target": "tests_feature_searchandsharingtest_searchandsharingtest_libraryimagewithfile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L211",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_searchandsharingtest_searchandsharingtest_libraryimagewithfile",
+      "target": "libraryimage",
+      "relation": "references_constant",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/Feature/SearchAndSharingTest.php",
+      "source_location": "L225",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_concerns_pagevalidationrules_pagevalidationrules_pagerules",
+      "target": "app_support_reservedpathsegments_reservedpathsegments_all",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/Concerns/PageValidationRules.php",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "routes_web_closure_2",
+      "target": "app_support_reservedpathsegments_reservedpathsegments_all",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "routes/web.php",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tests_feature_pages_reservedpathsegmentstest_reservedpathsegmentstest_test_every_application_route_segment_is_reserved",
+      "target": "app_support_reservedpathsegments_reservedpathsegments_all",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/Feature/Pages/ReservedPathSegmentsTest.php",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "failed_sources": [],
+  "skipped_sources": [
+    "D:\\xampp\\htdocs\\simple-web-cms\\lang\\de.json",
+    "D:\\xampp\\htdocs\\simple-web-cms\\resources\\css\\app.css"
+  ],
+  "extracted_sources": [
+    "D:\\xampp\\htdocs\\simple-web-cms\\app\\Concerns\\PageValidationRules.php",
+    "D:\\xampp\\htdocs\\simple-web-cms\\app\\Support\\ReservedPathSegments.php",
+    "D:\\xampp\\htdocs\\simple-web-cms\\lang\\de.json",
+    "D:\\xampp\\htdocs\\simple-web-cms\\resources\\css\\app.css",
+    "D:\\xampp\\htdocs\\simple-web-cms\\resources\\js\\artwork-gallery.js",
+    "D:\\xampp\\htdocs\\simple-web-cms\\resources\\views\\components\\appearance-switch.blade.php",
+    "D:\\xampp\\htdocs\\simple-web-cms\\resources\\views\\errors\\404.blade.php",
+    "D:\\xampp\\htdocs\\simple-web-cms\\resources\\views\\layouts\\app\\sidebar.blade.php",
+    "D:\\xampp\\htdocs\\simple-web-cms\\resources\\views\\layouts\\public.blade.php",
+    "D:\\xampp\\htdocs\\simple-web-cms\\resources\\views\\pages\\gallery\\artwork.blade.php",
+    "D:\\xampp\\htdocs\\simple-web-cms\\resources\\views\\pages\\gallery\\show.blade.php",
+    "D:\\xampp\\htdocs\\simple-web-cms\\resources\\views\\pages\\settings\\⚡two-factor-setup-modal.blade.php",
+    "D:\\xampp\\htdocs\\simple-web-cms\\resources\\views\\partials\\head.blade.php",
+    "D:\\xampp\\htdocs\\simple-web-cms\\routes\\web.php",
+    "D:\\xampp\\htdocs\\simple-web-cms\\tests\\Feature\\Pages\\NotFoundPageTest.php",
+    "D:\\xampp\\htdocs\\simple-web-cms\\tests\\Feature\\Pages\\ReservedPathSegmentsTest.php",
+    "D:\\xampp\\htdocs\\simple-web-cms\\tests\\Feature\\SearchAndSharingTest.php"
+  ]
+}
