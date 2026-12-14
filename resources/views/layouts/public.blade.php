@@ -36,7 +36,7 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
-        @include('partials.head', ['title' => $title])
+        @include('partials.head', ['title' => $title, 'followsAppearanceSetting' => true])
 
         @if ($isPreview)
             <meta name="robots" content="noindex, nofollow" />

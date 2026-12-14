@@ -232,10 +232,8 @@ new class extends Component {
                             </div>
                         @else
                             <div x-data class="flex items-center justify-center h-full p-4">
-                                <div
-                                    class="bg-white p-3 rounded"
-                                    :style="($flux.appearance === 'dark' || ($flux.appearance === 'system' && $flux.dark)) ? 'filter: invert(1) brightness(1.5)' : ''"
-                                >
+                                {{-- Follows the page's own theme, not the appearance switch (which only changes the public site). --}}
+                                <div class="bg-white p-3 rounded dark:invert dark:brightness-150">
                                     {!! $qrCodeSvg !!}
                                 </div>
                             </div>

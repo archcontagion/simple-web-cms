@@ -17,4 +17,34 @@
 @fonts
 
 @vite(['resources/css/app.css', 'resources/js/app.js'])
-@fluxAppearance
+
+@if ($followsAppearanceSetting ?? false)
+    {{-- Public site: light / dark / system as chosen with the appearance switch. --}}
+    @fluxAppearance
+@else
+    {{--
+        Admin and auth pages always stay dark (class="dark" on <html>), but they hold the
+        appearance switch for the public site. Flux calls window.Flux.applyAppearance whenever
+        the choice changes; this version only stores it (as @fluxAppearance would) and leaves
+        the page's own theme alone. Without it Flux would forget the choice.
+    --}}
+    <style>
+        :root.dark {
+            color-scheme: dark;
+        }
+    </style>
+    <script>
+        window.Flux = {
+            applyAppearance(appearance) {
+                // Browsers can deny access to localStorage, so storing the choice is best-effort.
+                try {
+                    if (appearance === 'light' || appearance === 'dark') {
+                        window.localStorage.setItem('flux.appearance', appearance);
+                    } else {
+                        window.localStorage.removeItem('flux.appearance');
+                    }
+                } catch {}
+            },
+        };
+    </script>
+@endif
